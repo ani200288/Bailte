@@ -286,8 +286,6 @@ function submitGuess() {
     distance < 5 ? "Spot On! 🎯" : `${distance.toFixed(1)} km away`;
   document.getElementById("result-details").innerHTML = `
     <strong>${town.name}</strong> is in <strong>${town.county}</strong>.<br>
-  document.getElementById("result-details").innerHTML = `
-    <strong>${town.name}</strong> is in <strong>${town.county}</strong>.<br>
     You scored <strong>+${finalRoundScore.toLocaleString()} pts</strong> ${
       hintPenalty > 0 ? `(includes -${hintPenalty} hint penalty)` : ""
     }

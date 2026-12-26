@@ -1,6 +1,7 @@
 // Game State
 let allTowns = [];
 let gameTowns = [];
+let roundHistory = [];
 let currentRound = 0;
 let totalScore = 0;
 let hintPenalty = 0;
@@ -15,7 +16,10 @@ const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
   minZoom: 6,
-  maxBounds: [[51.0, -11.5], [55.8, -4.8]]
+  maxBounds: [
+    new L.LatLng(51.0, -11.5),
+    new L.LatLng(55.8, -4.8)
+  ]
 });
 
 const defaultMapStyle = {
@@ -39,7 +43,6 @@ const targetIcon = L.divIcon({
   iconSize: new L.Point(18, 18),
   iconAnchor: new L.Point(9, 9)
 });
-
 
 // Map Irish Counties to Provinces (All 32 Counties)
 const COUNTY_TO_PROVINCE = {
@@ -132,9 +135,11 @@ Promise.all([
 function startNewGame() {
   const shuffled = [...allTowns].sort(() => 0.5 - Math.random());
   gameTowns = shuffled.slice(0, 5);
+  roundHistory = [];
   currentRound = 0;
   totalScore = 0;
   document.getElementById("total-score").textContent = "0";
+  document.getElementById("gameover-modal").classList.add("hidden");
   loadRound();
 }
 
@@ -241,6 +246,14 @@ function submitGuess() {
   const finalRoundScore = Math.max(0, rawScore - hintPenalty);
   totalScore += finalRoundScore;
 
+  // Save round result for final scorecard
+  roundHistory.push({
+    name: town.name,
+    county: town.county,
+    distance: distance,
+    score: finalRoundScore
+  });
+
   document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
   // Highlight the target county in gold
@@ -254,13 +267,13 @@ function submitGuess() {
 
   distanceLine = L.polyline(
     [
-      [guessCoords.lat, guessCoords.lng],
-      [town.lat, town.lng]
+      new L.LatLng(guessCoords.lat, guessCoords.lng),
+      new L.LatLng(town.lat, town.lng)
     ],
     { color: "#f43f5e", weight: 3, dashArray: "6, 8" }
   ).addTo(map);
 
-  map.fitBounds(distanceLine.getBounds(), { padding: [80, 80] });
+  map.fitBounds(distanceLine.getBounds(), { padding: new L.Point(80, 80) });
 
   // Display Result Banner
   const modal = document.getElementById("result-modal");
@@ -280,13 +293,62 @@ function submitGuess() {
   nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
 }
 
-// 7. Advance Round
+// 7. Advance Round or Show Final Scorecard
 function nextRound() {
   currentRound++;
   if (currentRound < gameTowns.length) {
     loadRound();
   } else {
-    alert(`Game Over! Your final score is ${totalScore.toLocaleString()} / 25,000`);
-    startNewGame();
+    showFinalScorecard();
   }
+}
+
+function showFinalScorecard() {
+  document.getElementById("result-modal").classList.add("hidden");
+  document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} / 25,000`;
+
+  // Fun Irish Rank Title based on total score
+  let rank = "Lost in the Bog 🥾";
+  if (totalScore >= 23000) rank = "Taoiseach of Townlands 👑";
+  else if (totalScore >= 19000) rank = "True Gael Navigator ☘️";
+  else if (totalScore >= 14000) rank = "Cross-Country Regular 🚗";
+  else if (totalScore >= 8000) rank = "Sunday Driver 🗺️";
+  document.getElementById("final-rank-text").textContent = rank;
+
+  // Render Round-by-Round Breakdown
+  const breakdownEl = document.getElementById("round-breakdown");
+  breakdownEl.innerHTML = roundHistory
+    .map(
+      (r) => `
+      <div class="breakdown-row">
+        <div>
+          <div class="breakdown-town">${r.name}</div>
+          <div class="breakdown-meta">${r.county} • ${r.distance.toFixed(1)} km off</div>
+        </div>
+        <div class="breakdown-pts">+${r.score.toLocaleString()}</div>
+      </div>
+    `
+    )
+    .join("");
+
+  const shareBtn = document.getElementById("share-btn");
+  shareBtn.textContent = "📋 Copy Score for WhatsApp";
+  document.getElementById("gameover-modal").classList.remove("hidden");
+}
+
+function shareResults() {
+  const emojis = roundHistory
+    .map((r) => {
+      if (r.score >= 4500) return "🟩";
+      if (r.score >= 3000) return "🟨";
+      if (r.score >= 1500) return "🟧";
+      return "🟥";
+    })
+    .join("");
+
+  const shareText = `☘️ Bailte — ${totalScore.toLocaleString()}/25,000\n${emojis}\nPlay at: ${window.location.href}`;
+
+  navigator.clipboard.writeText(shareText).then(() => {
+    document.getElementById("share-btn").textContent = "✅ Copied to Clipboard!";
+  });
 }

@@ -10,7 +10,7 @@ let distanceLine = null;
 let roundSubmitted = false;
 let irelandLayer = null;
 
-// 1. Initialize Custom Vector Map (No external tiles or broken URLs!)
+// 1. Initialize Custom Vector Map
 const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
@@ -19,12 +19,13 @@ const map = L.map("map", {
 });
 
 const defaultMapStyle = {
-  fillColor: "#15803d",    // Rich emerald green
+  fillColor: "#15803d", // Rich emerald green
   fillOpacity: 0.92,
-  color: "#052e16",        // Crisp deep forest county borders
+  color: "#052e16",     // Crisp deep forest county borders
   weight: 1.2
 };
 
+// Custom Glowing Pins
 const userIcon = L.divIcon({
   className: "",
   html: `<div class="user-pin-dot"></div>`,
@@ -32,14 +33,14 @@ const userIcon = L.divIcon({
   iconAnchor: [9, 9]
 });
 
-// Inside map.on("click", ...):
-if (userPin) {
-  userPin.setLatLng(e.latlng);
-} else {
-  userPin = L.marker(e.latlng, { icon: userIcon }).addTo(map);
-}
+const targetIcon = L.divIcon({
+  className: "",
+  html: `<div class="target-pin-dot"></div>`,
+  iconSize:,
+  iconAnchor: [9, 9]
+});
 
-// Map Irish Counties to Provinces (supports both 26 and 32 county datasets)
+// Map Irish Counties to Provinces (All 32 Counties)
 const COUNTY_TO_PROVINCE = {
   carlow: "Leinster", dublin: "Leinster", kildare: "Leinster", kilkenny: "Leinster",
   laois: "Leinster", longford: "Leinster", louth: "Leinster", meath: "Leinster",
@@ -59,36 +60,28 @@ function getProvince(countyName) {
   return COUNTY_TO_PROVINCE[clean] || "Ireland";
 }
 
-// Smart Irish Prefix & Etymology Decoder
-function decodeIrishRoot(name, irishName) {
-  const rules = [
-    { prefix: /^bally/i, root: "Baile", meaning: "Townland / Homestead" },
-    { prefix: /^ballina/i, root: "Béal an Átha", meaning: "Mouth of the ford" },
-    { prefix: /^kil/i, root: "Cill", meaning: "Church / Monastic cell" },
-    { prefix: /^knock/i, root: "Cnoc", meaning: "Hill" },
-    { prefix: /^drum/i, root: "Droim", meaning: "Ridge" },
-    { prefix: /^carrick/i, root: "Carraig", meaning: "Rock" },
-    { prefix: /^(ennis|inish)/i, root: "Inis", meaning: "Island / River meadow" },
-    { prefix: /^clon/i, root: "Cluain", meaning: "Meadow / Pasture" },
-    { prefix: /^rath/i, root: "Ráth", meaning: "Ringfort" },
-    { prefix: /^lis/i, root: "Lios", meaning: "Ringfort / Enclosure" },
-    { prefix: /^dun/i, root: "Dún", meaning: "Fort / Stronghold" },
-    { prefix: /^ath/i, root: "Áth", meaning: "Ford / River crossing" },
-    { prefix: /^castle/i, root: "Caisleán", meaning: "Castle" },
-    { prefix: /^port/i, root: "Port", meaning: "Harbour / Landing place" },
-    { prefix: /^glen/i, root: "Gleann", meaning: "Valley" },
-    { prefix: /^slieve/i, root: "Sliabh", meaning: "Mountain" },
-    { prefix: /^lough/i, root: "Loch", meaning: "Lake / Sea inlet" }
-  ];
+// Helper to Highlight a County Polygon on the Map
+function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
+  if (!irelandLayer || !countyName) return;
+  const cleanTarget = countyName.toLowerCase().replace(/^co\.?\s*/i, "").trim();
 
-  const match = rules.find((r) => r.prefix.test(name));
-  const gaText = irishName ? `<em>${irishName}</em>` : "";
-  const rootText = match ? `Root <strong>${match.root}</strong> ("${match.meaning}")` : "";
+  irelandLayer.eachLayer((layer) => {
+    const props = layer.feature.properties || {};
+    const featureName = (
+      props.name ||
+      props.COUNTY ||
+      props.CountyName ||
+      props.ENGLISH ||
+      ""
+    )
+      .toLowerCase()
+      .replace(/^co\.?\s*/i, "")
+      .trim();
 
-  if (gaText && rootText) return `${gaText} — ${rootText}`;
-  if (gaText) return gaText;
-  if (rootText) return rootText;
-  return "No standard prefix clue — check coastlines, rivers, or central plains!";
+    if (featureName && featureName.includes(cleanTarget)) {
+      layer.setStyle({ fillColor: fillColor, fillOpacity: 0.95, weight: 2.5 });
+    }
+  });
 }
 
 // 2. Load Custom GeoJSON Map & towns.json
@@ -98,28 +91,31 @@ Promise.all([
 ])
   .then(([geoData, townsData]) => {
     irelandLayer = L.geoJSON(geoData, {
-      style: defaultMapStyle
+      style: defaultMapStyle,
+      onEachFeature: function (feature, layer) {
+        layer.on("mouseover", function () {
+          if (!roundSubmitted) {
+            this.setStyle({ fillOpacity: 1, weight: 2 });
+          }
+        });
+        layer.on("mouseout", function () {
+          if (!roundSubmitted && this.options.fillColor === defaultMapStyle.fillColor) {
+            this.setStyle(defaultMapStyle);
+          }
+        });
+      }
     }).addTo(map);
 
-    // Normalize fields from Simplemaps CSV->JSON or standard JSON
     allTowns = townsData
       .map((t) => {
         const name = t.city || t.name;
         const county = t.admin_name || t.county || "Ireland";
-        const pop = parseInt(t.population || 0, 10);
         return {
           name: name,
-          irish: t.irish || null,
           lat: parseFloat(t.lat),
           lng: parseFloat(t.lng || t.lon),
           county: county,
-          province: t.province || getProvince(county),
-          population: isNaN(pop) ? 0 : pop,
-          trivia:
-            t.trivia ||
-            (pop > 0
-              ? `Approximate population of ${pop.toLocaleString()} people.`
-              : `Located in ${getProvince(county)}.`)
+          province: t.province || getProvince(county)
         };
       })
       .filter((t) => t.name && !isNaN(t.lat) && !isNaN(t.lng));
@@ -148,7 +144,7 @@ map.on("click", (e) => {
   if (userPin) {
     userPin.setLatLng(e.latlng);
   } else {
-    userPin = L.marker(e.latlng).addTo(map);
+    userPin = L.marker(e.latlng, { icon: userIcon }).addTo(map);
   }
 
   const guessBtn = document.getElementById("guess-btn");
@@ -194,31 +190,7 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// Helper to highlight a county polygon on the map
-function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
-  if (!irelandLayer || !countyName) return;
-  const cleanTarget = countyName.toLowerCase().replace(/^co\.?\s*/i, "").trim();
-
-  irelandLayer.eachLayer((layer) => {
-    const props = layer.feature.properties || {};
-    const featureName = (
-      props.name ||
-      props.COUNTY ||
-      props.CountyName ||
-      props.ENGLISH ||
-      ""
-    )
-      .toLowerCase()
-      .replace(/^co\.?\s*/i, "")
-      .trim();
-
-    if (featureName && featureName.includes(cleanTarget)) {
-      layer.setStyle({ fillColor: fillColor, fillOpacity: 0.9, weight: 2.5 });
-    }
-  });
-}
-
-// 4. Progressive Hints (Province & County Only)
+// 4. Progressive Hints (Province & Highlight County)
 function useHint(type) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
@@ -234,12 +206,11 @@ function useHint(type) {
     hintPenalty += 1200;
     text = `<strong>County:</strong> ${town.county}`;
     document.getElementById("hint-county").disabled = true;
-    highlightCountyOnMap(town.county, "#f59e0b"); // Turns target county gold!
+    highlightCountyOnMap(town.county, "#f59e0b");
   }
 
   hintDisplay.innerHTML += `<div>${text}</div>`;
 }
-
 
 // 5. Haversine Distance Calculation (in km)
 function getDistanceKm(lat1, lon1, lat2, lon2) {
@@ -271,36 +242,11 @@ function submitGuess() {
 
   document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
-  // Highlight the target county on the custom vector map
-  if (irelandLayer && town.county) {
-    const cleanTargetCounty = town.county.toLowerCase().replace(/^co\.?\s*/i, "").trim();
-    irelandLayer.eachLayer((layer) => {
-      const props = layer.feature.properties || {};
-      const featureName = (
-        props.name ||
-        props.COUNTY ||
-        props.CountyName ||
-        props.ENGLISH ||
-        ""
-      )
-        .toLowerCase()
-        .replace(/^co\.?\s*/i, "")
-        .trim();
-
-      if (featureName && featureName.includes(cleanTargetCounty)) {
-        layer.setStyle({ fillColor: "#f59e0b", fillOpacity: 0.9, weight: 2.5 });
-      }
-    });
-  }
+  // Highlight the target county in gold
+  highlightCountyOnMap(town.county, "#f59e0b");
 
   // Show actual town marker & connecting line
-  const greenIcon = L.divIcon({
-    className: "target-marker",
-    html: `<div style="background:#ffffff;width:16px;height:16px;border-radius:50%;border:4px solid #dc2626;"></div>`,
-    iconSize: [16, 16]
-  });
-
-  targetPin = L.marker([town.lat, town.lng], { icon: greenIcon })
+  targetPin = L.marker([town.lat, town.lng], { icon: targetIcon })
     .addTo(map)
     .bindPopup(`<b>${town.name}</b> (${town.county})`)
     .openPopup();
@@ -310,10 +256,10 @@ function submitGuess() {
       [guessCoords.lat, guessCoords.lng],
       [town.lat, town.lng]
     ],
-    { color: "#ef4444", weight: 3, dashArray: "6, 8" }
+    { color: "#f43f5e", weight: 3, dashArray: "6, 8" }
   ).addTo(map);
 
-  map.fitBounds(distanceLine.getBounds(), { padding: [60, 60] });
+  map.fitBounds(distanceLine.getBounds(), { padding: [80, 80] });
 
   // Display Result Banner
   const modal = document.getElementById("result-modal");

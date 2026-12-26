@@ -180,7 +180,31 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// 4. Progressive Hints
+// Helper to highlight a county polygon on the map
+function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
+  if (!irelandLayer || !countyName) return;
+  const cleanTarget = countyName.toLowerCase().replace(/^co\.?\s*/i, "").trim();
+
+  irelandLayer.eachLayer((layer) => {
+    const props = layer.feature.properties || {};
+    const featureName = (
+      props.name ||
+      props.COUNTY ||
+      props.CountyName ||
+      props.ENGLISH ||
+      ""
+    )
+      .toLowerCase()
+      .replace(/^co\.?\s*/i, "")
+      .trim();
+
+    if (featureName && featureName.includes(cleanTarget)) {
+      layer.setStyle({ fillColor: fillColor, fillOpacity: 0.9, weight: 2.5 });
+    }
+  });
+}
+
+// 4. Progressive Hints (Province & County Only)
 function useHint(type) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
@@ -188,22 +212,20 @@ function useHint(type) {
   hintDisplay.classList.remove("hidden");
 
   let text = "";
-  if (type === "decode") {
-    hintPenalty += 400;
-    text = `<strong>Irish Root:</strong> ${decodeIrishRoot(town.name, town.irish)}`;
-    document.getElementById("hint-decode").disabled = true;
-  } else if (type === "province") {
+  if (type === "province") {
     hintPenalty += 500;
     text = `<strong>Province:</strong> ${town.province}`;
     document.getElementById("hint-province").disabled = true;
-  } else if (type === "trivia") {
-    hintPenalty += 800;
-    text = `<strong>Clue:</strong> ${town.trivia}`;
-    document.getElementById("hint-trivia").disabled = true;
+  } else if (type === "county") {
+    hintPenalty += 1200;
+    text = `<strong>County:</strong> ${town.county}`;
+    document.getElementById("hint-county").disabled = true;
+    highlightCountyOnMap(town.county, "#f59e0b"); // Turns target county gold!
   }
 
   hintDisplay.innerHTML += `<div>${text}</div>`;
 }
+
 
 // 5. Haversine Distance Calculation (in km)
 function getDistanceKm(lat1, lon1, lat2, lon2) {

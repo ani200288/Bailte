@@ -25,6 +25,19 @@ const defaultMapStyle = {
   weight: 1.2
 };
 
+const userIcon = L.divIcon({
+  className: "",
+  html: `<div class="user-pin-dot"></div>`,
+  iconSize:,
+  iconAnchor: [9, 9]
+});
+
+// Inside map.on("click", ...):
+if (userPin) {
+  userPin.setLatLng(e.latlng);
+} else {
+  userPin = L.marker(e.latlng, { icon: userIcon }).addTo(map);
+}
 
 // Map Irish Counties to Provinces (supports both 26 and 32 county datasets)
 const COUNTY_TO_PROVINCE = {

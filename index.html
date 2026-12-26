@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ÉirePin - Irish Town Guessing Game</title>
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com" />
+  
+  <!-- 1. Leaflet CSS (Must load first) -->
+  <link rel="stylesheet" href="https://jsdelivr.net" />
+  
+  <!-- 2. Your Custom CSS -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -62,8 +65,10 @@
     </div>
   </div>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com"></script>
+  <!-- 3. Leaflet JS (MUST load BEFORE your script.js) -->
+  <script src="https://jsdelivr.net"></script>
+  
+  <!-- 4. Your Game Logic -->
   <script src="js/script.js"></script>
 </body>
 </html>

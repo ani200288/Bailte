@@ -63,6 +63,25 @@
       <p id="result-details"></p>
     </div>
   </div>
+    <!-- Final Game Scorecard Modal -->
+    <div id="gameover-modal" class="gameover-modal hidden">
+      <div class="gameover-card">
+        <span class="badge">GAME COMPLETE</span>
+        <h2 id="final-score-display">0 / 25,000</h2>
+        <p id="final-rank-text" class="rank-text">Townland Explorer</p>
+        
+        <div id="round-breakdown" class="round-breakdown"></div>
+        
+        <div class="gameover-actions">
+          <button id="share-btn" class="primary-btn" onclick="shareResults()">
+            📋 Copy Score for WhatsApp
+          </button>
+          <button class="secondary-btn" onclick="startNewGame()">
+            Play Again ↻
+          </button>
+        </div>
+      </div>
+    </div>
 
   <!-- 3. Local Leaflet JS (MUST load BEFORE your script.js) -->
   <script src="leaflet/leaflet.js"></script>

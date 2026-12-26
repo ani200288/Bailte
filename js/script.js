@@ -29,16 +29,17 @@ const defaultMapStyle = {
 const userIcon = L.divIcon({
   className: "",
   html: `<div class="user-pin-dot"></div>`,
-  iconSize:,
-  iconAnchor: [9, 9]
+  iconSize: new L.Point(18, 18),
+  iconAnchor: new L.Point(9, 9)
 });
 
 const targetIcon = L.divIcon({
   className: "",
   html: `<div class="target-pin-dot"></div>`,
-  iconSize:,
-  iconAnchor: [9, 9]
+  iconSize: new L.Point(18, 18),
+  iconAnchor: new L.Point(9, 9)
 });
+
 
 // Map Irish Counties to Provinces (All 32 Counties)
 const COUNTY_TO_PROVINCE = {

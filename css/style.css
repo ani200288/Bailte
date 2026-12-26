@@ -295,3 +295,107 @@ body, html {
 .hidden {
   display: none !important;
 }
+/* Final Game Scorecard Overlay */
+.gameover-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 15, 23, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.gameover-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+  animation: fadeSlide 0.25s ease-out;
+}
+
+#final-score-display {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #34d399;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-text {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.round-breakdown {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.breakdown-town {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.breakdown-meta {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.breakdown-pts {
+  font-weight: 700;
+  color: #34d399;
+}
+
+.gameover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.secondary-btn {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.18s ease;
+}
+
+.secondary-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+}

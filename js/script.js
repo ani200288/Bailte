@@ -19,11 +19,12 @@ const map = L.map("map", {
 });
 
 const defaultMapStyle = {
-  fillColor: "#16a34a",
-  fillOpacity: 0.85,
-  color: "#064e3b",
-  weight: 1.5
+  fillColor: "#15803d",    // Rich emerald green
+  fillOpacity: 0.92,
+  color: "#052e16",        // Crisp deep forest county borders
+  weight: 1.2
 };
+
 
 // Map Irish Counties to Provinces (supports both 26 and 32 county datasets)
 const COUNTY_TO_PROVINCE = {

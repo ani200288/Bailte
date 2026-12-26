@@ -309,10 +309,10 @@ function showFinalScorecard() {
 
   // Fun Irish Rank Title based on total score
   let rank = "Lost in the Bog 🥾";
-  if (totalScore >= 23000) rank = "Taoiseach of Townlands 👑";
-  else if (totalScore >= 19000) rank = "True Gael Navigator ☘️";
-  else if (totalScore >= 14000) rank = "Cross-Country Regular 🚗";
-  else if (totalScore >= 8000) rank = "Sunday Driver 🗺️";
+  if (totalScore >= 23000) rank = "Taoiseach of Townlands ";
+  else if (totalScore >= 19000) rank = "True Gael Navigator ";
+  else if (totalScore >= 14000) rank = "Cross-Country Regular ";
+  else if (totalScore >= 8000) rank = "Sunday Driver ";
   document.getElementById("final-rank-text").textContent = rank;
 
   // Render Round-by-Round Breakdown
@@ -332,7 +332,7 @@ function showFinalScorecard() {
     .join("");
 
   const shareBtn = document.getElementById("share-btn");
-  shareBtn.textContent = "📋 Copy Score for WhatsApp";
+  shareBtn.textContent = "Copy Score for WhatsApp";
   document.getElementById("gameover-modal").classList.remove("hidden");
 }
 
@@ -349,6 +349,6 @@ function shareResults() {
   const shareText = `☘️ Bailte — ${totalScore.toLocaleString()}/25,000\n${emojis}\nPlay at: ${window.location.href}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
-    document.getElementById("share-btn").textContent = "✅ Copied to Clipboard!";
+    document.getElementById("share-btn").textContent = "Copied to Clipboard!";
   });
 }

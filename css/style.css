@@ -281,10 +281,11 @@ body, html {
 
 .tier-badge {
   display: inline-block;
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   color: #fde68a;
+  white-space: nowrap;
   transition: opacity 0.15s ease, transform 0.2s ease, color 0.15s ease;
 }
 
@@ -321,7 +322,7 @@ body, html {
   to   { width: 100%; opacity: 1; }
 }
 
-/* Pouring Irish Tulip Pint Gauge */
+/* Authentic Tulip Pint Glass (No green border) */
 .pint-gauge-wrap {
   display: flex;
   justify-content: center;
@@ -330,19 +331,17 @@ body, html {
 
 .pint-glass {
   position: relative;
-  width: 92px;
-  height: 112px;
-  background: rgba(9, 15, 23, 0.85);
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  border-top: none;
-  border-radius: 6px 6px 22px 22px;
-  clip-path: polygon(0% 0%, 100% 0%, 88% 100%, 12% 100%);
+  width: 94px;
+  height: 118px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-bottom: 6px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px 4px 18px 18px;
+  clip-path: polygon(2% 0%, 98% 0%, 86% 100%, 14% 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 -6px 14px rgba(0, 0, 0, 0.65);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -8px 14px rgba(0, 0, 0, 0.65);
 }
 
 /* Subtle glass highlight reflection */
@@ -350,10 +349,10 @@ body, html {
   content: "";
   position: absolute;
   top: 6px;
-  left: 10px;
-  width: 6px;
-  height: 82%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
+  left: 12px;
+  width: 5px;
+  height: 80%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.01));
   border-radius: 4px;
   pointer-events: none;
   z-index: 3;
@@ -423,19 +422,14 @@ body, html {
   transition: color 0.15s ease;
 }
 
-
-/* Smooth Pouring Glow & Final Creamy Settle Pop */
-.pint-gauge-wrap.pouring .pint-glass {
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.28), inset 0 -6px 14px rgba(0, 0, 0, 0.65);
+/* Clean glass lighting during pour & settle */
+.pint-gauge-wrap.pouring .pint-glass,
+.pint-gauge-wrap.pop-land .pint-glass {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 14px rgba(0, 0, 0, 0.7);
 }
 
 .pint-gauge-wrap.pop-land {
   animation: scorePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-.pint-gauge-wrap.pop-land .pint-glass {
-  border-color: #34d399;
-  box-shadow: 0 0 22px rgba(52, 211, 153, 0.45);
 }
 
 @keyframes scorePop {
@@ -708,12 +702,12 @@ body, html {
   }
 
   .pint-glass {
-    width: 66px;
-    height: 92px;
+    width: 78px;
+    height: 96px;
   }
 
   .pint-readout {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 
   #result-details {

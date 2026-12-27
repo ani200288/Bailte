@@ -610,7 +610,7 @@ function submitGuess() {
     }
   }, 120);
 
-  // 60fps Animation Loop (Quadratic Ease-Out, Counting UP)
+    // 60fps Animation Loop (Quadratic Ease-Out, Counting DOWN + Dynamic Zoom)
   function animateWave(now) {
     if (completed) return;
 
@@ -623,12 +623,20 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Countdown
+    // 2. Smoothly zoom camera out in sync with the expanding shockwave circle
+    if (currentRadiusMeters > 150) {
+      map.fitBounds(shockwaveCircle.getBounds(), {
+        padding: new L.Point(90, 90),
+        maxZoom: 13,
+        animate: false
+      });
+    }
+
+    // 3. Countdown
     const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
 
-
-    // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
+    // 4. Trigger red strikethrough cascade as wave crosses each km cutoff
     const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
     if (waveTierIdx > activeTierIdx) {
       advanceTierCascade(waveTierIdx);

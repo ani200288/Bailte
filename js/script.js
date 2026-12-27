@@ -282,10 +282,10 @@ function submitGuess() {
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
-  // Golf-Par Formula: 0 = Spot On, soft cap at 150 pts + hint penalties
-  const basePoints = Math.min(150, Math.round(150 * (1 - Math.exp(-distanceKm / 95))));
+  const basePoints = Math.min(250, Math.round(250 * (1 - Math.exp(-distanceKm / 110))));
   const finalRoundScore = basePoints + hintPenalty;
-  const earnedTierIdx = getTierIndexForDistance(distanceKm);
+  const towerStartScore = 250 + hintPenalty;
+
 
   // Record round for final scorecard
   roundHistory.push({

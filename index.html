@@ -16,15 +16,23 @@
   <div class="game-container">
     <!-- Top Header -->
     <header class="top-bar">
-      <div class="brand">
-        <span class="badge">Bailte</span>
+     <div class="brand">
+        <span class="badge">BAILTE</span>
         <span id="round-indicator">Round 1 / 5</span>
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLanguageMode()" title="Switch Road Sign / Gaeilge Only">
+          🇬🇧 / 🇮🇪
+        </button>
       </div>
+
       <div class="target-box">
         <span class="label">FIND THIS TOWN:</span>
-        <h1 id="town-name">Loading...</h1>
+        <div class="road-sign">
+          <span id="town-irish" class="town-irish">Gaillimh</span>
+          <h1 id="town-name">GALWAY</h1>
+        </div>
         <p id="fact-1" class="free-clue">Loading first fact...</p>
       </div>
+
       <div class="score-box">
         <span class="label">TOTAL SCORE</span>
         <span id="total-score">0</span>

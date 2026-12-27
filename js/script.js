@@ -273,7 +273,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Battery Drain + Smooth GPU Zoom)
+// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Settling Pint + Smooth GPU Zoom)
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -319,25 +319,25 @@ function submitGuess() {
   const tierStrike = document.getElementById("tier-strike");
   const scoreBox = document.getElementById("rolling-score-box");
   const scoreNum = document.getElementById("rolling-score");
-  const batteryFill = document.getElementById("battery-fill");
+  const pintFill = document.getElementById("pint-fill");
   const detailsEl = document.getElementById("result-details");
   const skipHintEl = document.getElementById("skip-hint");
 
   modal.classList.remove("hidden");
   skipHintEl.classList.remove("hidden");
 
-  // Reset classes for fresh round (Starts at 100% full bar and drains down)
+  // Reset classes for fresh round (Starts at 100% full pint and settles down)
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
   tierBadge.textContent = REVEAL_TIERS[0].label;
   tierStrike.className = "tier-strike";
 
-  scoreBox.className = "battery-gauge-wrap shaking";
+  scoreBox.className = "pint-gauge-wrap shaking";
   scoreNum.textContent = towerStartScore.toLocaleString();
-  batteryFill.style.width = "100%";
-  batteryFill.style.background = "linear-gradient(90deg, #ef4444, #f59e0b)";
-  detailsEl.innerHTML = `Dropping down the Bailte tower...`;
+  pintFill.style.height = "100%";
+  pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
+  detailsEl.innerHTML = `Settling the pint...`;
 
   // Create expanding Leaflet earthquake circle starting at radius 0
   shockwaveCircle = L.circle(guessCoords, {
@@ -354,19 +354,18 @@ function submitGuess() {
   let animFrameId = null;
   let completed = false;
 
-  // Helper to update battery bar width & color based on live score (0 = best, 250 = worst)
-  function updateBatteryVisual(currentPts) {
-    const pct = Math.min(100, Math.max(4, (currentPts / 250) * 100));
-    batteryFill.style.width = `${pct}%`;
+  // Helper to update pint height & color based on live score (0 = best, 250 = worst)
+  function updatePintVisual(currentPts) {
+    const pct = Math.min(100, Math.max(8, (currentPts / 250) * 100));
+    pintFill.style.height = `${pct}%`;
 
     if (currentPts <= 35) {
-      batteryFill.style.background = "linear-gradient(90deg, #10b981, #34d399)";
-    } else if (currentPts <= 110) {
-      batteryFill.style.background = "linear-gradient(90deg, #f59e0b, #fbbf24)";
+      pintFill.style.background = "linear-gradient(180deg, #065f46 0%, #022c22 100%)";
     } else {
-      batteryFill.style.background = "linear-gradient(90deg, #ef4444, #f87171)";
+      pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
     }
   }
+
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {

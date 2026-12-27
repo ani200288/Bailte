@@ -63,10 +63,21 @@
     </footer>
 
     <!-- Round Result Banner -->
+      <!-- Round Result Reveal Card -->
     <div id="result-modal" class="result-modal hidden">
-      <h2 id="result-title">Great Guess!</h2>
-      <p id="result-details"></p>
+      <div class="tier-cascade-wrap">
+        <span id="tier-badge" class="tier-badge">BAILTE — Ar Fheabhas!</span>
+        <span id="tier-strike" class="tier-strike"></span>
+      </div>
+
+      <div id="rolling-score-box" class="rolling-score-box">
+        +<span id="rolling-score">5,000</span> <small>pts</small>
+      </div>
+
+      <p id="result-details" class="result-details">Scanning distance...</p>
+      <span id="skip-hint" class="skip-hint">Tap anywhere or press Space to skip</span>
     </div>
+
 
     <!-- Final Game Scorecard Modal -->
     <div id="gameover-modal" class="gameover-modal hidden">

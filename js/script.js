@@ -484,7 +484,7 @@ function submitGuess() {
   }, 120);
 
 
-  // 60fps Animation Loop (Quadratic Ease-Out, Counting DOWN + Dynamic Zoom)
+  // 60fps Animation Loop (Battery Drain + Shockwave)
   function animateWave(now) {
     if (completed) return;
 
@@ -497,18 +497,12 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Silky-smooth fractional camera zoom-out & pan toward target
-    const currentZoom = startZoom + (endZoom - startZoom) * easedProgress;
-    const currentLat = guessCoords.lat + (endCenter.lat - guessCoords.lat) * easedProgress;
-    const currentLng = guessCoords.lng + (endCenter.lng - guessCoords.lng) * easedProgress;
-    map.setView([currentLat, currentLng], currentZoom, { animate: false });
-
-
-    // 3. Countdown
+    // 2. Drain battery bar & countdown score
     const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
+    updateBatteryVisual(liveScore);
 
-    // 4. Trigger red strikethrough cascade as wave crosses each km cutoff
+    // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
     const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
     if (waveTierIdx > activeTierIdx) {
       advanceTierCascade(waveTierIdx);
@@ -523,6 +517,7 @@ function submitGuess() {
 
   animFrameId = requestAnimationFrame(animateWave);
 }
+
 
 // 7. Advance Round or Show Final Scorecard
 function nextRound() {

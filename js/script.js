@@ -317,6 +317,7 @@ function submitGuess() {
   const tierStrike = document.getElementById("tier-strike");
   const scoreBox = document.getElementById("rolling-score-box");
   const scoreNum = document.getElementById("rolling-score");
+  const pintReadout = document.querySelector(".pint-readout");
   const pintFill = document.getElementById("pint-fill");
   const detailsEl = document.getElementById("result-details");
   const skipHintEl = document.getElementById("skip-hint");
@@ -333,8 +334,8 @@ function submitGuess() {
 
   scoreBox.className = "pint-gauge-wrap pouring";
   scoreNum.textContent = "0";
+  pintReadout.style.color = "#f87171";
   pintFill.style.height = "0%";
-  pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
   detailsEl.innerHTML = `Pouring your pint...`;
 
   // Create expanding Leaflet pulse circle starting at radius 0
@@ -352,18 +353,20 @@ function submitGuess() {
   let animFrameId = null;
   let completed = false;
 
-  // Helper to fill pint glass upward based on earned points (0 -> 2,000)
+  // Helper to fill pint glass upward & dynamically shift score number color
   function updatePintVisual(currentPts) {
     const pct = Math.min(100, Math.max(0, (currentPts / 2000) * 100));
     pintFill.style.height = `${pct}%`;
 
-    // Turn celebratory emerald stout when pouring a near-full pint (1,600+ pts)
-    if (currentPts >= 1600) {
-      pintFill.style.background = "linear-gradient(180deg, #065f46 0%, #022c22 100%)";
+    if (currentPts >= 1400) {
+      pintReadout.style.color = "#34d399"; // Emerald green (Great pour!)
+    } else if (currentPts >= 600) {
+      pintReadout.style.color = "#fbbf24"; // Warm gold (Solid)
     } else {
-      pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
+      pintReadout.style.color = "#f87171"; // Soft coral red (Low score)
     }
   }
+
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {

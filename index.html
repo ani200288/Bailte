@@ -62,21 +62,26 @@
       </div>
     </footer>
 
-    <!-- Round Result Banner -->
-      <!-- Round Result Reveal Card -->
+    <!-- Round Result Reveal Card -->
     <div id="result-modal" class="result-modal hidden">
       <div class="tier-cascade-wrap">
         <span id="tier-badge" class="tier-badge">BAILTE — Ar Fheabhas!</span>
         <span id="tier-strike" class="tier-strike"></span>
       </div>
 
-      <div id="rolling-score-box" class="rolling-score-box">
-        +<span id="rolling-score">5,000</span> <small>pts</small>
+      <!-- Phone Battery / Health Gauge (Drains down toward 0) -->
+      <div id="rolling-score-box" class="battery-gauge-wrap">
+        <div class="battery-shell">
+          <div id="battery-fill" class="battery-fill" style="width: 100%;"></div>
+          <span class="battery-readout"><span id="rolling-score">250</span> <small>pts</small></span>
+        </div>
+        <div class="battery-nub"></div>
       </div>
 
-      <p id="result-details" class="result-details">Scanning distance...</p>
+      <p id="result-details" class="result-details">Dropping down the Bailte tower...</p>
       <span id="skip-hint" class="skip-hint">Tap anywhere or press Space to skip</span>
     </div>
+
 
 
     <!-- Final Game Scorecard Modal -->

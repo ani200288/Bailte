@@ -1,0 +1,3153 @@
+[
+  {
+    "city": "Dublin",
+    "irish": "Baile Átha Cliath",
+    "lat": 53.3497,
+    "lng": -6.2603,
+    "admin_name": "Dublin",
+    "population": 1534900,
+    "facts": [
+      "Founded as a Viking settlement and home to the Book of Kells and Guinness Storehouse.",
+      "Ireland's largest city and capital, located in Leinster.",
+      "Straddles the mouth of the River Liffey, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Finglas",
+    "irish": "Fionnghlas",
+    "lat": 53.4597,
+    "lng": -6.2181,
+    "admin_name": "Dublin",
+    "population": 296214,
+    "facts": [
+      "Its name translates from Irish as 'Clear Stream' and is home to a famous Celtic high cross.",
+      "A major northside residential suburb, located in Leinster.",
+      "Lies just south of the M50 motorway, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Cork",
+    "irish": "Corcaigh",
+    "lat": 51.9,
+    "lng": -8.4731,
+    "admin_name": "Cork",
+    "population": 222333,
+    "facts": [
+      "Its city centre is built on an island between two channels of the River Lee, famous for the English Market.",
+      "Known locally as the 'Rebel City', located in Munster.",
+      "Ireland's second-largest city in the Republic, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Galway",
+    "irish": "Gaillimh",
+    "lat": 53.2719,
+    "lng": -9.0488,
+    "admin_name": "Galway",
+    "population": 83456,
+    "facts": [
+      "Famous for its bohemian Latin Quarter, Claddagh rings, and annual international arts festival.",
+      "Known as the 'City of the Tribes', located in Connacht.",
+      "Sits where the River Corrib meets the Atlantic, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Tallaght",
+    "irish": "Tamhlacht",
+    "lat": 53.2886,
+    "lng": -6.3572,
+    "admin_name": "Dublin",
+    "population": 81022,
+    "facts": [
+      "Home to Shamrock Rovers FC and an ancient monastic site founded by Saint Maelruain.",
+      "A major suburban hub at the foothills of the mountains, located in Leinster.",
+      "Serves as the county town of South Dublin, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Limerick",
+    "irish": "Luimneach",
+    "lat": 52.6653,
+    "lng": -8.6238,
+    "admin_name": "Limerick",
+    "population": 62702,
+    "facts": [
+      "Dominated by the 13th-century King John's Castle and famous for its rugby heritage at Thomond Park.",
+      "Known as the 'Treaty City', located in Munster.",
+      "Sits at the head of the Shannon Estuary, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Lucan",
+    "irish": "Leamhcán",
+    "lat": 53.3544,
+    "lng": -6.4486,
+    "admin_name": "Dublin",
+    "population": 57550,
+    "facts": [
+      "Once a fashionable 18th-century spa resort famous for its sulphurous mineral springs.",
+      "Sits along the River Liffey near the Kildare border, located in Leinster.",
+      "Located 13 km west of the capital's city centre, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Ballyfermot",
+    "irish": "Baile Formaid",
+    "lat": 53.35,
+    "lng": -6.3667,
+    "admin_name": "Dublin",
+    "population": 50013,
+    "facts": [
+      "Developed heavily in the 1940s and 50s and bordered by the Grand Canal to the south.",
+      "A well-known west-side suburb, located in Leinster.",
+      "Lies between Inchicore and Palmerstown, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Waterford",
+    "irish": "Port Láirge",
+    "lat": 52.2583,
+    "lng": -7.119,
+    "admin_name": "Waterford",
+    "population": 48369,
+    "facts": [
+      "Ireland's oldest city, founded by Vikings in 914 AD and world-famous for its crystal glassware.",
+      "Anchors the 'Viking Triangle' in the south-east, located in Munster.",
+      "Sits at the head of a long harbour on the River Suir, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Clondalkin",
+    "irish": "Cluain Dolcáin",
+    "lat": 53.3187,
+    "lng": -6.4092,
+    "admin_name": "Dublin",
+    "population": 47938,
+    "facts": [
+      "Features one of Ireland's best-preserved 8th-century round towers standing right in the village.",
+      "A historic suburban town near the Naas Road, located in Leinster.",
+      "Lies 10 km west of the city centre, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Dundalk",
+    "irish": "Dún Dealgan",
+    "lat": 54.0044,
+    "lng": -6.4003,
+    "admin_name": "Louth",
+    "population": 43112,
+    "facts": [
+      "Associated with the legendary warrior Cú Chulainn and home to a major stadium horse-racing track.",
+      "A major border town halfway between Dublin and Belfast, located in Leinster.",
+      "Serves as the county town on the Castletown River, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Drogheda",
+    "irish": "Droichead Átha",
+    "lat": 53.715,
+    "lng": -6.3525,
+    "admin_name": "Louth",
+    "population": 40956,
+    "facts": [
+      "Guarded by the massive 13th-century St. Laurence's Gate and close to the prehistoric Brú na Bóinne tombs.",
+      "An industrial and port town on the River Boyne, located in Leinster.",
+      "Sits near the east coast just north of the Meath border, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Swords",
+    "irish": "Sord Cholm Cille",
+    "lat": 53.4597,
+    "lng": -6.2181,
+    "admin_name": "Dublin",
+    "population": 40776,
+    "facts": [
+      "Home to a restored medieval castle and an ancient holy well dedicated to Saint Colmcille.",
+      "A fast-growing town right beside Ireland's busiest airport, located in Leinster.",
+      "Serves as the administrative capital of Fingal, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Navan",
+    "irish": "An Uaimh",
+    "lat": 53.6528,
+    "lng": -6.6814,
+    "admin_name": "Meath",
+    "population": 33886,
+    "facts": [
+      "Historically renowned for its carpet-making industry and sits where the Blackwater meets the Boyne.",
+      "The largest town in the Royal County, located in Leinster.",
+      "Lies in the heart of the Boyne Valley, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Blackrock",
+    "irish": "An Charraig Dhubh",
+    "lat": 53.3015,
+    "lng": -6.1778,
+    "admin_name": "Dublin",
+    "population": 28557,
+    "facts": [
+      "Famous for its historic covered market, seafront park, and prestigious rugby-playing college.",
+      "A coastal suburb on the DART rail line, located in Leinster.",
+      "Overlooks the southern shore of Dublin Bay, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Ennis",
+    "irish": "Inis",
+    "lat": 52.8463,
+    "lng": -8.9807,
+    "admin_name": "Clare",
+    "population": 27923,
+    "facts": [
+      "Famous for its narrow medieval laneways and hosting the annual Fleadh Nua traditional music festival.",
+      "A bustling market town on the River Fergus, located in Munster.",
+      "Serves as the county town of the Banner County, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Douglas",
+    "irish": "Dúglas",
+    "lat": 51.8766,
+    "lng": -8.4358,
+    "admin_name": "Cork",
+    "population": 26883,
+    "facts": [
+      "Once a major sailcloth and woollen mill village that grew into a busy commercial suburb.",
+      "Sits on the south-eastern edge of Ireland's second city, located in Munster.",
+      "Lies near the estuary of the Douglas River, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Tralee",
+    "irish": "Trá Lí",
+    "lat": 52.2721,
+    "lng": -9.7026,
+    "admin_name": "Kerry",
+    "population": 26079,
+    "facts": [
+      "World-famous for its annual international Rose festival and gateway to the Dingle Peninsula.",
+      "The largest town in the Kingdom, located in Munster.",
+      "Sits at the neck of a scenic bay on the west coast, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Newbridge",
+    "irish": "Droichead Nua",
+    "lat": 53.1767,
+    "lng": -6.8019,
+    "admin_name": "Kildare",
+    "population": 24366,
+    "facts": [
+      "Famous for its silverware craftsmanship and sits right beside the Curragh plains.",
+      "A major commuter and retail town on the River Liffey, located in Leinster.",
+      "Lies between Naas and Kildare town, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Carlow",
+    "irish": "Ceatharlach",
+    "lat": 52.8306,
+    "lng": -6.9317,
+    "admin_name": "Carlow",
+    "population": 24272,
+    "facts": [
+      "Home to the iconic Brownshill Dolmen, which boasts the heaviest capstone in Europe.",
+      "An inland town straddling the River Barrow, located in Leinster.",
+      "Serves as the county town of Ireland's second-smallest county, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Dún Laoghaire",
+    "irish": "Dún Laoghaire",
+    "lat": 53.3,
+    "lng": -6.14,
+    "admin_name": "Dublin",
+    "population": 23857,
+    "facts": [
+      "Famous for its two Victorian granite piers, the People's Park, and the James Joyce Martello Tower nearby.",
+      "A major coastal harbour and sailing hub, located in Leinster.",
+      "Sits 12 km south-east of the capital's city centre, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Portlaoise",
+    "irish": "Port Laoise",
+    "lat": 53.0309,
+    "lng": -7.3008,
+    "admin_name": "Laois",
+    "population": 23494,
+    "facts": [
+      "Originally built around a 16th-century Tudor fort and sits near the Rock of Dunamase.",
+      "A major road and rail crossroads in the midlands, located in Leinster.",
+      "Serves as the county town of the O'Moore County, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Rathfarnham",
+    "irish": "Ráth Fearnáin",
+    "lat": 53.2988,
+    "lng": -6.2854,
+    "admin_name": "Dublin",
+    "population": 23276,
+    "facts": [
+      "Home to an Elizabethan castle and Marlay Park, the starting point of the Wicklow Way.",
+      "A leafy southside residential area near the mountains, located in Leinster.",
+      "Lies between Terenure and Dundrum, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Athlone",
+    "irish": "Baile Átha Luain",
+    "lat": 53.4236,
+    "lng": -7.9425,
+    "admin_name": "Westmeath",
+    "population": 22869,
+    "facts": [
+      "Home to Sean's Bar, certified as the oldest pub in Ireland, and sits at the geographical centre of the island.",
+      "A strategic crossing point on the River Shannon just south of Lough Ree, located in Leinster.",
+      "Straddles the Roscommon border on the midlands motorway, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Ashtown",
+    "irish": "Baile an Ásaigh",
+    "lat": 53.3754,
+    "lng": -6.3326,
+    "admin_name": "Dublin",
+    "population": 22740,
+    "facts": [
+      "Sits right on the northern edge of the Phoenix Park and along the Royal Canal.",
+      "A residential neighbourhood in the north-west suburbs, located in Leinster.",
+      "Lies between Cabra and Castleknock, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Kilkenny",
+    "irish": "Cill Chainnigh",
+    "lat": 52.6506,
+    "lng": -7.2514,
+    "admin_name": "Kilkenny",
+    "population": 22179,
+    "facts": [
+      "Known as the 'Marble City', famous for its 12th-century Norman castle, medieval mile, and hurling obsession.",
+      "A vibrant inland city on the River Nore, located in Leinster.",
+      "Serves as the county capital of the Cats, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Naas",
+    "irish": "An Nás",
+    "lat": 53.2158,
+    "lng": -6.6669,
+    "admin_name": "Kildare",
+    "population": 21393,
+    "facts": [
+      "Once the ancient seat of the Kings of Leinster and home to Punchestown Racecourse nearby.",
+      "A bustling commuter town along the M7 motorway, located in Leinster.",
+      "Serves as the county town of the Lilywhites, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Mullingar",
+    "irish": "An Muileann gCearr",
+    "lat": 53.5224,
+    "lng": -7.3378,
+    "admin_name": "Westmeath",
+    "population": 20928,
+    "facts": [
+      "Famous for its surrounding angling lakes—Lough Ennell and Lough Owel—and birthplace of Niall Horan.",
+      "A major midlands market town on the Royal Canal, located in Leinster.",
+      "Serves as the county town of the Lake County, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Celbridge",
+    "irish": "Cill Droichid",
+    "lat": 53.3326,
+    "lng": -6.535,
+    "admin_name": "Kildare",
+    "population": 20601,
+    "facts": [
+      "Home to Castletown House, Ireland's grandest Palladian country mansion, and linked to Arthur Guinness.",
+      "A riverside town on the Liffey just west of Dublin, located in Leinster.",
+      "Lies between Lucan and Maynooth, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Wexford",
+    "irish": "Loch Garman",
+    "lat": 52.3383,
+    "lng": -6.4617,
+    "admin_name": "Wexford",
+    "population": 20188,
+    "facts": [
+      "World-famous for its annual opera festival and sits at the mouth of the River Slaney.",
+      "A historic Viking port town in the sunny south-east, located in Leinster.",
+      "Serves as the county town of the Model County, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Letterkenny",
+    "irish": "Leitir Ceanainn",
+    "lat": 54.9566,
+    "lng": -7.7204,
+    "admin_name": "Donegal",
+    "population": 19274,
+    "facts": [
+      "Boasts one of the longest main streets in Ireland and sits at the head of Lough Swilly.",
+      "The largest town in the north-west, located in Ulster.",
+      "Acts as the commercial hub of the Hills, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Sligo",
+    "irish": "Sligeach",
+    "lat": 54.2667,
+    "lng": -8.4833,
+    "admin_name": "Sligo",
+    "population": 19199,
+    "facts": [
+      "Forever linked to poet W.B. Yeats and overlooked by the flat-topped mountain Benbulben.",
+      "A coastal port town between Lough Gill and the Atlantic, located in Connacht.",
+      "Serves as the county town of Yeats Country, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Malahide",
+    "irish": "Mullach Íde",
+    "lat": 53.4508,
+    "lng": -6.1544,
+    "admin_name": "Dublin",
+    "population": 18608,
+    "facts": [
+      "Famous for its 12th-century castle, marina, and international cricket ground.",
+      "A scenic coastal village on the northern DART line, located in Leinster.",
+      "Sits on the Broadmeadow Estuary north of Portmarnock, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Clonmel",
+    "irish": "Cluain Meala",
+    "lat": 52.3539,
+    "lng": -7.7116,
+    "admin_name": "Tipperary",
+    "population": 18369,
+    "facts": [
+      "Its Irish name means 'Meadow of Honey' and it is famous for cider-making and greyhound coursing.",
+      "Surrounded by the Comeragh Mountains along the River Suir, located in Munster.",
+      "Serves as the largest town in the Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Carrigaline",
+    "irish": "Carraig Uí Leighin",
+    "lat": 51.8142,
+    "lng": -8.3925,
+    "admin_name": "Cork",
+    "population": 18239,
+    "facts": [
+      "Historically known for its pottery works and sits along the Owenabue River near Crosshaven.",
+      "A fast-growing commuter town south of the city, located in Munster.",
+      "Lies on the western side of Cork Harbour, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Stillorgan",
+    "irish": "Stigh Lorgan",
+    "lat": 53.2888,
+    "lng": -6.1958,
+    "admin_name": "Dublin",
+    "population": 18212,
+    "facts": [
+      "Opened Ireland's very first indoor shopping centre in 1966.",
+      "A busy southside suburban hub along the N11 corridor, located in Leinster.",
+      "Lies inland between Blackrock and Dundrum, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Terenure",
+    "irish": "Tír an Iúir",
+    "lat": 53.3097,
+    "lng": -6.2853,
+    "admin_name": "Dublin",
+    "population": 17972,
+    "facts": [
+      "Its Irish name means 'Land of the Yew Tree' and it sits right beside Bushy Park.",
+      "A leafy southside village crossroads, located in Leinster.",
+      "Lies between Rathmines and Templeogue, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Maynooth",
+    "irish": "Maigh Nuad",
+    "lat": 53.385,
+    "lng": -6.5936,
+    "admin_name": "Kildare",
+    "population": 17259,
+    "facts": [
+      "Ireland's only university town outside a major city, anchored by the historic FitzGerald castle.",
+      "Sits on the Royal Canal just west of the Dublin border, located in Leinster.",
+      "Lies between Leixlip and Kilcock, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Leixlip",
+    "irish": "Léim an Bhradáin",
+    "lat": 53.3636,
+    "lng": -6.4864,
+    "admin_name": "Kildare",
+    "population": 16733,
+    "facts": [
+      "Takes its name from the Old Norse for 'Salmon Leap' and is where Arthur Guinness brewed his first ale.",
+      "A high-tech manufacturing town where the Rye Water meets the Liffey, located in Leinster.",
+      "Sits on the eastern border with Lucan, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Ballincollig",
+    "irish": "Baile an Chollaigh",
+    "lat": 51.8883,
+    "lng": -8.5873,
+    "admin_name": "Cork",
+    "population": 16308,
+    "facts": [
+      "Home to historic Royal Gunpowder Mills set inside a sprawling riverside regional park.",
+      "A large satellite town on the River Lee west of the city, located in Munster.",
+      "Lies along the N22 road heading toward Macroom, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Bettystown",
+    "irish": "Baile an Bhiataigh",
+    "lat": 53.7014,
+    "lng": -6.2461,
+    "admin_name": "Meath",
+    "population": 15642,
+    "facts": [
+      "Famous for its long sandy beach where the historic Tara Brooch was discovered in 1850.",
+      "A popular seaside commuter village on the east coast, located in Leinster.",
+      "Lies just south of the River Boyne estuary, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Donacarney",
+    "irish": "Dún Uí Chearnaigh",
+    "lat": 53.7094,
+    "lng": -6.2783,
+    "admin_name": "Meath",
+    "population": 15642,
+    "facts": [
+      "An ancient monastic settlement whose name translates as 'Fort of Ó Cearnaigh'.",
+      "Sits inland just west of Bettystown and Laytown, located in Leinster.",
+      "Lies near the Boyne estuary south of Drogheda, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Tullamore",
+    "irish": "Tulach Mhór",
+    "lat": 53.2667,
+    "lng": -7.5,
+    "admin_name": "Offaly",
+    "population": 14607,
+    "facts": [
+      "World-famous for its Irish whiskey heritage and hosts one of the country's largest annual agricultural shows.",
+      "A major midlands commercial town on the Grand Canal, located in Leinster.",
+      "Serves as the county town of the Faithful County, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Greystones",
+    "irish": "Na Clocha Liatha",
+    "lat": 53.144,
+    "lng": -6.072,
+    "admin_name": "Wicklow",
+    "population": 14569,
+    "facts": [
+      "Named after a kilometre-long stretch of grey coastal rocks and connected to Dublin by the DART rail line.",
+      "A scenic harbour town just south of Bray Head, located in Leinster.",
+      "Lies on the eastern coast of the Garden of Ireland, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Killarney",
+    "irish": "Cill Airne",
+    "lat": 52.0588,
+    "lng": -9.5072,
+    "admin_name": "Kerry",
+    "population": 14412,
+    "facts": [
+      "Ireland's premier tourist town, gateway to the Ring of Kerry, Muckross House, and Ross Castle.",
+      "Surrounded by MacGillycuddy's Reeks and three famous lakes, located in Munster.",
+      "Sits in the heart of the Kingdom, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Midleton",
+    "irish": "Mainistir na Corann",
+    "lat": 51.9088,
+    "lng": -8.1747,
+    "admin_name": "Cork",
+    "population": 13906,
+    "facts": [
+      "Home to the historic distillery that produces Jameson Irish Whiskey and famous for its Saturday farmers' market.",
+      "A busy market town along the Owenacurra River, located in Munster.",
+      "Lies halfway between Cork city and Youghal, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Arklow",
+    "irish": "An tInbhear Mór",
+    "lat": 52.7941,
+    "lng": -6.1649,
+    "admin_name": "Wicklow",
+    "population": 13399,
+    "facts": [
+      "Historically renowned for shipbuilding and pottery, sitting where the Avoca River meets the Irish Sea.",
+      "A coastal port town along the M11 motorway, located in Leinster.",
+      "Lies in the south-east corner of the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Wicklow",
+    "irish": "Cill Mhantáin",
+    "lat": 52.9779,
+    "lng": -6.033,
+    "admin_name": "Wicklow",
+    "population": 12957,
+    "facts": [
+      "Founded by Vikings as 'Wykinglo' and home to the atmospheric Black Castle ruins overlooking the sea.",
+      "A coastal harbour town south of the Murrough wetlands, located in Leinster.",
+      "Serves as the administrative county town, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Cobh",
+    "irish": "An Cóbh",
+    "lat": 51.851,
+    "lng": -8.2967,
+    "admin_name": "Cork",
+    "population": 12347,
+    "facts": [
+      "Famous as the final port of call for the RMS Titanic in 1912 and known for its colourful 'Deck of Cards' houses.",
+      "Sits on the south shore of Great Island in a massive natural harbour, located in Munster.",
+      "Overlooks Spike Island and Haulbowline, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Enniscorthy",
+    "irish": "Inis Córthaidh",
+    "lat": 52.5021,
+    "lng": -6.5659,
+    "admin_name": "Wexford",
+    "population": 12310,
+    "facts": [
+      "Dominated by a Norman castle and overlooked by Vinegar Hill, site of a famous 1798 rebellion battle.",
+      "A historic hillside town on the River Slaney, located in Leinster.",
+      "Sits in the centre of the Model County, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Castlebar",
+    "irish": "Caisleán an Bharraigh",
+    "lat": 53.8608,
+    "lng": -9.2988,
+    "admin_name": "Mayo",
+    "population": 12068,
+    "facts": [
+      "Site of the 'Races of Castlebar' in 1798 and birthplace of the Irish Land League.",
+      "The largest town in the western county, located in Connacht.",
+      "Serves as the county town just north-east of Westport, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Cavan",
+    "irish": "An Cabhán",
+    "lat": 53.991,
+    "lng": -7.3601,
+    "admin_name": "Cavan",
+    "population": 11741,
+    "facts": [
+      "Surrounded by drumlin hills and famous for having 365 lakes—one for every day of the year.",
+      "An inland border-region market town, located in Ulster.",
+      "Serves as the county town of the Breffni County, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Gorey",
+    "irish": "Guaire",
+    "lat": 52.6769,
+    "lng": -6.2917,
+    "admin_name": "Wexford",
+    "population": 11517,
+    "facts": [
+      "A bustling boutique shopping town located just inland from the popular Courtown holiday beaches.",
+      "Sits along the M11 corridor near the Wicklow border, located in Leinster.",
+      "Anchors the northern end of the Model County, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Tramore",
+    "irish": "Trá Mhór",
+    "lat": 52.1588,
+    "lng": -7.1463,
+    "admin_name": "Waterford",
+    "population": 11277,
+    "facts": [
+      "Its Irish name means 'Big Strand', famous for its 5 km beach, surfing, and iconic Metal Man beacon.",
+      "A lively seaside resort on the south coast, located in Munster.",
+      "Lies 13 km south of Ireland's oldest city, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Palmerstown",
+    "irish": "Baile Phámar",
+    "lat": 53.35,
+    "lng": -6.379,
+    "admin_name": "Dublin",
+    "population": 11130,
+    "facts": [
+      "Sits along the southern banks of the River Liffey beside the M50/N4 interchange.",
+      "A westside suburban village between Chapelizod and Lucan, located in Leinster.",
+      "Lies 8 km west of the city centre, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Athy",
+    "irish": "Baile Átha Í",
+    "lat": 52.99,
+    "lng": -6.99,
+    "admin_name": "Kildare",
+    "population": 11035,
+    "facts": [
+      "Home to White's Castle and the world's only permanent museum dedicated to Antarctic explorer Ernest Shackleton.",
+      "Sits where the Grand Canal meets the River Barrow, located in Leinster.",
+      "Lies in the south-west corner of the Lilywhite county, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Longford",
+    "irish": "An Longfort",
+    "lat": 53.727,
+    "lng": -7.7998,
+    "admin_name": "Longford",
+    "population": 10952,
+    "facts": [
+      "Dominated by the neoclassical St. Mel's Cathedral, famously restored after a 2009 Christmas Day fire.",
+      "A midlands market town on the River Camlin, located in Leinster.",
+      "Serves as the county town of the Slashers, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Rush",
+    "irish": "An Ros",
+    "lat": 53.5218,
+    "lng": -6.0891,
+    "admin_name": "Dublin",
+    "population": 10875,
+    "facts": [
+      "Traditionally known as the 'Market Garden of Ireland' for its glasshouses and sandy beaches.",
+      "A coastal town between Lusk and Skerries, located in Leinster.",
+      "Sits along the northern Fingal coast, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Skerries",
+    "irish": "Na Sceirí",
+    "lat": 53.5828,
+    "lng": -6.1083,
+    "admin_name": "Dublin",
+    "population": 10743,
+    "facts": [
+      "Famous for its restored windmills, west-facing harbour, and offshore islands where Saint Patrick landed.",
+      "A picturesque seaside town on the northern commuter rail line, located in Leinster.",
+      "Lies near the north-eastern coast of Fingal, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Killiney",
+    "irish": "Cill Iníon Léinín",
+    "lat": 53.2651,
+    "lng": -6.1137,
+    "admin_name": "Dublin",
+    "population": 10600,
+    "facts": [
+      "Famous for its sweeping bay often compared to the Bay of Naples and its celebrity hilltop residents.",
+      "A scenic coastal suburb south of Dalkey, located in Leinster.",
+      "Overlooks the Irish Sea south of Dún Laoghaire, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Ratoath",
+    "irish": "Ráth Tó",
+    "lat": 53.5075,
+    "lng": -6.4627,
+    "admin_name": "Meath",
+    "population": 10077,
+    "facts": [
+      "Sits right beside Fairyhouse Racecourse, home of the Irish Grand National.",
+      "A fast-growing commuter town just north-west of Dublin, located in Leinster.",
+      "Lies between Ashbourne and Dunshaughlin, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Glanmire",
+    "irish": "Gleann Maghair",
+    "lat": 51.9288,
+    "lng": -8.385,
+    "admin_name": "Cork",
+    "population": 9903,
+    "facts": [
+      "Nestled in a wooded valley along the Glashaboy River just north of the River Lee.",
+      "A rapidly growing suburban village north-east of the city, located in Munster.",
+      "Lies just off the M8 motorway entering the Rebel city, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Nenagh",
+    "irish": "An tAonach",
+    "lat": 52.8632,
+    "lng": -8.1995,
+    "admin_name": "Tipperary",
+    "population": 9895,
+    "facts": [
+      "Anchored by a massive 13th-century circular castle keep and sits just south-east of Lough Derg.",
+      "The largest town in the northern half of its county, located in Munster.",
+      "Lies along the M7 motorway between Limerick and Roscrea, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Donabate",
+    "irish": "Domhnach Bat",
+    "lat": 53.4872,
+    "lng": -6.1517,
+    "admin_name": "Dublin",
+    "population": 9669,
+    "facts": [
+      "Home to Newbridge House and Farm, set on a peninsula between two tidal estuaries.",
+      "A coastal commuter town north of Malahide, located in Leinster.",
+      "Sits on the Fingal coast east of the M1 motorway, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Portarlington",
+    "irish": "Cúil an tSúdaire",
+    "lat": 53.1611,
+    "lng": -7.1903,
+    "admin_name": "Laois",
+    "population": 9288,
+    "facts": [
+      "Founded by French Huguenot refugees in the 1690s and sits on a major railway junction.",
+      "Straddles the River Barrow right on the Offaly border, located in Leinster.",
+      "Lies north-east of Portlaoise, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Shannon",
+    "irish": "An tSionna",
+    "lat": 52.7137,
+    "lng": -8.8686,
+    "admin_name": "Clare",
+    "population": 9222,
+    "facts": [
+      "Ireland's newest town, built in the 1960s around its international airport and the world's first duty-free shop.",
+      "Sits on the northern bank of Ireland's longest river estuary, located in Munster.",
+      "Lies between Limerick city and Ennis, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Lusk",
+    "irish": "Lusca",
+    "lat": 53.526,
+    "lng": -6.167,
+    "admin_name": "Dublin",
+    "population": 8806,
+    "facts": [
+      "Features a unique medieval church tower built alongside an ancient 9th-century round tower.",
+      "A historic north-county village just inland from Rush, located in Leinster.",
+      "Lies between Swords and Skerries in Fingal, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "New Ross",
+    "irish": "Ros Mhic Thriúin",
+    "lat": 52.3956,
+    "lng": -6.9451,
+    "admin_name": "Wexford",
+    "population": 8610,
+    "facts": [
+      "Home to the Dunbrody Famine Ship replica and ancestral homestead of US President John F. Kennedy.",
+      "A steep riverside port town on the River Barrow, located in Leinster.",
+      "Sits on the western border with Kilkenny, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Youghal",
+    "irish": "Eochaill",
+    "lat": 51.9517,
+    "lng": -7.8456,
+    "admin_name": "Cork",
+    "population": 8564,
+    "facts": [
+      "A historic walled seaport where Sir Walter Raleigh once served as mayor and where Moby Dick was filmed.",
+      "Sits at the mouth of the River Blackwater, located in Munster.",
+      "Lies on the eastern coastal border with Waterford, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Tuam",
+    "irish": "Tuaim",
+    "lat": 53.5167,
+    "lng": -8.85,
+    "admin_name": "Galway",
+    "population": 8200,
+    "facts": [
+      "Famous for its two cathedrals and as the birthplace of Irish folk-rock band The Saw Doctors.",
+      "A historic market town north of the county capital, located in Connacht.",
+      "Lies along the N17 road heading toward Sligo, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Thurles",
+    "irish": "Durlas",
+    "lat": 52.6789,
+    "lng": -7.8144,
+    "admin_name": "Tipperary",
+    "population": 8185,
+    "facts": [
+      "The birthplace of the Gaelic Athletic Association (GAA) in 1884 and home to Semple Stadium.",
+      "A major cathedral and rail town on the River Suir, located in Munster.",
+      "Sits in the heart of the Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Dungarvan",
+    "irish": "Dún Garbhán",
+    "lat": 52.0845,
+    "lng": -7.6397,
+    "admin_name": "Waterford",
+    "population": 7991,
+    "facts": [
+      "Anchors the coastal end of the popular 46 km Waterford Greenway cycling trail.",
+      "A scenic harbour town overlooked by the Comeragh Mountains, located in Munster.",
+      "Serves as the administrative centre of the west of its county, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Monaghan",
+    "irish": "Muineachán",
+    "lat": 54.2478,
+    "lng": -6.9708,
+    "admin_name": "Monaghan",
+    "population": 7894,
+    "facts": [
+      "Surrounded by drumlin hills and lakes, famous for its historic Carrickmacross and Monaghan lace.",
+      "A border-region market town near Armagh and Tyrone, located in Ulster.",
+      "Serves as the county town of the Farney County, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Edenderry",
+    "irish": "Éadan Doire",
+    "lat": 53.345,
+    "lng": -7.0512,
+    "admin_name": "Offaly",
+    "population": 7888,
+    "facts": [
+      "Sits on a spur of the Grand Canal near the vast Bog of Allen.",
+      "An eastern midlands town close to the Kildare and Meath borders, located in Leinster.",
+      "Lies in the north-east corner of the Faithful County, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Kildare",
+    "irish": "Cill Dara",
+    "lat": 53.1569,
+    "lng": -6.909,
+    "admin_name": "Kildare",
+    "population": 7538,
+    "facts": [
+      "Founded by Saint Brigid in the 5th century and world-famous for the Irish National Stud and Japanese Gardens.",
+      "A historic heritage town bordering the Curragh plains, located in Leinster.",
+      "Shares its name with the surrounding Short Grass County, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Clane",
+    "irish": "Claonadh",
+    "lat": 53.292,
+    "lng": -6.6855,
+    "admin_name": "Kildare",
+    "population": 7280,
+    "facts": [
+      "Site of an ancient 6th-century abbey and sits along a scenic stretch of the River Liffey.",
+      "A commuter town west of Celbridge and Straffan, located in Leinster.",
+      "Lies north of Naas in the Short Grass County, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Newcastle West",
+    "irish": "An Caisleán Nua Thiar",
+    "lat": 52.451,
+    "lng": -9.0546,
+    "admin_name": "Limerick",
+    "population": 7209,
+    "facts": [
+      "Anchored by the medieval Desmond Castle and sits on the River Arra.",
+      "The largest town in its county outside the city, located in Munster.",
+      "Lies along the N21 route heading toward Kerry, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Westport",
+    "irish": "Cathair na Mart",
+    "lat": 53.7964,
+    "lng": -9.5386,
+    "admin_name": "Mayo",
+    "population": 6872,
+    "facts": [
+      "One of Ireland's few planned towns, featuring a tree-lined Georgian mall and historic Westport House.",
+      "Overlooked by Ireland's holiest pilgrimage mountain, located in Connacht.",
+      "Sits at the south-east corner of Clew Bay, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Buncrana",
+    "irish": "Bun Cranncha",
+    "lat": 55.1364,
+    "lng": -7.456,
+    "admin_name": "Donegal",
+    "population": 6785,
+    "facts": [
+      "The main town on the scenic Inishowen Peninsula, sitting on the eastern shore of Lough Swilly.",
+      "A popular northern seaside resort town, located in Ulster.",
+      "Lies north-west of Derry across the border, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Fermoy",
+    "irish": "Mainistir Fhear Maí",
+    "lat": 52.142,
+    "lng": -8.2761,
+    "admin_name": "Cork",
+    "population": 6720,
+    "facts": [
+      "Developed around a historic British military barracks and famous for salmon fishing on the River Blackwater.",
+      "A market town along the M8 motorway, located in Munster.",
+      "Lies in the north-east of the Rebel County, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Carrigtwohill",
+    "irish": "Carraig Thuathail",
+    "lat": 51.9,
+    "lng": -8.2667,
+    "admin_name": "Cork",
+    "population": 6665,
+    "facts": [
+      "Home to the nearby Barryscourt Castle, a restored 16th-century tower house.",
+      "A fast-growing town on the commuter rail line east of the city, located in Munster.",
+      "Lies between Glanmire and Midleton, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Dunshaughlin",
+    "irish": "Dún Seachlainn",
+    "lat": 53.5118,
+    "lng": -6.5395,
+    "admin_name": "Meath",
+    "population": 6644,
+    "facts": [
+      "Named after Saint Seachnall, a contemporary of Saint Patrick, and sits close to the Hill of Tara.",
+      "A commuter town along the M3 motorway, located in Leinster.",
+      "Lies between Clonee and Navan, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Ballinasloe",
+    "irish": "Béal Átha na Sluaighe",
+    "lat": 53.3275,
+    "lng": -8.2194,
+    "admin_name": "Galway",
+    "population": 6597,
+    "facts": [
+      "World-famous for hosting the Great October Horse Fair, one of Europe's oldest annual fairs.",
+      "Sits on the River Suck near the Roscommon border, located in Connacht.",
+      "Anchors the eastern end of the Tribesmen's county, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Roscommon",
+    "irish": "Ros Comáin",
+    "lat": 53.6333,
+    "lng": -8.1833,
+    "admin_name": "Roscommon",
+    "population": 6555,
+    "facts": [
+      "Home to an imposing 13th-century Norman castle and the ruins of a Dominican priory.",
+      "A historic midlands market town west of Lough Ree, located in Connacht.",
+      "Serves as the administrative county town, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Loughrea",
+    "irish": "Baile Locha Riach",
+    "lat": 53.1969,
+    "lng": -8.5669,
+    "admin_name": "Galway",
+    "population": 6322,
+    "facts": [
+      "Features Ireland's only remaining medieval town moat still filled with water and a renowned Arts & Crafts cathedral.",
+      "Sits on the northern shore of a scenic lake south of the M6, located in Connacht.",
+      "Lies halfway between Ballinasloe and Oranmore, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Sallins",
+    "irish": "Na Solláin",
+    "lat": 53.2489,
+    "lng": -6.6661,
+    "admin_name": "Kildare",
+    "population": 6269,
+    "facts": [
+      "Grew as an important canal harbour where the Naas branch meets the main Grand Canal.",
+      "A busy commuter village on the main south-west railway line, located in Leinster.",
+      "Lies just 3 km north of Naas, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Kilcock",
+    "irish": "Cill Choca",
+    "lat": 53.395,
+    "lng": -6.679,
+    "admin_name": "Kildare",
+    "population": 6093,
+    "facts": [
+      "Sits along the Royal Canal Greenway right beside the Meath border.",
+      "A growing commuter town west of Maynooth, located in Leinster.",
+      "Lies along the M4 motorway in the north of the county, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Carrickmines",
+    "irish": "Carraig Mhaighin",
+    "lat": 53.25,
+    "lng": -6.1667,
+    "admin_name": "Dublin",
+    "population": 6088,
+    "facts": [
+      "Famous for the archaeological remains of a major medieval Pale frontier castle uncovered during motorway works.",
+      "A suburban retail and residential hub along the Luas Green Line, located in Leinster.",
+      "Lies between Leopardstown and Shankill, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Passage West",
+    "irish": "An Pasáiste Thiar",
+    "lat": 51.8713,
+    "lng": -8.3352,
+    "admin_name": "Cork",
+    "population": 5843,
+    "facts": [
+      "Historically a major shipbuilding port where Ireland's first steamship, the Sirius, was built.",
+      "Sits on the western shore of a deep harbour channel with a cross-river ferry, located in Munster.",
+      "Lies between Monkstown and Rochestown, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Oranmore",
+    "irish": "Órán Mór",
+    "lat": 53.2666,
+    "lng": -8.9301,
+    "admin_name": "Galway",
+    "population": 5819,
+    "facts": [
+      "Home to a 15th-century tower house overlooking a shallow tidal bay and famous for its oyster festival.",
+      "A rapidly growing commuter town just east of the western capital, located in Connacht.",
+      "Sits at the eastern corner of Galway Bay, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Carrick-on-Suir",
+    "irish": "Carraig na Siúire",
+    "lat": 52.3465,
+    "lng": -7.412,
+    "admin_name": "Tipperary",
+    "population": 5752,
+    "facts": [
+      "Home to Ireland's only Tudor manor house and hometown of cycling legend Sean Kelly.",
+      "A riverside town close to the Waterford and Kilkenny borders, located in Munster.",
+      "Lies in the south-east corner of the Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Carrickmacross",
+    "irish": "Carraig Mhachaire Rois",
+    "lat": 53.9706,
+    "lng": -6.7149,
+    "admin_name": "Monaghan",
+    "population": 5745,
+    "facts": [
+      "World-famous for its intricate handmade lace, which was even used on Princess Diana's wedding dress.",
+      "A bustling market town near the Louth and Meath borders, located in Ulster.",
+      "Anchors the southern end of the Farney County, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Blessington",
+    "irish": "Baile Coimín",
+    "lat": 53.1748,
+    "lng": -6.5254,
+    "admin_name": "Wicklow",
+    "population": 5611,
+    "facts": [
+      "Overlooks the sprawling Poulaphouca Reservoir, also known as the Blessington Lakes.",
+      "Sits on the western edge of the mountains near the Kildare border, located in Leinster.",
+      "Lies along the N81 road south-west of Dublin, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Ballybofey",
+    "irish": "Bealach Féich",
+    "lat": 54.8,
+    "lng": -7.79,
+    "admin_name": "Donegal",
+    "population": 5406,
+    "facts": [
+      "Forms a twin town with Stranorlar across the River Finn and hosts the county GAA team at MacCumhaill Park.",
+      "A central crossroads town in the north-west, located in Ulster.",
+      "Lies south of Letterkenny along the N15 route, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Tipperary",
+    "irish": "Tiobraid Árann",
+    "lat": 52.4744,
+    "lng": -8.162,
+    "admin_name": "Tipperary",
+    "population": 5387,
+    "facts": [
+      "Immortalized around the world by the famous World War I marching song 'It's a Long Way to...'.",
+      "A historic market town in the fertile Golden Vale, located in Munster.",
+      "Shares its name with the surrounding Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Monasterevin",
+    "irish": "Mainistir Eimhín",
+    "lat": 53.1388,
+    "lng": -7.0626,
+    "admin_name": "Kildare",
+    "population": 5307,
+    "facts": [
+      "Known as the 'Venice of Ireland' because the River Barrow and Grand Canal cross via a famous aqueduct here.",
+      "A historic town near the Laois border, located in Leinster.",
+      "Lies west of Kildare town along the M7 motorway, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Tullow",
+    "irish": "An Tulach",
+    "lat": 52.8003,
+    "lng": -6.7369,
+    "admin_name": "Carlow",
+    "population": 5138,
+    "facts": [
+      "Home to a museum dedicated to Father John Murphy, a leader of the 1798 Rebellion, and sits on the River Slaney.",
+      "The second-largest town in its small county, located in Leinster.",
+      "Lies east of the county town near the Wicklow border, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Clonakilty",
+    "irish": "Cloch na Coillte",
+    "lat": 51.624,
+    "lng": -8.8927,
+    "admin_name": "Cork",
+    "population": 5112,
+    "facts": [
+      "World-famous for its black pudding, vibrant live music pubs, and nearby Inchydoney Beach.",
+      "A coastal heritage town on a tidal bay in the south-west, located in Munster.",
+      "Lies along the Wild Atlantic Way in West Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Ardee",
+    "irish": "Baile Átha Fhirdhia",
+    "lat": 53.8554,
+    "lng": -6.5379,
+    "admin_name": "Louth",
+    "population": 4928,
+    "facts": [
+      "Named after Ferdia, who fought a legendary four-day duel with Cú Chulainn at the River Dee ford here.",
+      "An inland market town midway between Dundalk and Slane, located in Leinster.",
+      "Sits in the heart of Ireland's smallest county, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Kinsale",
+    "irish": "Cionn tSáile",
+    "lat": 51.7075,
+    "lng": -8.5306,
+    "admin_name": "Cork",
+    "population": 4893,
+    "facts": [
+      "Renowned as Ireland's gourmet food capital, guarded by the star-shaped Charles Fort and site of a famous 1601 battle.",
+      "Marks the southern starting point of the Wild Atlantic Way, located in Munster.",
+      "Sits at the mouth of the River Bandon on the south coast, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Belfast",
+    "irish": "Béal Feirste",
+    "lat": 54.5973,
+    "lng": -5.9301,
+    "admin_name": "Antrim",
+    "population": 345418,
+    "facts": [
+      "Famous for its Harland & Wolff shipyards where the RMS Titanic was built, as well as the Cathedral Quarter.",
+      "The largest city in the north-east and capital of Northern Ireland, located in Ulster.",
+      "Sits at the mouth of the River Lagan where it meets a sea lough, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Derry",
+    "irish": "Doire",
+    "lat": 54.9966,
+    "lng": -7.3086,
+    "admin_name": "Derry",
+    "population": 85279,
+    "facts": [
+      "Famous for its intact 17th-century city walls, the Peace Bridge, and hosting Europe's largest Halloween festival.",
+      "Known as the 'Walled City' near the Donegal border, located in Ulster.",
+      "Straddles the River Foyle near Lough Foyle, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Bangor",
+    "irish": "Beannchar",
+    "lat": 54.6596,
+    "lng": -5.6686,
+    "admin_name": "Down",
+    "population": 64596,
+    "facts": [
+      "Site of an influential 6th-century monastery founded by Saint Comgall and home to one of Ireland's largest marinas.",
+      "A seaside resort city on the southern shore of Belfast Lough, located in Ulster.",
+      "Lies at the northern gateway to the Ards Peninsula, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Lisburn",
+    "irish": "Lios na gCearrbhach",
+    "lat": 54.5162,
+    "lng": -6.058,
+    "admin_name": "Antrim",
+    "population": 51447,
+    "facts": [
+      "Known as the birthplace of Ireland's historic linen industry and home to the Irish Linen Centre.",
+      "Straddles the River Lagan just south-west of Belfast, located in Ulster.",
+      "Sits along the M1 motorway corridor, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Newtownabbey",
+    "irish": "Baile na Mainistreach",
+    "lat": 54.6575,
+    "lng": -5.9072,
+    "admin_name": "Antrim",
+    "population": 67599,
+    "facts": [
+      "Overlooked by the dramatic basalt cliffs of Cave Hill and home to Jordanstown's university campus.",
+      "A large residential and commercial borough north of Belfast, located in Ulster.",
+      "Bordered by Belfast Lough to the east, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballymena",
+    "irish": "An Baile Meánach",
+    "lat": 54.8639,
+    "lng": -6.2763,
+    "admin_name": "Antrim",
+    "population": 31205,
+    "facts": [
+      "Known as the 'City of the Seven Towers' and famously the hometown of actor Liam Neeson.",
+      "A major inland market and retail hub, located in Ulster.",
+      "Sits along the River Braid in the heart of the county, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Newry",
+    "irish": "An tIúr",
+    "lat": 54.1751,
+    "lng": -6.3402,
+    "admin_name": "Down",
+    "population": 28530,
+    "facts": [
+      "Site of Ireland's oldest summit-level canal, opened in 1742 to link Carlingford Lough with Lough Neagh.",
+      "A border city nestled in the gap between the Mourne Mountains and Ring of Gullion, located in Ulster.",
+      "Straddles the Clanrye River just north of Louth, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Coleraine",
+    "irish": "Cúil Raithin",
+    "lat": 55.1326,
+    "lng": -6.6646,
+    "admin_name": "Derry",
+    "population": 24483,
+    "facts": [
+      "Home to Mountsandel, the earliest known Mesolithic human settlement in Ireland dating back 9,000 years.",
+      "A university and river port town near the north coast, located in Ulster.",
+      "Sits near the mouth of the River Bann, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Omagh",
+    "irish": "An Ómaigh",
+    "lat": 54.5979,
+    "lng": -7.3091,
+    "admin_name": "Tyrone",
+    "population": 20458,
+    "facts": [
+      "Home to the Ulster American Folk Park, telling the story of emigration from Ulster to North America.",
+      "Formed where the Drumragh and Camowen rivers meet to create the River Strule, located in Ulster.",
+      "Serves as the county town of the Red Hand County, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Larne",
+    "irish": "Latharna",
+    "lat": 54.8573,
+    "lng": -5.818,
+    "admin_name": "Antrim",
+    "population": 18853,
+    "facts": [
+      "A major roll-on/roll-off ferry port linking Ireland with Cairnryan in Scotland and gateway to the Antrim Coast Road.",
+      "Sits on the western side of a narrow sea inlet, located in Ulster.",
+      "Lies along the east coast north of Carrickfergus, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Armagh",
+    "irish": "Ard Mhacha",
+    "lat": 54.3503,
+    "lng": -6.6528,
+    "admin_name": "Armagh",
+    "population": 16438,
+    "facts": [
+      "The ecclesiastical capital of Ireland, boasting two cathedrals named after Saint Patrick and a historic planetarium.",
+      "Known as the capital of the 'Orchard County' for its Bramley apple groves, located in Ulster.",
+      "Shares its name with the surrounding county, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Dungannon",
+    "irish": "Dún Geanainn",
+    "lat": 54.5034,
+    "lng": -6.7672,
+    "admin_name": "Tyrone",
+    "population": 16282,
+    "facts": [
+      "Once the ancestral stronghold of the O'Neill dynasty, rulers of Ulster before the Flight of the Earls.",
+      "A historic hilltop town just west of Lough Neagh, located in Ulster.",
+      "Lies along the M1 motorway in the east of its county, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Enniskillen",
+    "irish": "Inis Ceithleann",
+    "lat": 54.3446,
+    "lng": -7.6388,
+    "admin_name": "Fermanagh",
+    "population": 13823,
+    "facts": [
+      "An island town dominated by a 15th-century Maguire castle and famed for its historic regimental connections.",
+      "Sits right on the narrow waterway connecting Upper and Lower Lough Erne, located in Ulster.",
+      "Serves as the county town of the Lakelands, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Strabane",
+    "irish": "An Srath Bán",
+    "lat": 54.8237,
+    "lng": -7.4692,
+    "admin_name": "Tyrone",
+    "population": 13503,
+    "facts": [
+      "Famous for its printing heritage, where the grandfather of US President Woodrow Wilson learned his trade.",
+      "Lies directly across the River Foyle from Lifford in Donegal, located in Ulster.",
+      "Sits halfway between Omagh and Derry, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Cookstown",
+    "irish": "An Chorr Chríochach",
+    "lat": 54.6433,
+    "lng": -6.7453,
+    "admin_name": "Tyrone",
+    "population": 12549,
+    "facts": [
+      "Renowned for its extraordinarily wide, tree-lined main street stretching over a mile long.",
+      "A major market town in the mid-Ulster region, located in Ulster.",
+      "Lies north-west of Lough Neagh, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Downpatrick",
+    "irish": "Dún Pádraig",
+    "lat": 54.3283,
+    "lng": -5.7145,
+    "admin_name": "Down",
+    "population": 11541,
+    "facts": [
+      "World-famous as the traditional burial place of Saint Patrick at Down Cathedral.",
+      "A historic town near the south-western shore of Strangford Lough, located in Ulster.",
+      "Serves as the historic county town, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Portrush",
+    "irish": "Port Rois",
+    "lat": 55.2039,
+    "lng": -6.6542,
+    "admin_name": "Antrim",
+    "population": 6454,
+    "facts": [
+      "Built on a mile-long basalt peninsula and world-famous for hosting The Open Championship at its links golf course.",
+      "A lively seaside resort near the Giant's Causeway and Dunluce Castle, located in Ulster.",
+      "Sits on the far north coast right beside the Derry border, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballycastle",
+    "irish": "Baile an Chaistil",
+    "lat": 55.205,
+    "lng": -6.2414,
+    "admin_name": "Antrim",
+    "population": 5628,
+    "facts": [
+      "Famous for hosting the Ould Lammas Fair—Ireland's oldest traditional fair—and serves as the ferry port to Rathlin Island.",
+      "Anchors the northernmost tip of the Glens of Antrim, located in Ulster.",
+      "Looks out toward Scotland across the Sea of Moyle, located in Co. Antrim."
+    ]
+  },
+    {
+    "city": "Roscrea",
+    "irish": "Ros Cré",
+    "lat": 52.9547,
+    "lng": -7.7971,
+    "admin_name": "Tipperary",
+    "population": 4910,
+    "facts": [
+      "Boasts a rare combination of a 13th-century stone castle, a Georgian manor house, and a monastic round tower.",
+      "A historic heritage town along the M7 motorway, located in Munster.",
+      "Lies in the far north-east corner near the Offaly and Laois borders, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Mountmellick",
+    "irish": "Móinteach Mílic",
+    "lat": 53.1163,
+    "lng": -7.3241,
+    "admin_name": "Laois",
+    "population": 4905,
+    "facts": [
+      "Founded as a Quaker industrial settlement and world-famous for its white-on-white needlework embroidery.",
+      "Sits at the northern foothills of the Slieve Bloom Mountains, located in Leinster.",
+      "Lies just north-west of Portlaoise, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Duleek",
+    "irish": "Damhliag",
+    "lat": 53.6551,
+    "lng": -6.4166,
+    "admin_name": "Meath",
+    "population": 4899,
+    "facts": [
+      "Its name derives from 'Daimh Liag' (Stone House), marking the site of Ireland's very first stone church.",
+      "A historic village south-west of Drogheda near the River Nanny, located in Leinster.",
+      "Lies in the eastern part of the Royal County, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Listowel",
+    "irish": "Lios Tuathail",
+    "lat": 52.4466,
+    "lng": -9.4862,
+    "admin_name": "Kerry",
+    "population": 4820,
+    "facts": [
+      "Known as the 'Literary Capital of Ireland' for Writers' Week and hometown of playwright John B. Keane.",
+      "Sits on the banks of the River Feale in the north of its county, located in Munster.",
+      "Lies between Abbeyfeale and Ballybunnion, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Carrick-on-Shannon",
+    "irish": "Cora Droma Rúisc",
+    "lat": 53.9469,
+    "lng": -8.09,
+    "admin_name": "Leitrim",
+    "population": 4743,
+    "facts": [
+      "The smallest county town in Ireland, famous as a river-cruising marina hub and home to the tiny Costello Chapel.",
+      "Straddles Ireland's longest river near the Roscommon border, located in Connacht.",
+      "Serves as the county capital of the Lovely County, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Athenry",
+    "irish": "Baile Átha an Rí",
+    "lat": 53.302,
+    "lng": -8.7475,
+    "admin_name": "Galway",
+    "population": 4603,
+    "facts": [
+      "Immortalized in the famous ballad 'The Fields of...' and retains extensive medieval town walls and a Norman castle.",
+      "A historic rail crossroads east of the county city, located in Connacht.",
+      "Lies between Loughrea and Tuam, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Newcastle",
+    "irish": "An Caisleán Nua",
+    "lat": 53.3,
+    "lng": -6.5,
+    "admin_name": "Dublin",
+    "population": 4526,
+    "facts": [
+      "Once a royal manor guarding the western frontier of the medieval English Pale.",
+      "A historic village west of Rathcoole near the Kildare border, located in Leinster.",
+      "Lies in the south-western suburbs of the capital, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Rathcoole",
+    "irish": "Ráth Cúil",
+    "lat": 53.2828,
+    "lng": -6.4728,
+    "admin_name": "Dublin",
+    "population": 4351,
+    "facts": [
+      "Sits at the foot of the Saggart hills along the busy N7 corridor heading south-west.",
+      "A suburban village between Citywest and Kill, located in Leinster.",
+      "Lies 16 km south-west of the city centre, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Kilcoole",
+    "irish": "Cill Chomghaill",
+    "lat": 53.1063,
+    "lng": -6.0645,
+    "admin_name": "Wicklow",
+    "population": 4239,
+    "facts": [
+      "Bordered by a coastal shingle beach and nature reserve famous for nesting little terns.",
+      "A coastal village just south of Greystones, located in Leinster.",
+      "Lies along the eastern railway line in the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Macroom",
+    "irish": "Maigh Chromtha",
+    "lat": 51.9044,
+    "lng": -8.9569,
+    "admin_name": "Cork",
+    "population": 4096,
+    "facts": [
+      "Sits in the valley of the River Sullane, halfway along the main road between Cork city and Killarney.",
+      "A historic market town gateway to the Gaeltacht of Muskerry, located in Munster.",
+      "Lies west of Ballincollig along the N22, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Bandon",
+    "irish": "Droichead na Bandan",
+    "lat": 51.7469,
+    "lng": -8.7425,
+    "admin_name": "Cork",
+    "population": 3997,
+    "facts": [
+      "Known as the 'Gateway to West Cork', built in the early 1600s as a walled plantation town.",
+      "Straddles a famous salmon-fishing river south-west of the city, located in Munster.",
+      "Lies north-east of Clonakilty along the N71, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Charleville",
+    "irish": "Ráth Luirc",
+    "lat": 52.3567,
+    "lng": -8.6844,
+    "admin_name": "Cork",
+    "population": 3970,
+    "facts": [
+      "A major dairy-processing town sitting right on the main Cork-to-Limerick road and railway line.",
+      "Lies in the fertile Golden Vale near the Limerick border, located in Munster.",
+      "Anchors the northern tip of the Rebel County, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Castleblayney",
+    "irish": "Baile na Lorgan",
+    "lat": 54.12,
+    "lng": -6.7389,
+    "admin_name": "Monaghan",
+    "population": 3926,
+    "facts": [
+      "Sits on the western shore of Lough Muckno, the largest lake in its county.",
+      "A drumlin-country market town near the Armagh border, located in Ulster.",
+      "Lies along the N2 route between Carrickmacross and Monaghan town, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Mulhuddart",
+    "irish": "Mullach Eadrad",
+    "lat": 53.4029,
+    "lng": -6.3987,
+    "admin_name": "Dublin",
+    "population": 3866,
+    "facts": [
+      "Features a medieval hilltop church ruin overlooking the Tolka valley near Blanchardstown.",
+      "A north-west suburban district beside the N3 motorway, located in Leinster.",
+      "Lies in Fingal close to the Meath border, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Claremorris",
+    "irish": "Clár Chlainne Mhuiris",
+    "lat": 53.7167,
+    "lng": -9.0,
+    "admin_name": "Mayo",
+    "population": 3857,
+    "facts": [
+      "An important western railway junction where the Westport and Ballina lines meet.",
+      "A bustling market town in the south-east of its county, located in Connacht.",
+      "Lies between Tuam and Castlebar along the N17, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Kilcullen",
+    "irish": "Cill Chuilinn",
+    "lat": 53.13,
+    "lng": -6.745,
+    "admin_name": "Kildare",
+    "population": 3815,
+    "facts": [
+      "Sits beside the ancient hilltop fort of Dún Ailinne, once the royal inauguration site of the Kings of Leinster.",
+      "A riverside town on the Liffey just south of Naas and Newbridge, located in Leinster.",
+      "Lies along the M9 motorway corridor, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Mitchelstown",
+    "irish": "Baile Mhistéala",
+    "lat": 52.2656,
+    "lng": -8.27,
+    "admin_name": "Cork",
+    "population": 3744,
+    "facts": [
+      "World-famous for its cheese and dairy heritage, sitting near dramatic limestone show caves.",
+      "Overlooked by the Galtee Mountains near the Tipperary and Limerick borders, located in Munster.",
+      "Lies north of Fermoy along the M8 motorway, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Stamullen",
+    "irish": "Steach Maoilín",
+    "lat": 53.6286,
+    "lng": -6.2622,
+    "admin_name": "Meath",
+    "population": 3720,
+    "facts": [
+      "Sits just inland from Gormanston beach along the Delvin River.",
+      "A commuter village just south of Drogheda near the Dublin border, located in Leinster.",
+      "Lies just west of the M1 motorway, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Cahir",
+    "irish": "An Chathair",
+    "lat": 52.375,
+    "lng": -7.925,
+    "admin_name": "Tipperary",
+    "population": 3381,
+    "facts": [
+      "Home to one of Ireland's largest and best-preserved medieval castles, built on a rocky island in the River Suir.",
+      "Sits at the southern end of the Galtee Mountains along the M8, located in Munster.",
+      "Lies west of Clonmel in the Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Bantry",
+    "irish": "Beanntraí",
+    "lat": 51.6798,
+    "lng": -9.4532,
+    "admin_name": "Cork",
+    "population": 3348,
+    "facts": [
+      "Famous for Bantry House, Garnish Island's Italian gardens, and the ill-fated 1796 French Armada expedition.",
+      "Sits at the head of a deep, sheltered Atlantic bay between the Beara and Sheep's Head peninsulas, located in Munster.",
+      "A major market and harbour town in West Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Ballinrobe",
+    "irish": "Baile an Róba",
+    "lat": 53.6333,
+    "lng": -9.2333,
+    "admin_name": "Mayo",
+    "population": 3148,
+    "facts": [
+      "Home to the only racecourse in Connacht and sits between Lough Mask and Lough Corrib.",
+      "A historic angling and market town in the Lake District, located in Connacht.",
+      "Lies near the southern border with Galway, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Kinnegad",
+    "irish": "Cionn Átha Gad",
+    "lat": 53.4472,
+    "lng": -7.1082,
+    "admin_name": "Westmeath",
+    "population": 3064,
+    "facts": [
+      "A famous midlands crossroads where the M4 and M6 motorways split toward Sligo and Galway.",
+      "Sits near the Meath and Offaly borders along the Royal Canal, located in Leinster.",
+      "Lies in the eastern corner of the Lake County, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Moate",
+    "irish": "An Móta",
+    "lat": 53.3954,
+    "lng": -7.7205,
+    "admin_name": "Westmeath",
+    "population": 3013,
+    "facts": [
+      "Named after a prominent Anglo-Norman motte castle mound overlooking the town and sits on the Old Rail Trail greenway.",
+      "A midlands town along the M6 motorway, located in Leinster.",
+      "Lies 16 km east of Athlone, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Kingscourt",
+    "irish": "Dún an Rí",
+    "lat": 53.9046,
+    "lng": -6.8049,
+    "admin_name": "Cavan",
+    "population": 2955,
+    "facts": [
+      "Bordered by Dún a' Rí Forest Park and famous for its historic brick and gypsum industries.",
+      "Sits near the Meath and Monaghan borders, located in Ulster.",
+      "Anchors the eastern tip of the Breffni County, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Cashel",
+    "irish": "Caiseal",
+    "lat": 52.5167,
+    "lng": -7.8894,
+    "admin_name": "Tipperary",
+    "population": 2936,
+    "facts": [
+      "Dominated by the iconic Rock of Cashel, the ancient seat of the High Kings of Munster.",
+      "A world-famous heritage town along the M8 motorway, located in Munster.",
+      "Sits in the heart of the Golden Vale, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Skibbereen",
+    "irish": "An Sciobairín",
+    "lat": 51.5486,
+    "lng": -9.2636,
+    "admin_name": "Cork",
+    "population": 2903,
+    "facts": [
+      "Home to a major Famine heritage centre and famously produced Olympic rowing gold medallists the O'Donovan brothers.",
+      "Sits on the River Ilen near Lough Hyne marine nature reserve, located in Munster.",
+      "A bustling hub in the far south-west of West Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Gort",
+    "irish": "An Gort",
+    "lat": 53.066,
+    "lng": -8.8118,
+    "admin_name": "Galway",
+    "population": 2870,
+    "facts": [
+      "Close to Coole Park, the historic estate of Lady Gregory where W.B. Yeats and George Bernard Shaw gathered.",
+      "A market town on the edge of the Burren near the Clare border, located in Connacht.",
+      "Lies along the M18 motorway south of Oranmore, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Blarney",
+    "irish": "An Bhlarna",
+    "lat": 51.9266,
+    "lng": -8.5734,
+    "admin_name": "Cork",
+    "population": 2779,
+    "facts": [
+      "World-famous for its medieval castle and the legendary stone said to bestow the 'gift of the gab' when kissed.",
+      "A historic woollen-mill village just north-west of the second city, located in Munster.",
+      "Lies along the River Martin, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Donegal",
+    "irish": "Dún na nGall",
+    "lat": 54.65,
+    "lng": -8.117,
+    "admin_name": "Donegal",
+    "population": 2749,
+    "facts": [
+      "Its name means 'Fort of the Foreigners', anchored by an O'Donnell castle and the Diamond town square.",
+      "Sits at the mouth of the River Eske overlooking a scenic Atlantic bay, located in Ulster.",
+      "Shares its name with the surrounding north-western county, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Kilrush",
+    "irish": "Cill Rois",
+    "lat": 52.6403,
+    "lng": -9.4858,
+    "admin_name": "Clare",
+    "population": 2719,
+    "facts": [
+      "A planned heritage marina town serving as the ferry gateway to monastic Scattery Island.",
+      "Overlooks the northern shore of the Shannon Estuary near Loop Head, located in Munster.",
+      "Lies in the south-west of the Banner County, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Bundoran",
+    "irish": "Bun Dobhráin",
+    "lat": 54.4754,
+    "lng": -8.2838,
+    "admin_name": "Donegal",
+    "population": 2599,
+    "facts": [
+      "Renowned as the surfing capital of Ireland and a classic seaside holiday resort.",
+      "Sits on Donegal Bay right beside the Leitrim and Sligo borders, located in Ulster.",
+      "Anchors the southernmost coastal tip of its county, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Kenmare",
+    "irish": "An Neidín",
+    "lat": 51.88,
+    "lng": -9.5836,
+    "admin_name": "Kerry",
+    "population": 2175,
+    "facts": [
+      "Famous for its lace-making tradition, gourmet restaurants, and sitting where the Ring of Kerry meets the Ring of Beara.",
+      "Nestled at the head of a long scenic bay south of Moll's Gap, located in Munster.",
+      "Lies in the south of the Kingdom near the Cork border, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Termonfeckin",
+    "irish": "Tearmann Feichín",
+    "lat": 53.77,
+    "lng": -6.27,
+    "admin_name": "Louth",
+    "population": 1983,
+    "facts": [
+      "Its name means 'Sanctuary of Saint Feichín' and it features a medieval tower house and high cross.",
+      "A coastal village just north of the River Boyne estuary, located in Leinster.",
+      "Lies 8 km north-east of Drogheda, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Dingle",
+    "irish": "An Daingean",
+    "lat": 52.143,
+    "lng": -10.2768,
+    "admin_name": "Kerry",
+    "population": 1671,
+    "facts": [
+      "A vibrant Gaeltacht fishing port famous for its colourful pubs, Slea Head Drive, and its beloved resident dolphin Fungie.",
+      "The only town on its rugged, windswept western peninsula, located in Munster.",
+      "Sits on the far south-west Atlantic coast, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Clifden",
+    "irish": "An Clochán",
+    "lat": 53.4892,
+    "lng": -10.0239,
+    "admin_name": "Galway",
+    "population": 1259,
+    "facts": [
+      "Known as the 'Capital of Connemara', sitting near where Alcock and Brown completed the first transatlantic flight in 1919.",
+      "Overlooks Ardbear Bay at the foot of the Twelve Bens mountains, located in Connacht.",
+      "Anchors the far western coast of the Tribesmen's county, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Lisdoonvarna",
+    "irish": "Lios Dúin Bhearna",
+    "lat": 53.0303,
+    "lng": -9.2894,
+    "admin_name": "Clare",
+    "population": 829,
+    "facts": [
+      "World-famous for its month-long autumn matchmaking festival and Victorian mineral spa wells.",
+      "A popular stop along the Wild Atlantic Way on the edge of the Burren, located in Munster.",
+      "Lies just inland from Doolin and the Cliffs of Moher, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Killybegs",
+    "irish": "Na Cealla Beaga",
+    "lat": 54.6361,
+    "lng": -8.4444,
+    "admin_name": "Donegal",
+    "population": 1280,
+    "facts": [
+      "Ireland's premier deep-water fishing port, historically famous for hand-knotted Donegal carpets.",
+      "Sits in a sheltered natural harbour near the Slieve League sea cliffs, located in Ulster.",
+      "Lies along the southern coast of the Hills, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Cahersiveen",
+    "irish": "Cathair Saidhbhín",
+    "lat": 51.9483,
+    "lng": -10.2238,
+    "admin_name": "Kerry",
+    "population": 1297,
+    "facts": [
+      "Birthplace of political leader Daniel O'Connell and home to the unique Daniel O'Connell Memorial Church.",
+      "Sits at the western end of the Iveragh Peninsula along the Ring of Kerry, located in Munster.",
+      "Overlooks Valentia Harbour in the far south-west, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Bunratty",
+    "irish": "Bun na Raite",
+    "lat": 52.7,
+    "lng": -8.8167,
+    "admin_name": "Clare",
+    "population": 288,
+    "facts": [
+      "World-famous for its restored 15th-century tower house castle, medieval banquets, and folk park.",
+      "Sits along the Ratty River just off the N18 dual carriageway, located in Munster.",
+      "Lies between Limerick city and Shannon Airport, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Spiddal",
+    "irish": "An Spidéal",
+    "lat": 53.2455,
+    "lng": -9.3036,
+    "admin_name": "Galway",
+    "population": 254,
+    "facts": [
+      "A vibrant Irish-speaking Gaeltacht village famous for its craft village, traditional music, and sandy beaches.",
+      "Sits on the northern shore of Galway Bay along the coast road to Connemara, located in Connacht.",
+      "Lies 18 km west of the western capital, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Trim",
+    "irish": "Baile Átha Troim",
+    "lat": 53.555,
+    "lng": -6.7917,
+    "admin_name": "Meath",
+    "population": 9563,
+    "facts": [
+      "Dominated by Ireland's largest Anglo-Norman castle, famously used as a filming location for Braveheart.",
+      "A historic heritage town straddling the River Boyne, located in Leinster.",
+      "Lies south-west of Navan in the Royal County, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Adare",
+    "irish": "Áth Dara",
+    "lat": 52.5639,
+    "lng": -8.79,
+    "admin_name": "Limerick",
+    "population": 982,
+    "facts": [
+      "Renowned as one of Ireland's prettiest villages, famous for its thatched-roof cottages and Adare Manor golf resort.",
+      "Sits along the River Maigue south-west of the Treaty City, located in Munster.",
+      "Lies along the N21 road toward Kerry, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Enniskerry",
+    "irish": "Áth na Sceire",
+    "lat": 53.1928,
+    "lng": -6.1705,
+    "admin_name": "Wicklow",
+    "population": 2008,
+    "facts": [
+      "Nestled in a wooded valley right beside the world-famous Powerscourt Estate and Waterfall.",
+      "A picturesque Victorian-style village just south of the Dublin border, located in Leinster.",
+      "Lies inland west of Bray in the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Kilkee",
+    "irish": "Cill Chaoi",
+    "lat": 52.684,
+    "lng": -9.65,
+    "admin_name": "Clare",
+    "population": 1325,
+    "facts": [
+      "Built around a horseshoe-shaped bay protected by the Duggerna Reef and famous for its cliff walks and Pollock Holes.",
+      "A classic Victorian seaside resort on the Loop Head Peninsula, located in Munster.",
+      "Lies on the Atlantic coast north-west of Kilrush, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Lismore",
+    "irish": "Lios Mór",
+    "lat": 52.1367,
+    "lng": -7.9308,
+    "admin_name": "Waterford",
+    "population": 1347,
+    "facts": [
+      "Dominated by a fairytale riverside castle and historically a major early medieval centre of learning.",
+      "Sits in the scenic Blackwater Valley south of the Knockmealdown Mountains, located in Munster.",
+      "Lies near the Cork border in the west of its county, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Portumna",
+    "irish": "Port Omna",
+    "lat": 53.0892,
+    "lng": -8.2189,
+    "admin_name": "Galway",
+    "population": 1377,
+    "facts": [
+      "Home to a grand semi-fortified Jacobean manor house and a large lakeside forest park.",
+      "Sits where the River Shannon enters the northern end of Lough Derg, located in Connacht.",
+      "Lies in the south-east corner near the Tipperary border, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Slane",
+    "irish": "Baile Shláine",
+    "lat": 53.7086,
+    "lng": -6.5434,
+    "admin_name": "Meath",
+    "population": 1445,
+    "facts": [
+      "World-famous for its castle's massive outdoor rock concerts and the hill where Saint Patrick lit the Paschal fire.",
+      "Overlooks a dramatic bend in the River Boyne, located in Leinster.",
+      "Lies halfway between Navan and Drogheda, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Dunmore East",
+    "irish": "An Dún Mór Thoir",
+    "lat": 52.15,
+    "lng": -6.9833,
+    "admin_name": "Waterford",
+    "population": 1731,
+    "facts": [
+      "A picturesque fishing and sailing village known for its red sandstone cliffs, lighthouse, and thatched cottages.",
+      "Sits on the western side of Waterford Harbour entrance, located in Munster.",
+      "Lies south-east of the county city on the Copper Coast, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Ballybunion",
+    "irish": "Baile an Bhuinneánaigh",
+    "lat": 52.5114,
+    "lng": -9.6728,
+    "admin_name": "Kerry",
+    "population": 1618,
+    "facts": [
+      "World-renowned for its dramatic coastal links golf courses, seaweed baths, and castle ruins perched on a sea cliff.",
+      "A popular seaside resort south of the Shannon Estuary mouth, located in Munster.",
+      "Lies in the far north-west corner of the Kingdom, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Lahinch",
+    "irish": "An Leacht",
+    "lat": 52.937,
+    "lng": -9.345,
+    "admin_name": "Clare",
+    "population": 638,
+    "facts": [
+      "One of Ireland's top surfing beaches, sitting right beside a world-famous links golf course.",
+      "Sits at the head of Liscannor Bay just south of the Cliffs of Moher, located in Munster.",
+      "Lies west of Ennistymon on the Atlantic coast, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Kinvara",
+    "irish": "Cinn Mhara",
+    "lat": 53.1383,
+    "lng": -8.9389,
+    "admin_name": "Galway",
+    "population": 721,
+    "facts": [
+      "Famous for the 16th-century Dunguaire Castle overlooking the harbour and its annual Cruinniú na mBád hooker boat festival.",
+      "A scenic sea-inlet village on the southern shore of Galway Bay, located in Connacht.",
+      "Lies right on the northern edge of the Burren near the Clare border, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Roundwood",
+    "irish": "An Tóchar",
+    "lat": 53.0667,
+    "lng": -6.2333,
+    "admin_name": "Wicklow",
+    "population": 907,
+    "facts": [
+      "Known as one of the highest villages in Ireland, sitting right beside the Vartry Reservoir.",
+      "A popular hillwalking base just north of Glendalough, located in Leinster.",
+      "Sits in the heart of the mountains in the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Glenties",
+    "irish": "Na Gleannta",
+    "lat": 54.7975,
+    "lng": -8.2825,
+    "admin_name": "Donegal",
+    "population": 811,
+    "facts": [
+      "Nestled where two glens meet at the foot of the Bluestack Mountains and inspiration for Brian Friel's play Dancing at Lughnasa.",
+      "A multi-award-winning Tidy Towns village in the north-west, located in Ulster.",
+      "Lies inland east of Ardara and Portnoo, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Kilronan",
+    "irish": "Cill Rónáin",
+    "lat": 53.1247,
+    "lng": -9.6683,
+    "admin_name": "Galway",
+    "population": 297,
+    "facts": [
+      "The main ferry port and harbour village on Inishmore, the largest of the Aran Islands.",
+      "Sits out in the Atlantic at the mouth of Galway Bay near Dún Aonghasa fort, located in Connacht.",
+      "Anchors the island chain off the western coast, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Belturbet",
+    "irish": "Béal Tairbirt",
+    "lat": 54.1,
+    "lng": -7.45,
+    "admin_name": "Cavan",
+    "population": 1395,
+    "facts": [
+      "A popular river-cruising and angling hub where the River Erne flows north toward Lough Erne.",
+      "Sits close to the Fermanagh border in drumlin lake country, located in Ulster.",
+      "Lies north-west of the county town, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Castletownbere",
+    "irish": "Baile Chaisleáin Bhéarra",
+    "lat": 51.6539,
+    "lng": -9.9111,
+    "admin_name": "Cork",
+    "population": 999,
+    "facts": [
+      "Ireland's largest whitefish port, sheltered by Bere Island in one of the world's deepest natural harbours.",
+      "The main town on the rugged Beara Peninsula, located in Munster.",
+      "Sits in the far south-west of West Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Belmullet",
+    "irish": "Béal an Mhuirthead",
+    "lat": 54.225,
+    "lng": -9.9908,
+    "admin_name": "Mayo",
+    "population": 1019,
+    "facts": [
+      "Sits on a narrow isthmus linking the Mullet Peninsula to the mainland between Blacksod Bay and Broadhaven Bay.",
+      "A remote Gaeltacht coastal town in the Erris barony, located in Connacht.",
+      "Anchors the far north-western corner of its county, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Ballycotton",
+    "irish": "Baile Choitín",
+    "lat": 51.8269,
+    "lng": -8.0031,
+    "admin_name": "Cork",
+    "population": 412,
+    "facts": [
+      "Famous for its dramatic cliff walk, traditional fishing harbour, and black-painted island lighthouse offshore.",
+      "A scenic coastal village east of Cork Harbour, located in Munster.",
+      "Lies south of Midleton and Cloyne in East Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Nobber",
+    "irish": "An Obair",
+    "lat": 53.8167,
+    "lng": -6.75,
+    "admin_name": "Meath",
+    "population": 404,
+    "facts": [
+      "Famous as the birthplace of blind harpist and composer Turlough O'Carolan.",
+      "A quiet rural village along the River Dee near the Cavan border, located in Leinster.",
+      "Lies in the northern part of the Royal County, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Moneygall",
+    "irish": "Muine Gall",
+    "lat": 52.8806,
+    "lng": -7.9542,
+    "admin_name": "Offaly",
+    "population": 374,
+    "facts": [
+      "Became world-famous in 2011 when US President Barack Obama visited his ancestral family homestead here.",
+      "Sits right along the M7 motorway near the Tipperary border, located in Leinster.",
+      "Lies in the far south-west tip of the Faithful County, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Dunfanaghy",
+    "irish": "Dún Fionnachaidh",
+    "lat": 55.183,
+    "lng": -7.967,
+    "admin_name": "Donegal",
+    "population": 439,
+    "facts": [
+      "Overlooks Sheephaven Bay beside Horn Head's dramatic sea cliffs and Killahoey's sweeping sandy beach.",
+      "A lively holiday and surfing village on the northern coast, located in Ulster.",
+      "Lies west of Creeslough and Rosguill, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Inistioge",
+    "irish": "Inis Tíog",
+    "lat": 52.4833,
+    "lng": -7.0667,
+    "admin_name": "Kilkenny",
+    "population": 285,
+    "facts": [
+      "Known for its ten-arch stone bridge over the River Nore and Woodstock Gardens, frequently used as a film set.",
+      "A picturesque riverside village between Thomastown and New Ross, located in Leinster.",
+      "Lies in the scenic Nore Valley, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Rathmullan",
+    "irish": "Ráth Maoláin",
+    "lat": 55.0942,
+    "lng": -7.5375,
+    "admin_name": "Donegal",
+    "population": 528,
+    "facts": [
+      "Famous in Irish history as the departure point for the Flight of the Earls in 1607.",
+      "A seaside village on the western shore of Lough Swilly with a summer ferry to Buncrana, located in Ulster.",
+      "Lies on the Fanad Peninsula north-east of Letterkenny, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Duncannon",
+    "irish": "Dún Canann",
+    "lat": 52.217,
+    "lng": -6.9333,
+    "admin_name": "Wexford",
+    "population": 305,
+    "facts": [
+      "Guarded by a historic star-shaped coastal fort built in 1588 to defend against the Spanish Armada.",
+      "Sits on the eastern shore of Waterford Harbour near the Hook Peninsula, located in Leinster.",
+      "Lies in the south-west corner of the Model County, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Manorhamilton",
+    "irish": "Cluainín",
+    "lat": 54.3064,
+    "lng": -8.1761,
+    "admin_name": "Leitrim",
+    "population": 1466,
+    "facts": [
+      "Home to the ruins of a 17th-century plantation castle and surrounded by dramatic limestone hills and Glencar Waterfall.",
+      "The largest town in the northern half of its county, located in Connacht.",
+      "Lies along the N16 route between Sligo and Enniskillen, located in Co. Leitrim."
+    ]
+  },
+    {
+    "city": "Thomastown",
+    "irish": "Baile Mhic Andáin",
+    "lat": 52.5267,
+    "lng": -7.1372,
+    "admin_name": "Kilkenny",
+    "population": 2445,
+    "facts": [
+      "Sits just beside the famous 12th-century Cistercian ruins of Jerpoint Abbey and Mount Juliet Estate.",
+      "A historic market town straddling the River Nore, located in Leinster.",
+      "Lies south-east of the Marble City, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Ballaghaderreen",
+    "irish": "Bealach an Doirín",
+    "lat": 53.9017,
+    "lng": -8.5792,
+    "admin_name": "Roscommon",
+    "population": 2387,
+    "facts": [
+      "Famous for its towering neo-Gothic cathedral and historically part of Mayo until 1898.",
+      "A market town along the N5 route near the Mayo and Sligo borders, located in Connacht.",
+      "Lies in the north-west corner of its county, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Barna",
+    "irish": "Bearna",
+    "lat": 53.2551,
+    "lng": -9.1624,
+    "admin_name": "Galway",
+    "population": 2336,
+    "facts": [
+      "A coastal Gaeltacht village known for its pier, woodland park, and seafood restaurants.",
+      "Sits on the northern shore of Galway Bay between Salthill and Spiddal, located in Connacht.",
+      "Lies 8 km west of the western capital, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Tubbercurry",
+    "irish": "Tobar an Choire",
+    "lat": 54.05,
+    "lng": -8.7333,
+    "admin_name": "Sligo",
+    "population": 2307,
+    "facts": [
+      "Famous for hosting the annual South Sligo Summer School of traditional Irish music and drama.",
+      "Sits at the foot of the Ox Mountains along the N17 road, located in Connacht.",
+      "The second-largest town in Yeats Country, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Balrothery",
+    "irish": "Baile an Ridire",
+    "lat": 53.5869,
+    "lng": -6.1903,
+    "admin_name": "Dublin",
+    "population": 2282,
+    "facts": [
+      "Features a striking medieval church tower overlooking the old Dublin-to-Belfast road.",
+      "A historic village just south of Balbriggan in Fingal, located in Leinster.",
+      "Lies in the far north of the capital's county, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Abbeyfeale",
+    "irish": "Mainistir na Féile",
+    "lat": 52.3814,
+    "lng": -9.3025,
+    "admin_name": "Limerick",
+    "population": 2206,
+    "facts": [
+      "Named after a 12th-century Cistercian abbey and famous for its traditional music and storytelling heritage.",
+      "Sits on the banks of the River Feale right beside the Kerry border, located in Munster.",
+      "Lies along the N21 route south-west of Newcastle West, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Edgeworthstown",
+    "irish": "Meathas Troim",
+    "lat": 53.6966,
+    "lng": -7.6097,
+    "admin_name": "Longford",
+    "population": 2199,
+    "facts": [
+      "Famous as the home of novelist Maria Edgeworth and inventor Richard Lovell Edgeworth.",
+      "A midlands crossroads town along the N4 route near the Westmeath border, located in Leinster.",
+      "Lies 13 km east of the county town, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Killorglin",
+    "irish": "Cill Orglan",
+    "lat": 52.1065,
+    "lng": -9.785,
+    "admin_name": "Kerry",
+    "population": 2163,
+    "facts": [
+      "World-famous for hosting the ancient Puck Fair every August, where a wild mountain goat is crowned king.",
+      "Sits on the River Laune at the start of the Ring of Kerry, located in Munster.",
+      "Lies west of Killarney near Castlemaine Harbour, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Clogherhead",
+    "irish": "Ceann Chlochair",
+    "lat": 53.7917,
+    "lng": -6.2389,
+    "admin_name": "Louth",
+    "population": 2145,
+    "facts": [
+      "Known for its dramatic rocky headland, sandy Blue Flag beach, and bustling crab-and-prawn fishing harbour.",
+      "A coastal village north of Termonfeckin and the Boyne estuary, located in Leinster.",
+      "Lies along the Irish Sea coast in Ireland's smallest county, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Castleconnell",
+    "irish": "Caisleán Uí Chonaill",
+    "lat": 52.7167,
+    "lng": -8.52,
+    "admin_name": "Limerick",
+    "population": 2107,
+    "facts": [
+      "Once a fashionable Georgian spa resort and world-renowned for salmon fishing on the River Shannon rapids.",
+      "Sits just north-east of the Treaty City near the Clare and Tipperary borders, located in Munster.",
+      "Lies along the eastern bank of the Shannon, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Mountrath",
+    "irish": "Maigh pháil",
+    "lat": 53.0,
+    "lng": -7.4667,
+    "admin_name": "Laois",
+    "population": 2070,
+    "facts": [
+      "Sits along the Whitehorse River at the southern foot of the Slieve Bloom Mountains.",
+      "A historic midlands market town south-west of Portlaoise, located in Leinster.",
+      "Lies along the old N7 route toward Roscrea, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Templemore",
+    "irish": "An Teampall Mór",
+    "lat": 52.8,
+    "lng": -7.83,
+    "admin_name": "Tipperary",
+    "population": 2005,
+    "facts": [
+      "Home to the Garda Síochána training college and overlooked by the distinctive Devil's Bit mountain.",
+      "A planned town on the main Dublin-to-Cork railway line, located in Munster.",
+      "Lies north of Thurles in the Premier County, located in Co. Tipperary."
+    ]
+  },
+  {
+    "city": "Strandhill",
+    "irish": "An Leathros",
+    "lat": 54.2719,
+    "lng": -8.5933,
+    "admin_name": "Sligo",
+    "population": 1982,
+    "facts": [
+      "Famous for its Atlantic surf breaks, traditional seaweed baths, and Knocknarea mountain topped by Queen Maeve's cairn.",
+      "A lively coastal village on the Cúil Irra peninsula, located in Connacht.",
+      "Lies 8 km west of the county town, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Cloyne",
+    "irish": "Cluain",
+    "lat": 51.8632,
+    "lng": -8.1209,
+    "admin_name": "Cork",
+    "population": 1967,
+    "facts": [
+      "Features a 100-foot medieval round tower standing across from an ancient cathedral, and birthplace of GAA legend Christy Ring.",
+      "A historic cathedral village in East Cork, located in Munster.",
+      "Lies south of Midleton near Ballycotton Bay, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Bailieborough",
+    "irish": "Coill an Chollaigh",
+    "lat": 53.9169,
+    "lng": -6.9709,
+    "admin_name": "Cavan",
+    "population": 1966,
+    "facts": [
+      "Bordered by Castle Lake Forest Park and developed as a 17th-century plantation town.",
+      "A drumlin-country market town near the Meath and Monaghan borders, located in Ulster.",
+      "Lies in the south-east of the Breffni County, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Dunmanway",
+    "irish": "Dún Mánmhaí",
+    "lat": 51.721,
+    "lng": -9.1127,
+    "admin_name": "Cork",
+    "population": 1964,
+    "facts": [
+      "Known as the 'Capital of the Carberies' and birthplace of Sam Maguire, after whom the All-Ireland football trophy is named.",
+      "Sits on the River Bandon halfway between Bandon and Bantry, located in Munster.",
+      "Lies in the heart of West Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Banagher",
+    "irish": "Beannchar",
+    "lat": 53.1833,
+    "lng": -7.9833,
+    "admin_name": "Offaly",
+    "population": 1907,
+    "facts": [
+      "A popular Shannon river-cruising port linked to writer Anthony Trollope and Charlotte Brontë's husband.",
+      "Straddles Ireland's longest river near the Galway border, located in Leinster.",
+      "Lies in the west of the Faithful County, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Cootehill",
+    "irish": "Muinchille",
+    "lat": 54.0739,
+    "lng": -7.0808,
+    "admin_name": "Cavan",
+    "population": 1892,
+    "facts": [
+      "Nestled beside Bellamont Forest and straddles the Dromore River system.",
+      "A border-region market town just south of Monaghan, located in Ulster.",
+      "Lies in the north-east of the Breffni County, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Clones",
+    "irish": "Cluain Eois",
+    "lat": 54.1806,
+    "lng": -7.2325,
+    "admin_name": "Monaghan",
+    "population": 1885,
+    "facts": [
+      "Famous for hosting the Ulster GAA football finals at St. Tiernach's Park and its delicate handmade crochet lace.",
+      "Sits right on the Fermanagh border in drumlin lake country, located in Ulster.",
+      "Lies in the western corner of the Farney County, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Castlerea",
+    "irish": "An Caisleán Riabhach",
+    "lat": 53.7667,
+    "lng": -8.5,
+    "admin_name": "Roscommon",
+    "population": 1873,
+    "facts": [
+      "Home to Clonalis House, the ancestral seat of the O'Conor family, direct descendants of Ireland's last High Kings.",
+      "Sits on the River Suck along the main Westport railway line, located in Connacht.",
+      "Lies in the west of its county near the Mayo border, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Bunclody",
+    "irish": "Bun Clóidí",
+    "lat": 52.65,
+    "lng": -6.65,
+    "admin_name": "Wexford",
+    "population": 1863,
+    "facts": [
+      "Features a picturesque tree-lined mall with a stream running right down the middle of the main street.",
+      "Sits at the foot of Mount Leinster where the Clody meets the River Slaney, located in Leinster.",
+      "Lies right on the Carlow border in the north-west, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Oughterard",
+    "irish": "Uachtar Ard",
+    "lat": 53.4167,
+    "lng": -9.3333,
+    "admin_name": "Galway",
+    "population": 1846,
+    "facts": [
+      "Known as the 'Gateway to Connemara' and world-famous for wild brown trout fishing on Lough Corrib.",
+      "Sits on the Owenriff River along the N59 route to Clifden, located in Connacht.",
+      "Lies north-west of the county city, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Baltinglass",
+    "irish": "Bealach Conglais",
+    "lat": 52.9389,
+    "lng": -6.7121,
+    "admin_name": "Wicklow",
+    "population": 1735,
+    "facts": [
+      "Overlooked by a prehistoric hilltop passage tomb and home to the medieval ruins of Baltinglass Abbey.",
+      "Straddles the River Slaney in the western foothills of the mountains, located in Leinster.",
+      "Lies near the Carlow and Kildare borders, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Ennistymon",
+    "irish": "Inis Diomáin",
+    "lat": 52.94,
+    "lng": -9.29,
+    "admin_name": "Clare",
+    "population": 1137,
+    "facts": [
+      "Famous for its colourful traditional shopfronts and the scenic Cascades waterfalls on the Inagh River.",
+      "A lively market town just inland from Lahinch and the Cliffs of Moher, located in Munster.",
+      "Lies on the edge of the Burren, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Granard",
+    "irish": "Gránard",
+    "lat": 53.78,
+    "lng": -7.5,
+    "admin_name": "Longford",
+    "population": 1058,
+    "facts": [
+      "Dominated by the towering Granard Motte, the largest Norman motte-and-bailey earthwork in Ireland.",
+      "A historic midlands market town near Lough Sheelin and the Cavan border, located in Leinster.",
+      "Lies in the north-east of the Slashers' county, located in Co. Longford."
+    ]
+  },
+    {
+    "city": "Riverchapel",
+    "irish": "Séipéal na hAbhann",
+    "lat": 52.6366,
+    "lng": -6.2339,
+    "admin_name": "Wexford",
+    "population": 3665,
+    "facts": [
+      "A fast-growing coastal community sitting immediately south of Courtown Harbour.",
+      "Lies along the Irish Sea coast just east of Gorey, located in Leinster.",
+      "Sits in the north-east of the Model County, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Delgany",
+    "irish": "Deilgne",
+    "lat": 53.1308,
+    "lng": -6.0914,
+    "admin_name": "Wicklow",
+    "population": 3068,
+    "facts": [
+      "Nestled in the wooded Glen of the Downs and famous for its historic craft bakery and church.",
+      "A picturesque village just inland from Greystones, located in Leinster.",
+      "Lies in the north-east of the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Ballyjamesduff",
+    "irish": "Baile Shéamais Dhuibh",
+    "lat": 53.85,
+    "lng": -7.2,
+    "admin_name": "Cavan",
+    "population": 2917,
+    "facts": [
+      "Immortalized in Percy French's famous song 'Come Back, Paddy Reilly to...' and home to the County Museum.",
+      "A drumlin-country market town near Lough Ramor, located in Ulster.",
+      "Lies south-east of the county town, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Ballyhaunis",
+    "irish": "Béal Átha hAmhnais",
+    "lat": 53.7667,
+    "lng": -8.7667,
+    "admin_name": "Mayo",
+    "population": 2773,
+    "facts": [
+      "Famous for its cultural diversity and home to Ireland's very first purpose-built mosque.",
+      "A market town along the main Dublin-to-Westport railway line, located in Connacht.",
+      "Lies in the east of its county near the Roscommon border, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Carndonagh",
+    "irish": "Carn Domhnach",
+    "lat": 55.2514,
+    "lng": -7.2614,
+    "admin_name": "Donegal",
+    "population": 2768,
+    "facts": [
+      "Home to the ancient 7th-century Donagh Cross, one of the earliest carved stone crosses in Ireland.",
+      "The northernmost market town on the Inishowen Peninsula, located in Ulster.",
+      "Lies near Trawbreaga Bay and Malin Head, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Togher",
+    "irish": "An Tóchar",
+    "lat": 51.8792,
+    "lng": -8.4919,
+    "admin_name": "Cork",
+    "population": 2765,
+    "facts": [
+      "Its Irish name means 'The Causeway', historically built across marshland south of the River Lee.",
+      "A southside suburban district just outside the city centre, located in Munster.",
+      "Lies between Wilton and Ballyphehane, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Athboy",
+    "irish": "Baile Átha Buí",
+    "lat": 53.6167,
+    "lng": -6.9167,
+    "admin_name": "Meath",
+    "population": 2596,
+    "facts": [
+      "Overlooked by the Hill of Ward (Tlachtga), the ancient Celtic site where the festival of Samhain originated.",
+      "A market town along the Yellow Ford River near the Westmeath border, located in Leinster.",
+      "Lies west of Trim and Navan, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Newtownmountkennedy",
+    "irish": "Baile an Chinnéidigh",
+    "lat": 53.0901,
+    "lng": -6.1103,
+    "admin_name": "Wicklow",
+    "population": 2548,
+    "facts": [
+      "Surrounded by wooded glens and sits right beside the N11 dual carriageway.",
+      "A commuter town south of Kilcoole and Delgany, located in Leinster.",
+      "Lies between Bray and Wicklow town, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Castleisland",
+    "irish": "Oileán Ciarraí",
+    "lat": 52.2307,
+    "lng": -9.4647,
+    "admin_name": "Kerry",
+    "population": 2536,
+    "facts": [
+      "Renowned for having one of the widest main streets in Ireland and nearby Crag Cave limestone caverns.",
+      "A busy crossroads market town east of Tralee, located in Munster.",
+      "Lies along the N21 route near the Limerick border, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Sixmilebridge",
+    "irish": "Droichead Abhann Ó gCearnaigh",
+    "lat": 52.7433,
+    "lng": -8.7706,
+    "admin_name": "Clare",
+    "population": 2507,
+    "facts": [
+      "Named for being six Irish miles from Thomond Bridge in Limerick along the Owenogarney River.",
+      "A commuter town north of Shannon and Bunratty, located in Munster.",
+      "Lies between Limerick city and Ennis, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Ballyshannon",
+    "irish": "Béal Átha Seanaidh",
+    "lat": 54.5015,
+    "lng": -8.2018,
+    "admin_name": "Donegal",
+    "population": 2503,
+    "facts": [
+      "Often cited as the oldest town in Ireland and birthplace of legendary blues-rock guitarist Rory Gallagher.",
+      "Straddles the River Erne near Donegal Bay, located in Ulster.",
+      "Lies just north of Bundoran and the Leitrim border, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Leopardstown",
+    "irish": "Baile na Lobhar",
+    "lat": 53.2667,
+    "lng": -6.2,
+    "admin_name": "Dublin",
+    "population": 2067,
+    "facts": [
+      "World-famous for its horse-racing track, which hosts the Irish Champion Stakes and Christmas Festival.",
+      "A southside suburban district served by the Luas Green Line, located in Leinster.",
+      "Lies between Stillorgan and Sandyford, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Rathcormac",
+    "irish": "Ráth Chormaic",
+    "lat": 52.0769,
+    "lng": -8.2819,
+    "admin_name": "Cork",
+    "population": 1957,
+    "facts": [
+      "Sits along the River Bride right beside the M8 motorway.",
+      "A commuter village just south of Fermoy, located in Munster.",
+      "Lies in the north-east of the Rebel County, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Newmarket-on-Fergus",
+    "irish": "Cora Chaitlín",
+    "lat": 52.7597,
+    "lng": -8.8935,
+    "admin_name": "Clare",
+    "population": 1887,
+    "facts": [
+      "Sits right beside the luxury 16th-century Dromoland Castle estate.",
+      "A village along the M18 motorway north of Shannon, located in Munster.",
+      "Lies south of Ennis in the Banner County, located in Co. Clare."
+    ]
+  },
+  {
+    "city": "Portlaw",
+    "irish": "Port Lách",
+    "lat": 52.2833,
+    "lng": -7.3167,
+    "admin_name": "Waterford",
+    "population": 1881,
+    "facts": [
+      "Built as a 19th-century model Quaker cotton-mill village beside the sprawling Curraghmore House estate.",
+      "Sits along the Clodiagh River south of the River Suir, located in Munster.",
+      "Lies west of the county city, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Rathnew",
+    "irish": "Ráth Naoi",
+    "lat": 52.9906,
+    "lng": -6.0853,
+    "admin_name": "Wicklow",
+    "population": 1849,
+    "facts": [
+      "Home to the historic Mount Usher Gardens and sits right beside the M11 motorway.",
+      "A village immediately west of its coastal county town, located in Leinster.",
+      "Lies in the east of the Garden County, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Ballivor",
+    "irish": "Baile Íomhair",
+    "lat": 53.5328,
+    "lng": -6.9648,
+    "admin_name": "Meath",
+    "population": 1809,
+    "facts": [
+      "Historically a major peat-briquette manufacturing hub bordered by extensive boglands.",
+      "A rural village west of Trim near the Westmeath border, located in Leinster.",
+      "Lies in the south-west of the Royal County, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Collooney",
+    "irish": "Cúil Mhuine",
+    "lat": 54.1833,
+    "lng": -8.5,
+    "admin_name": "Sligo",
+    "population": 1797,
+    "facts": [
+      "Site of a famous 1798 Rebellion battle and known for its scenic waterfalls on the Owenmore River.",
+      "A village 11 km south of the county capital, located in Connacht.",
+      "Lies along the N4 road in Yeats Country, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Kilmallock",
+    "irish": "Cill Mocheallóg",
+    "lat": 52.41,
+    "lng": -8.5833,
+    "admin_name": "Limerick",
+    "population": 1761,
+    "facts": [
+      "Once a major walled medieval town known as the 'Balbec of Ireland' for its stone mansions and Dominican priory.",
+      "A historic market town in the Golden Vale near the Cork border, located in Munster.",
+      "Lies south of the Treaty City, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Ballysadare",
+    "irish": "Baile Easa Dara",
+    "lat": 54.2117,
+    "lng": -8.5094,
+    "admin_name": "Sligo",
+    "population": 1747,
+    "facts": [
+      "Famous for its stepped waterfalls where salmon leap up the river into Ballysadare Bay.",
+      "A coastal village just south of the county town, located in Connacht.",
+      "Lies where the Owenmore and Unshin rivers meet the sea, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Millstreet",
+    "irish": "Sráid an Mhuilinn",
+    "lat": 52.0603,
+    "lng": -9.0611,
+    "admin_name": "Cork",
+    "population": 1722,
+    "facts": [
+      "Famously hosted the 1993 Eurovision Song Contest at its Green Glens Arena—the smallest town ever to do so.",
+      "Sits at the foot of Clara Mountain near the Kerry border, located in Munster.",
+      "Lies north-west of Macroom in Duhallow, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Ballymahon",
+    "irish": "Baile Uí Mhatháin",
+    "lat": 53.5667,
+    "lng": -7.7667,
+    "admin_name": "Longford",
+    "population": 1714,
+    "facts": [
+      "Straddles the River Inny along the Royal Canal and is closely linked to writer Oliver Goldsmith.",
+      "A midlands market town near the Westmeath border, located in Leinster.",
+      "Lies in the south of the Slashers' county, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Castledermot",
+    "irish": "Díseart Diarmada",
+    "lat": 52.9119,
+    "lng": -6.8378,
+    "admin_name": "Kildare",
+    "population": 1685,
+    "facts": [
+      "Site of the earliest known sitting of an Irish Parliament in 1264 and home to an ancient round tower and high crosses.",
+      "A heritage town along the M9 motorway near the Carlow border, located in Leinster.",
+      "Anchors the far southern tip of the Short Grass County, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Crosshaven",
+    "irish": "Bun an Tabhairne",
+    "lat": 51.8,
+    "lng": -8.3,
+    "admin_name": "Cork",
+    "population": 1669,
+    "facts": [
+      "Home to the Royal Cork Yacht Club—the oldest yacht club in the world, founded in 1720.",
+      "Sits at the mouth of the Owenabue River overlooking the harbour entrance, located in Munster.",
+      "Lies south-east of Carrigaline, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Claregalway",
+    "irish": "Baile Chláir",
+    "lat": 53.3386,
+    "lng": -8.9454,
+    "admin_name": "Galway",
+    "population": 1632,
+    "facts": [
+      "Home to a restored 15th-century de Burgo tower house and medieval Franciscan friary.",
+      "A commuter village along the River Clare just north-east of the county city, located in Connacht.",
+      "Lies along the N83 road toward Tuam, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Castlebridge",
+    "irish": "Droichead an Chaisleáin",
+    "lat": 52.3833,
+    "lng": -6.45,
+    "admin_name": "Wexford",
+    "population": 1624,
+    "facts": [
+      "World-famous as the birthplace of the Guinness Book of Records in 1951 after an argument on a shooting trip nearby.",
+      "A village just north of the River Slaney estuary, located in Leinster.",
+      "Lies 5 km north of the county town, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Lifford",
+    "irish": "Leifear",
+    "lat": 54.8356,
+    "lng": -7.4779,
+    "admin_name": "Donegal",
+    "population": 1613,
+    "facts": [
+      "Serves as the administrative county town, connected directly to Strabane by a bridge over the River Foyle.",
+      "A border town in the fertile Finn Valley, located in Ulster.",
+      "Lies on the eastern edge of its county opposite Tyrone, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Castlemartyr",
+    "irish": "Baile na Martra",
+    "lat": 51.9167,
+    "lng": -8.05,
+    "admin_name": "Cork",
+    "population": 1600,
+    "facts": [
+      "Famous for its 17th-century manor resort and adjacent medieval FitzGerald castle ruins.",
+      "A village along the N25 route between Midleton and Youghal, located in Munster.",
+      "Lies in the heart of East Cork, located in Co. Cork."
+    ]
+  },
+  {
+    "city": "Kilbeggan",
+    "irish": "Cill Bheagáin",
+    "lat": 53.3636,
+    "lng": -7.4985,
+    "admin_name": "Westmeath",
+    "population": 1575,
+    "facts": [
+      "Home to the oldest licensed whiskey distillery in the world, dating back to 1757.",
+      "Sits on the River Brosna along the M6 motorway near the Offaly border, located in Leinster.",
+      "Lies south of Mullingar in the Lake County, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Caherconlish",
+    "irish": "Cathair Chinn Lis",
+    "lat": 52.5936,
+    "lng": -8.4703,
+    "admin_name": "Limerick",
+    "population": 1569,
+    "facts": [
+      "Once a walled medieval borough guarded by four castles, sitting along the Groody River.",
+      "A village south-east of the Treaty City, located in Munster.",
+      "Lies near the Tipperary border, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Castlecomer",
+    "irish": "Caisleán an Chomair",
+    "lat": 52.806,
+    "lng": -7.21,
+    "admin_name": "Kilkenny",
+    "population": 1502,
+    "facts": [
+      "Historically Ireland's premier anthracite coal-mining town and home to a forested Discovery Park.",
+      "Sits along the Dinin River near the Laois and Carlow borders, located in Leinster.",
+      "Lies north of the Marble City, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Swinford",
+    "irish": "Béal Átha na Muice",
+    "lat": 53.9417,
+    "lng": -8.95,
+    "admin_name": "Mayo",
+    "population": 1502,
+    "facts": [
+      "Its Irish name means 'Mouth of the Ford of the Pig' and it sits close to Ireland West Airport Knock.",
+      "A market town along the N5 route in the east of its county, located in Connacht.",
+      "Lies between Charlestown and Castlebar, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Graiguenamanagh",
+    "irish": "Gráig na Manach",
+    "lat": 52.5333,
+    "lng": -6.95,
+    "admin_name": "Kilkenny",
+    "population": 1476,
+    "facts": [
+      "Home to Duiske Abbey, the largest of Ireland's medieval Cistercian monasteries, overlooked by Brandon Hill.",
+      "Sits in a scenic valley on the River Barrow right beside the Carlow border, located in Leinster.",
+      "Lies in the east of the Cats' county, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Drumcondra",
+    "irish": "Droim Conrach",
+    "lat": 53.8503,
+    "lng": -6.6533,
+    "admin_name": "Meath",
+    "population": 423,
+    "facts": [
+      "A quiet rural parish village that shares its name with a famous northside Dublin suburb—don't get caught out!",
+      "Sits near Ardee and Nobber close to the Louth border, located in Leinster.",
+      "Lies in the northern part of the Royal County, located in Co. Meath."
+    ]
+  }
+]
+
+
+
+
+

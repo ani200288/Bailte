@@ -36,14 +36,15 @@
 
     <!-- Bottom Controls & Hints -->
     <footer class="controls-bar">
-            <div class="hints-panel">
-        <button class="hint-btn" id="hint-province" onclick="useHint('province')">
-          Province (-500)
+      <div class="hints-panel">
+        <button class="hint-btn" id="hint-fact2" onclick="useHint(2)">
+          Fact 2 (-500)
         </button>
-        <button class="hint-btn" id="hint-county" onclick="useHint('county')">
-          Highlight County (-1,200)
+        <button class="hint-btn" id="hint-fact3" onclick="useHint(3)">
+          Fact 3 (-1,200)
         </button>
       </div>
+
 
 
       <div id="hint-display" class="hint-display hidden"></div>
@@ -75,7 +76,7 @@
         
         <div class="gameover-actions">
           <button id="share-btn" class="primary-btn" onclick="shareResults()">
-            📋 Copy Score for WhatsApp
+            Copy Score for WhatsApp
           </button>
           <button class="secondary-btn" onclick="startNewGame()">
             Play Again ↻

@@ -466,9 +466,10 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Count UP live score from hintPenalty to finalRoundScore
-    const liveScore = Math.round(hintPenalty + basePoints * easedProgress);
+    // 2. Countdown
+    const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
+
 
     // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
     const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);

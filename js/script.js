@@ -221,7 +221,7 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = -500, Fact 3 = -1200)
+// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = +15, Fact 3 = +35)
 function useHint(tier) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
@@ -230,11 +230,11 @@ function useHint(tier) {
 
   let text = "";
   if (tier === 2) {
-    hintPenalty += 500;
+    hintPenalty += 15;
     text = `<strong>Fact 2:</strong> ${town.facts[1]}`;
     document.getElementById("hint-fact2").disabled = true;
   } else if (tier === 3) {
-    hintPenalty += 1200;
+    hintPenalty += 35;
     text = `<strong>Fact 3:</strong> ${town.facts[2]}`;
     document.getElementById("hint-fact3").disabled = true;
     highlightCountyOnMap(town.county, "#f59e0b");
@@ -242,6 +242,7 @@ function useHint(tier) {
 
   hintDisplay.innerHTML += `<div>${text}</div>`;
 }
+
 
 // 5. Haversine Distance Calculation (in km)
 function getDistanceKm(lat1, lon1, lat2, lon2) {
@@ -646,14 +647,15 @@ function nextRound() {
 
 function showFinalScorecard() {
   document.getElementById("result-modal").classList.add("hidden");
-  document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} / 25,000`;
+  document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} pts`;
 
+  // Lower score wins! (0 pts = perfection)
   let rank = "Lost in the Bog 🥾";
-  if (totalScore >= 23000) rank = "Taoiseach of Townlands";
-  else if (totalScore >= 19000) rank = "True Gael Navigator";
-  else if (totalScore >= 14000) rank = "Cross-Country Regular";
-  else if (totalScore >= 8000) rank = "Sunday Driver";
-  document.getElementById("final-rank-text").textContent = rank;
+  if (totalScore <= 15) rank = "Taoiseach of Townlands 👑";
+  else if (totalScore <= 45) rank = "True Gael Navigator ☘️";
+  else if (totalScore <= 100) rank = "Cross-Country Regular 🚗";
+  else if (totalScore <= 200) rank = "Sunday Driver 🗺️";
+  document.getElementById("final-rank-text").textContent = `${rank} • Lowest Score Wins`;
 
   const breakdownEl = document.getElementById("round-breakdown");
   breakdownEl.innerHTML = roundHistory
@@ -664,7 +666,7 @@ function showFinalScorecard() {
           <div class="breakdown-town">${r.name}</div>
           <div class="breakdown-meta">${r.county} • ${r.distance.toFixed(1)} km off</div>
         </div>
-        <div class="breakdown-pts">+${r.score.toLocaleString()}</div>
+        <div class="breakdown-pts">+${r.score.toLocaleString()} pts</div>
       </div>
     `
     )
@@ -678,16 +680,17 @@ function showFinalScorecard() {
 function shareResults() {
   const emojis = roundHistory
     .map((r) => {
-      if (r.score >= 4500) return "🟩";
-      if (r.score >= 3000) return "🟨";
-      if (r.score >= 1500) return "🟧";
+      if (r.score <= 8) return "🟩";
+      if (r.score <= 25) return "🟨";
+      if (r.score <= 65) return "🟧";
       return "🟥";
     })
     .join("");
 
-  const shareText = `Bailte — ${totalScore.toLocaleString()}/25,000\n${emojis}\nPlay at: ${window.location.href}`;
+  const shareText = `Bailte — ${totalScore.toLocaleString()} pts (Lowest Wins)\n${emojis}\nPlay at: ${window.location.href}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";
   });
 }
+

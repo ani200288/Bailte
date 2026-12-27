@@ -44,26 +44,6 @@ const targetIcon = L.divIcon({
   iconAnchor: new L.Point(9, 9)
 });
 
-// Map Irish Counties to Provinces (All 32 Counties)
-const COUNTY_TO_PROVINCE = {
-  carlow: "Leinster", dublin: "Leinster", kildare: "Leinster", kilkenny: "Leinster",
-  laois: "Leinster", longford: "Leinster", louth: "Leinster", meath: "Leinster",
-  offaly: "Leinster", westmeath: "Leinster", wexford: "Leinster", wicklow: "Leinster",
-  clare: "Munster", cork: "Munster", kerry: "Munster", limerick: "Munster",
-  tipperary: "Munster", waterford: "Munster",
-  galway: "Connacht", leitrim: "Connacht", mayo: "Connacht",
-  roscommon: "Connacht", sligo: "Connacht",
-  antrim: "Ulster", armagh: "Ulster", cavan: "Ulster", derry: "Ulster",
-  londonderry: "Ulster", donegal: "Ulster", down: "Ulster",
-  fermanagh: "Ulster", monaghan: "Ulster", tyrone: "Ulster"
-};
-
-function getProvince(countyName) {
-  if (!countyName) return "Ireland";
-  const clean = countyName.toLowerCase().replace(/^co\.?\s*/i, "").trim();
-  return COUNTY_TO_PROVINCE[clean] || "Ireland";
-}
-
 // Helper to Highlight a County Polygon on the Map
 function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
   if (!irelandLayer || !countyName) return;
@@ -114,12 +94,19 @@ Promise.all([
       .map((t) => {
         const name = t.city || t.name;
         const county = t.admin_name || t.county || "Ireland";
+        const fallbackFacts = [
+          "A historic Irish settlement with deep local roots.",
+          "An established regional town in Ireland.",
+          `Located in Co. ${county.replace(/^Co\.?\s*/i, "")}.`
+        ];
+
         return {
           name: name,
+          irish: t.irish || "",
           lat: parseFloat(t.lat),
           lng: parseFloat(t.lng || t.lon),
           county: county,
-          province: t.province || getProvince(county)
+          facts: Array.isArray(t.facts) && t.facts.length >= 3 ? t.facts : fallbackFacts
         };
       })
       .filter((t) => t.name && !isNaN(t.lat) && !isNaN(t.lng));
@@ -169,9 +156,10 @@ function loadRound() {
     irelandLayer.eachLayer((layer) => layer.setStyle(defaultMapStyle));
   }
 
-  // Reset UI
+  // Reset UI & Display Free Fact 1
   document.getElementById("round-indicator").textContent = `Round ${currentRound + 1} / ${gameTowns.length}`;
   document.getElementById("town-name").textContent = town.name;
+  document.getElementById("fact-1").textContent = `💡 ${town.facts[0]}`;
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("next-btn").classList.add("hidden");
 
@@ -184,7 +172,7 @@ function loadRound() {
   hintDisplay.classList.add("hidden");
   hintDisplay.innerHTML = "";
 
-  // Re-enable hint buttons
+  // Re-enable Fact 2 & Fact 3 buttons
   document.querySelectorAll(".hint-btn").forEach((btn) => (btn.disabled = false));
 
   // Clear previous map markers/lines
@@ -196,22 +184,22 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// 4. Progressive Hints (Province & Highlight County)
-function useHint(type) {
+// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = -500, Fact 3 = -1200)
+function useHint(tier) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
   const hintDisplay = document.getElementById("hint-display");
   hintDisplay.classList.remove("hidden");
 
   let text = "";
-  if (type === "province") {
+  if (tier === 2) {
     hintPenalty += 500;
-    text = `<strong>Province:</strong> ${town.province}`;
-    document.getElementById("hint-province").disabled = true;
-  } else if (type === "county") {
+    text = `<strong>Fact 2:</strong> ${town.facts[1]}`;
+    document.getElementById("hint-fact2").disabled = true;
+  } else if (tier === 3) {
     hintPenalty += 1200;
-    text = `<strong>County:</strong> ${town.county}`;
-    document.getElementById("hint-county").disabled = true;
+    text = `<strong>Fact 3:</strong> ${town.facts[2]}`;
+    document.getElementById("hint-fact3").disabled = true;
     highlightCountyOnMap(town.county, "#f59e0b");
   }
 
@@ -307,15 +295,13 @@ function showFinalScorecard() {
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} / 25,000`;
 
-  // Fun Irish Rank Title based on total score
   let rank = "Lost in the Bog 🥾";
-  if (totalScore >= 23000) rank = "Taoiseach of Townlands ";
-  else if (totalScore >= 19000) rank = "True Gael Navigator ";
-  else if (totalScore >= 14000) rank = "Cross-Country Regular ";
-  else if (totalScore >= 8000) rank = "Sunday Driver ";
+  if (totalScore >= 23000) rank = "Taoiseach of Townlands";
+  else if (totalScore >= 19000) rank = "True Gael Navigator";
+  else if (totalScore >= 14000) rank = "Cross-Country Regular";
+  else if (totalScore >= 8000) rank = "Sunday Driver";
   document.getElementById("final-rank-text").textContent = rank;
 
-  // Render Round-by-Round Breakdown
   const breakdownEl = document.getElementById("round-breakdown");
   breakdownEl.innerHTML = roundHistory
     .map(
@@ -346,7 +332,7 @@ function shareResults() {
     })
     .join("");
 
-  const shareText = `☘️ Bailte — ${totalScore.toLocaleString()}/25,000\n${emojis}\nPlay at: ${window.location.href}`;
+  const shareText = `Bailte — ${totalScore.toLocaleString()}/25,000\n${emojis}\nPlay at: ${window.location.href}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";

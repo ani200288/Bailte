@@ -498,11 +498,12 @@ function showFinalScorecard() {
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} pts`;
 
-  let rank = "Lost in the Bog 🥾";
-  if (totalScore <= 15) rank = "Taoiseach of Townlands 👑";
-  else if (totalScore <= 45) rank = "True Gael Navigator ☘️";
-  else if (totalScore <= 100) rank = "Cross-Country Regular 🚗";
-  else if (totalScore <= 200) rank = "Sunday Driver 🗺️";
+  let rank = "Lost in the Bog";
+  if (totalScore <= 25) rank = "Taoiseach of Townlands";
+  else if (totalScore <= 75) rank = "True Gael Navigator";
+  else if (totalScore <= 175) rank = "Cross-Country Regular";
+  else if (totalScore <= 350) rank = "Sunday Driver";
+
   document.getElementById("final-rank-text").textContent = `${rank} • Lowest Score Wins`;
 
   const breakdownEl = document.getElementById("round-breakdown");

@@ -272,7 +272,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Pointless Countdown)
+// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Battery Drain + Smooth GPU Zoom)
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -302,15 +302,15 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-    // Pre-calculate camera bounds for the FULL shockwave circle diameter
+  // Pre-calculate camera bounds for the FULL shockwave circle diameter
   const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1000));
   const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(140, 140)));
   const startZoom = Math.max(endZoom + 1.2, 12.5);
   const endCenter = guessCoords;
 
+  // Snap to zoomed-in pin, then start ONE smooth hardware-accelerated flyTo zoom-out
   map.setView(guessCoords, startZoom, { animate: false });
-
-
+  map.flyTo(endCenter, endZoom, { duration: 4.8, easeLinearity: 0.35 });
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
@@ -318,21 +318,24 @@ function submitGuess() {
   const tierStrike = document.getElementById("tier-strike");
   const scoreBox = document.getElementById("rolling-score-box");
   const scoreNum = document.getElementById("rolling-score");
+  const batteryFill = document.getElementById("battery-fill");
   const detailsEl = document.getElementById("result-details");
   const skipHintEl = document.getElementById("skip-hint");
 
   modal.classList.remove("hidden");
   skipHintEl.classList.remove("hidden");
 
-  // Reset classes for fresh round (Starts at towerStartScore and counts DOWN)
+  // Reset classes for fresh round (Starts at 100% full bar and drains down)
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
   tierBadge.textContent = REVEAL_TIERS[0].label;
   tierStrike.className = "tier-strike";
 
-  scoreBox.className = "rolling-score-box shaking";
+  scoreBox.className = "battery-gauge-wrap shaking";
   scoreNum.textContent = towerStartScore.toLocaleString();
+  batteryFill.style.width = "100%";
+  batteryFill.style.background = "linear-gradient(90deg, #ef4444, #f59e0b)";
   detailsEl.innerHTML = `Dropping down the Bailte tower...`;
 
   // Create expanding Leaflet earthquake circle starting at radius 0
@@ -349,6 +352,20 @@ function submitGuess() {
   const startTime = performance.now();
   let animFrameId = null;
   let completed = false;
+
+  // Helper to update battery bar width & color based on live score (0 = best, 250 = worst)
+  function updateBatteryVisual(currentPts) {
+    const pct = Math.min(100, Math.max(4, (currentPts / 250) * 100));
+    batteryFill.style.width = `${pct}%`;
+
+    if (currentPts <= 35) {
+      batteryFill.style.background = "linear-gradient(90deg, #10b981, #34d399)";
+    } else if (currentPts <= 110) {
+      batteryFill.style.background = "linear-gradient(90deg, #f59e0b, #fbbf24)";
+    } else {
+      batteryFill.style.background = "linear-gradient(90deg, #ef4444, #f87171)";
+    }
+  }
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {
@@ -374,12 +391,15 @@ function submitGuess() {
     }, 280);
   }
 
-    // Finalize reveal when wave hits target town (or when player skips)
+  // Finalize reveal when wave hits target town (or when player skips)
   function finishReveal() {
     if (completed) return;
     completed = true;
     if (animFrameId) cancelAnimationFrame(animFrameId);
     cleanupSkipListeners();
+
+    map.stop(); // Stop flyTo immediately if skipped
+    map.setView(endCenter, endZoom, { animate: false });
 
     shockwaveCircle.setRadius(distanceMeters);
     shockwaveCircle.setStyle({
@@ -393,16 +413,14 @@ function submitGuess() {
     tierBadge.className = "tier-badge landed";
     tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
 
-    scoreBox.className = "rolling-score-box pop-land";
+    scoreBox.className = "battery-gauge-wrap pop-land";
     scoreNum.textContent = finalRoundScore.toLocaleString();
+    updateBatteryVisual(finalRoundScore);
     skipHintEl.classList.add("hidden");
 
     // Add penalty points to total score (Lowest total wins)
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
-
-    // Snap cleanly to final pre-calculated camera framing
-    map.setView(endCenter, endZoom, { animate: false });
 
     // Highlight target county in gold
     highlightCountyOnMap(town.county, "#f59e0b");
@@ -435,14 +453,13 @@ function submitGuess() {
     // Show town & county summary + Next button
     detailsEl.innerHTML = `
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
-      ${hintPenalty > 0 ? `<br><small>Includes +${hintPenalty.toLocaleString()} hint penalty</small>` : ""}
+      ${hintPenalty > 0 ? `<br><small>Includes ${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
     `;
 
     const nextBtn = document.getElementById("next-btn");
     nextBtn.classList.remove("hidden");
     nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
   }
-
 
   // Skip Listeners (Click/Tap anywhere or Press Spacebar)
   function onSkipKey(e) {
@@ -465,6 +482,7 @@ function submitGuess() {
       document.addEventListener("pointerdown", onSkipClick);
     }
   }, 120);
+
 
   // 60fps Animation Loop (Quadratic Ease-Out, Counting DOWN + Dynamic Zoom)
   function animateWave(now) {

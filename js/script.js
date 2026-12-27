@@ -550,7 +550,7 @@ function showFinalScorecard() {
           <div class="breakdown-town">${r.name}</div>
           <div class="breakdown-meta">${r.county} • ${r.distance.toFixed(1)} km off</div>
         </div>
-        <div class="breakdown-pts">+${r.score.toLocaleString()} pts</div>
+        <div class="breakdown-pts">${r.score.toLocaleString()} pts</div>
       </div>
     `
     )

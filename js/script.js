@@ -18,8 +18,9 @@ const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
   minZoom: 6,
-  zoomSnap: 0,      // Enables silky-smooth fractional zoom levels!
+  zoomSnap: 0,
   zoomDelta: 0.5,
+  renderer: L.svg({ padding: 2.0 }), // Prevents vector map rectangle clipping during zoom-out!
   maxBounds: [
     new L.LatLng(51.0, -11.5),
     new L.LatLng(55.8, -4.8)

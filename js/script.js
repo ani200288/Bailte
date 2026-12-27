@@ -229,11 +229,11 @@ function useHint(tier) {
 
   let text = "";
   if (tier === 2) {
-    hintPenalty += 15;
+    hintPenalty += 25;
     text = `<strong>Fact 2:</strong> ${town.facts[1]}`;
     document.getElementById("hint-fact2").disabled = true;
   } else if (tier === 3) {
-    hintPenalty += 35;
+    hintPenalty += 60;
     text = `<strong>Fact 3:</strong> ${town.facts[2]}`;
     document.getElementById("hint-fact3").disabled = true;
     highlightCountyOnMap(town.county, "#f59e0b");

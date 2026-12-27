@@ -285,6 +285,8 @@ function submitGuess() {
   const basePoints = Math.min(250, Math.round(250 * (1 - Math.exp(-distanceKm / 110))));
   const finalRoundScore = basePoints + hintPenalty;
   const towerStartScore = 250 + hintPenalty;
+  const earnedTierIdx = getTierIndexForDistance(distanceKm);
+
 
 
   // Record round for final scorecard

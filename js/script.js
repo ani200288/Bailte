@@ -27,7 +27,6 @@ const map = L.map("map", {
   ]
 });
 
-
 const defaultMapStyle = {
   fillColor: "#15803d", // Rich emerald green
   fillOpacity: 0.92,
@@ -209,7 +208,7 @@ function loadRound() {
   // Re-enable Fact 2 & Fact 3 buttons
   document.querySelectorAll(".hint-btn").forEach((btn) => (btn.disabled = false));
 
-  // Clear previous map markers, lines, and shockwave layers
+  // Clear previous map markers, lines, and pulse layers
   if (userPin) map.removeLayer(userPin);
   if (targetPin) map.removeLayer(targetPin);
   if (distanceLine) map.removeLayer(distanceLine);
@@ -224,7 +223,7 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = +25, Fact 3 = +60)
+// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = -200, Fact 3 = -500)
 function useHint(tier) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
@@ -233,11 +232,11 @@ function useHint(tier) {
 
   let text = "";
   if (tier === 2) {
-    hintPenalty += 25;
+    hintPenalty += 200;
     text = `<strong>Fact 2:</strong> ${town.facts[1]}`;
     document.getElementById("hint-fact2").disabled = true;
   } else if (tier === 3) {
-    hintPenalty += 60;
+    hintPenalty += 500;
     text = `<strong>Fact 3:</strong> ${town.facts[2]}`;
     document.getElementById("hint-fact3").disabled = true;
     highlightCountyOnMap(town.county, "#f59e0b");
@@ -273,7 +272,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Settling Pint + Smooth GPU Zoom)
+// 6. Submit Guess & Run 5s Pouring Pint Reveal Sequence (Up to 2,000 pts)
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -286,10 +285,9 @@ function submitGuess() {
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
-  // Pointless Tower Formula: 0 = Bullseye, 250 = Top of Tower + Hint Penalties
-  const basePoints = Math.min(250, Math.round(250 * (1 - Math.exp(-distanceKm / 110))));
-  const finalRoundScore = basePoints + hintPenalty;
-  const towerStartScore = 250 + hintPenalty;
+  // High-Score Pint Formula: 2,000 = Full Pint Bullseye, minus distance decay & hint penalties
+  const rawScore = Math.round(2000 * Math.exp(-distanceKm / 75));
+  const finalRoundScore = Math.max(0, rawScore - hintPenalty);
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
 
   // Record round for final scorecard
@@ -303,7 +301,7 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-  // Pre-calculate camera bounds for the FULL shockwave circle diameter
+  // Pre-calculate camera bounds for the FULL pulse circle diameter
   const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1000));
   const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(140, 140)));
   const startZoom = Math.max(endZoom + 1.2, 12.5);
@@ -326,20 +324,20 @@ function submitGuess() {
   modal.classList.remove("hidden");
   skipHintEl.classList.remove("hidden");
 
-  // Reset classes for fresh round (Starts at 100% full pint and settles down)
+  // Reset classes for fresh round (Starts empty at 0% and fills UP!)
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
   tierBadge.textContent = REVEAL_TIERS[0].label;
   tierStrike.className = "tier-strike";
 
-  scoreBox.className = "pint-gauge-wrap shaking";
-  scoreNum.textContent = towerStartScore.toLocaleString();
-  pintFill.style.height = "100%";
+  scoreBox.className = "pint-gauge-wrap pouring";
+  scoreNum.textContent = "0";
+  pintFill.style.height = "0%";
   pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
-  detailsEl.innerHTML = `Settling the pint...`;
+  detailsEl.innerHTML = `Pouring your pint...`;
 
-  // Create expanding Leaflet earthquake circle starting at radius 0
+  // Create expanding Leaflet pulse circle starting at radius 0
   shockwaveCircle = L.circle(guessCoords, {
     radius: 0,
     color: "#38bdf8",
@@ -349,23 +347,23 @@ function submitGuess() {
     interactive: false
   }).addTo(map);
 
-  const DURATION = 5000; // 5.0 seconds
+  const DURATION = 5000;
   const startTime = performance.now();
   let animFrameId = null;
   let completed = false;
 
-  // Helper to update pint height & color based on live score (0 = best, 250 = worst)
+  // Helper to fill pint glass upward based on earned points (0 -> 2,000)
   function updatePintVisual(currentPts) {
-    const pct = Math.min(100, Math.max(8, (currentPts / 250) * 100));
+    const pct = Math.min(100, Math.max(0, (currentPts / 2000) * 100));
     pintFill.style.height = `${pct}%`;
 
-    if (currentPts <= 35) {
+    // Turn celebratory emerald stout when pouring a near-full pint (1,600+ pts)
+    if (currentPts >= 1600) {
       pintFill.style.background = "linear-gradient(180deg, #065f46 0%, #022c22 100%)";
     } else {
       pintFill.style.background = "linear-gradient(180deg, #1c1917 0%, #090d16 100%)";
     }
   }
-
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {
@@ -398,7 +396,7 @@ function submitGuess() {
     if (animFrameId) cancelAnimationFrame(animFrameId);
     cleanupSkipListeners();
 
-    map.stop(); // Stop flyTo immediately if skipped
+    map.stop();
     map.setView(endCenter, endZoom, { animate: false });
 
     shockwaveCircle.setRadius(distanceMeters);
@@ -418,7 +416,7 @@ function submitGuess() {
     updatePintVisual(finalRoundScore);
     skipHintEl.classList.add("hidden");
 
-    // Add penalty points to total score (Lowest total wins)
+    // Add earned points to total score (Higher total wins!)
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
@@ -453,7 +451,7 @@ function submitGuess() {
     // Show town & county summary + Next button
     detailsEl.innerHTML = `
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
-      ${hintPenalty > 0 ? `<br><small>Includes ${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
+      ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
     `;
 
     const nextBtn = document.getElementById("next-btn");
@@ -483,8 +481,7 @@ function submitGuess() {
     }
   }, 120);
 
-
-  // 60fps Animation Loop 
+  // 60fps Animation Loop (Pint Fills UP + Pulse Expands)
   function animateWave(now) {
     if (completed) return;
 
@@ -492,12 +489,13 @@ function submitGuess() {
     const linearProgress = Math.min(elapsed / DURATION, 1);
     const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
 
-    // 1. Expand shockwave circle radius toward target town
+    // 1. Expand pulse circle radius toward target town
     const currentRadiusMeters = distanceMeters * easedProgress;
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
+    // 2. Fill pint upward from 0 to finalRoundScore
+    const liveScore = Math.round(finalRoundScore * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
     updatePintVisual(liveScore);
 
@@ -517,8 +515,7 @@ function submitGuess() {
   animFrameId = requestAnimationFrame(animateWave);
 }
 
-
-// 7. Advance Round or Show Final Scorecard
+// 7. Advance Round or Show Final Scorecard (Up to 10,000 pts)
 function nextRound() {
   currentRound++;
   if (currentRound < gameTowns.length) {
@@ -530,15 +527,15 @@ function nextRound() {
 
 function showFinalScorecard() {
   document.getElementById("result-modal").classList.add("hidden");
-  document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} pts`;
+  document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} / 10,000`;
 
   let rank = "Lost in the Bog";
-  if (totalScore <= 25) rank = "Taoiseach of Townlands";
-  else if (totalScore <= 75) rank = "True Gael Navigator";
-  else if (totalScore <= 175) rank = "Cross-Country Regular";
-  else if (totalScore <= 350) rank = "Sunday Driver";
+  if (totalScore >= 9200) rank = "Taoiseach of Townlands";
+  else if (totalScore >= 7500) rank = "True Gael Navigator";
+  else if (totalScore >= 5500) rank = "Cross-Country Regular";
+  else if (totalScore >= 3000) rank = "Sunday Driver";
 
-  document.getElementById("final-rank-text").textContent = `${rank} • Lowest Score Wins`;
+  document.getElementById("final-rank-text").textContent = rank;
 
   const breakdownEl = document.getElementById("round-breakdown");
   breakdownEl.innerHTML = roundHistory
@@ -563,14 +560,14 @@ function showFinalScorecard() {
 function shareResults() {
   const emojis = roundHistory
     .map((r) => {
-      if (r.score <= 15) return "🟩";
-      if (r.score <= 45) return "🟨";
-      if (r.score <= 115) return "🟧";
+      if (r.score >= 1750) return "🟩";
+      if (r.score >= 1200) return "🟨";
+      if (r.score >= 600) return "🟧";
       return "🟥";
     })
     .join("");
 
-  const shareText = `Bailte — ${totalScore.toLocaleString()} pts (Lowest Wins)\n${emojis}\nPlay at: ${window.location.href}`;
+  const shareText = `Bailte — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay at: ${window.location.href}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";

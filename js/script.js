@@ -8,8 +8,11 @@ let hintPenalty = 0;
 let userPin = null;
 let targetPin = null;
 let distanceLine = null;
+let shockwaveCircle = null;
+let distanceTooltip = null;
 let roundSubmitted = false;
 let irelandLayer = null;
+
 
 // 1. Initialize Custom Vector Map
 const map = L.map("map", {

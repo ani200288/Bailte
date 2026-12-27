@@ -413,9 +413,9 @@ function submitGuess() {
     tierBadge.className = "tier-badge landed";
     tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
 
-    scoreBox.className = "battery-gauge-wrap pop-land";
+    scoreBox.className = "pint-gauge-wrap pop-land";
     scoreNum.textContent = finalRoundScore.toLocaleString();
-    updateBatteryVisual(finalRoundScore);
+    updatePintVisual(finalRoundScore);
     skipHintEl.classList.add("hidden");
 
     // Add penalty points to total score (Lowest total wins)

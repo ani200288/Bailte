@@ -13,7 +13,6 @@ let distanceTooltip = null;
 let roundSubmitted = false;
 let irelandLayer = null;
 
-
 // 1. Initialize Custom Vector Map
 const map = L.map("map", {
   center: [53.4, -7.9],
@@ -71,11 +70,11 @@ function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
   });
 }
 
-// Water Styling 
+// Water Styling
 const waterStyle = {
-  fillColor: "#0f2942",   // Deep Atlantic lough blue (matches your ocean!)
+  fillColor: "#0f2942",
   fillOpacity: 0.9,
-  color: "#1e4976",       // Muted slate-blue river stroke
+  color: "#1e4976",
   weight: 1.1,
   opacity: 0.75,
   interactive: false
@@ -242,7 +241,6 @@ function useHint(tier) {
 
   hintDisplay.innerHTML += `<div>${text}</div>`;
 }
-
 
 // 5. Haversine Distance Calculation (in km)
 function getDistanceKm(lat1, lon1, lat2, lon2) {
@@ -423,7 +421,7 @@ function submitGuess() {
     // Show town & county summary + Next button
     detailsEl.innerHTML = `
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
-      ${hintPenalty > 0 ? `<br><small>Includes +${hintPenalty} hint penalty</small>` : ""}
+      ${hintPenalty > 0 ? `<br><small>Includes +${hintPenalty.toLocaleString()} hint penalty</small>` : ""}
     `;
 
     const nextBtn = document.getElementById("next-btn");
@@ -485,156 +483,6 @@ function submitGuess() {
 
   animFrameId = requestAnimationFrame(animateWave);
 }
-
-
-  // Helper to slash current tier and swap to next tier down
-  function advanceTierCascade(targetIdx) {
-    if (isSlashing || activeTierIdx >= targetIdx) return;
-    isSlashing = true;
-
-    tierBadge.classList.add("eliminated");
-    tierStrike.classList.remove("slashing");
-    void tierStrike.offsetWidth; // Force reflow to restart slash animation
-    tierStrike.classList.add("slashing");
-
-    setTimeout(() => {
-      if (completed) return;
-      activeTierIdx++;
-      tierStrike.classList.remove("slashing");
-      tierBadge.classList.remove("eliminated");
-      tierBadge.textContent = REVEAL_TIERS[activeTierIdx].label;
-      isSlashing = false;
-
-      // If the shockwave already crossed another threshold while slashing, keep cascading
-      if (activeTierIdx < targetIdx) {
-        advanceTierCascade(targetIdx);
-      }
-    }, 190);
-  }
-
-  // Finalize reveal when wave hits target town (or when player skips)
-  function finishReveal() {
-    if (completed) return;
-    completed = true;
-    if (animFrameId) cancelAnimationFrame(animFrameId);
-    cleanupSkipListeners();
-
-    // Freeze circle right at target town edge
-    shockwaveCircle.setRadius(distanceMeters);
-    shockwaveCircle.setStyle({
-      color: "#10b981",
-      fillColor: "#10b981",
-      fillOpacity: 0.1,
-      dashArray: "5, 6"
-    });
-
-    // Snap UI to final tier, score & pop animation
-    tierStrike.classList.remove("slashing");
-    tierBadge.className = "tier-badge landed";
-    tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
-
-    scoreBox.className = "rolling-score-box pop-land";
-    scoreNum.textContent = finalRoundScore.toLocaleString();
-    skipHintEl.classList.add("hidden");
-
-    // Update top header total score
-    totalScore += finalRoundScore;
-    document.getElementById("total-score").textContent = totalScore.toLocaleString();
-
-    // Highlight target county in gold
-    highlightCountyOnMap(town.county, "#f59e0b");
-
-    // Drop target pin
-    targetPin = L.marker(targetLatLng, { icon: targetIcon })
-      .addTo(map)
-      .bindPopup(`<b>${town.name}</b> (${town.county})`);
-
-    // Draw dashed connecting line + midpoint distance pill
-    distanceLine = L.polyline([guessCoords, targetLatLng], {
-      color: "#f43f5e",
-      weight: 3,
-      dashArray: "6, 8"
-    }).addTo(map);
-
-    const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
-    const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
-    distanceTooltip = L.marker([midLat, midLng], {
-      interactive: false,
-      icon: L.divIcon({
-        className: "",
-        html: `<div class="distance-pill">${distanceKm < 1 ? (distanceMeters.toFixed(0) + " m") : (distanceKm.toFixed(1) + " km")}</div>`,
-        iconSize: new L.Point(80, 24),
-        iconAnchor: new L.Point(40, 12)
-      })
-    }).addTo(map);
-
-    // Show town & county summary + Next button
-    detailsEl.innerHTML = `
-      <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
-      ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} hint penalty</small>` : ""}
-    `;
-
-    const nextBtn = document.getElementById("next-btn");
-    nextBtn.classList.remove("hidden");
-    nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
-  }
-
-  // Skip Listeners (Click/Tap anywhere or Press Spacebar)
-  function onSkipKey(e) {
-    if (e.code === "Space") {
-      e.preventDefault();
-      finishReveal();
-    }
-  }
-  function onSkipClick() {
-    finishReveal();
-  }
-  function cleanupSkipListeners() {
-    document.removeEventListener("keydown", onSkipKey);
-    document.removeEventListener("pointerdown", onSkipClick);
-  }
-
-  // Delay attaching skip click slightly so the "Lock In Guess" tap doesn't trigger instant skip
-  setTimeout(() => {
-    if (!completed) {
-      document.addEventListener("keydown", onSkipKey);
-      document.addEventListener("pointerdown", onSkipClick);
-    }
-  }, 120);
-
-  // 60fps Animation Loop (Quadratic Ease-Out, Counting UP)
-  function animateWave(now) {
-    if (completed) return;
-
-    const elapsed = now - startTime;
-    const linearProgress = Math.min(elapsed / DURATION, 1);
-    const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
-
-    // 1. Expand shockwave circle radius toward target town
-    const currentRadiusMeters = distanceMeters * easedProgress;
-    const currentRadiusKm = currentRadiusMeters / 1000;
-    shockwaveCircle.setRadius(currentRadiusMeters);
-
-    // 2. Count UP live score from hintPenalty to finalRoundScore
-    const liveScore = Math.round(hintPenalty + basePoints * easedProgress);
-    scoreNum.textContent = liveScore.toLocaleString();
-
-    // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
-    const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
-    if (waveTierIdx > activeTierIdx) {
-      advanceTierCascade(waveTierIdx);
-    }
-
-    if (linearProgress < 1) {
-      animFrameId = requestAnimationFrame(animateWave);
-    } else {
-      finishReveal();
-    }
-  }
-
-  animFrameId = requestAnimationFrame(animateWave);
-}
-
 
 // 7. Advance Round or Show Final Scorecard
 function nextRound() {
@@ -650,7 +498,6 @@ function showFinalScorecard() {
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} pts`;
 
-  // Lower score wins! (0 pts = perfection)
   let rank = "Lost in the Bog 🥾";
   if (totalScore <= 15) rank = "Taoiseach of Townlands 👑";
   else if (totalScore <= 45) rank = "True Gael Navigator ☘️";
@@ -694,4 +541,3 @@ function shareResults() {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";
   });
 }
-

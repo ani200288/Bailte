@@ -62,29 +62,33 @@
       </div>
     </footer>
 
-        <!-- Round Result Reveal Card -->
+    <!-- Round Result Reveal Card -->
     <div id="result-modal" class="result-modal hidden">
       <div class="tier-cascade-wrap">
         <span id="tier-badge" class="tier-badge">BAILTE — Ar Fheabhas!</span>
         <span id="tier-strike" class="tier-strike"></span>
       </div>
 
-      <!-- Irish Pint / Pointless Tower Gauge (Drains down toward 0) -->
+      <!-- Pouring Pint Gauge (Fills up to 2,000 pts) -->
       <div id="rolling-score-box" class="pint-gauge-wrap">
         <div class="pint-glass">
-          <div id="pint-fill" class="pint-fill" style="height: 100%;">
+          <div id="pint-fill" class="pint-fill" style="height: 0%;">
             <div class="pint-head"></div>
+            <div class="pint-bubbles">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
           </div>
           <div class="pint-readout">
-            <span id="rolling-score">250</span>
-            <small>pts</small>
+            <span id="rolling-score">0</span>
+            <small>/ 2,000</small>
           </div>
         </div>
       </div>
 
-      <p id="result-details" class="result-details">Settling the pint...</p>
+      <p id="result-details" class="result-details">Pouring your pint...</p>
       <span id="skip-hint" class="skip-hint">Tap anywhere or press Space to skip</span>
     </div>
+
 
 
 

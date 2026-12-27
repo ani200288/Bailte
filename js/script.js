@@ -302,11 +302,11 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-  // Pre-calculate camera bounds for the FULL shockwave circle radius
-  const fullCircleBounds = L.circle(guessCoords, { radius: Math.max(distanceMeters, 500) }).getBounds();
+    // Pre-calculate camera bounds for the FULL shockwave circle diameter
+  const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1000));
   const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(140, 140)));
   const startZoom = Math.max(endZoom + 1.2, 12.5);
-  const endCenter = guessCoords; // Keep the shockwave's center pin centered so the full ring fits!
+  const endCenter = guessCoords;
 
   map.setView(guessCoords, startZoom, { animate: false });
 

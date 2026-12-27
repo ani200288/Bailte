@@ -661,12 +661,21 @@ body, html {
     padding: 10px 14px;
   }
 
-  .rolling-score-box {
-    font-size: 1.6rem;
-    margin: 2px 0 4px;
+  .battery-gauge-wrap {
+    margin: 4px 0 6px;
+  }
+
+  .battery-shell {
+    width: 150px;
+    height: 38px;
+  }
+
+  .battery-readout {
+    font-size: 1.25rem;
   }
 
   #result-details {
     font-size: 0.82rem;
   }
 }
+

@@ -602,21 +602,21 @@ function submitGuess() {
     }
   }, 120);
 
-  // 60fps Animation Loop (Cubic Ease-Out)
+  // 60fps Animation Loop (Quadratic Ease-Out, Counting UP)
   function animateWave(now) {
     if (completed) return;
 
     const elapsed = now - startTime;
     const linearProgress = Math.min(elapsed / DURATION, 1);
-    const easedProgress = 1 - Math.pow(1 - linearProgress, 3); // Ease-out cubic
+    const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
 
     // 1. Expand shockwave circle radius toward target town
     const currentRadiusMeters = distanceMeters * easedProgress;
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Roll down live score in sync with wave
-    const liveScore = Math.round(startScore - (startScore - finalRoundScore) * easedProgress);
+    // 2. Count UP live score from hintPenalty to finalRoundScore
+    const liveScore = Math.round(hintPenalty + basePoints * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
 
     // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
@@ -634,6 +634,7 @@ function submitGuess() {
 
   animFrameId = requestAnimationFrame(animateWave);
 }
+
 
 // 7. Advance Round or Show Final Scorecard
 function nextRound() {

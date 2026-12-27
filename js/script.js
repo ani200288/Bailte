@@ -484,7 +484,7 @@ function submitGuess() {
   }, 120);
 
 
-  // 60fps Animation Loop (Battery Drain + Shockwave)
+  // 60fps Animation Loop 
   function animateWave(now) {
     if (completed) return;
 
@@ -497,10 +497,9 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Drain battery bar & countdown score
     const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
-    updateBatteryVisual(liveScore);
+    updatePintVisual(liveScore);
 
     // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
     const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);

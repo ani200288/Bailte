@@ -68,12 +68,23 @@ function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
   });
 }
 
-// 2. Load Custom GeoJSON Map & towns.json
+// Water Styling (Lakes & Rivers)
+const waterStyle = {
+  fillColor: "#1d4ed8",   // Deep lough blue
+  fillOpacity: 0.85,
+  color: "#38bdf8",       // Crisp sky-blue river & shoreline stroke
+  weight: 1.8,
+  opacity: 0.85,
+  interactive: false      // Prevents rivers/lakes from blocking map clicks
+};
+
+// 2. Load Custom GeoJSON Map, Waterways & towns.json
 Promise.all([
   fetch("ireland.geojson").then((res) => res.json()),
+  fetch("waterways.geojson").then((res) => res.json()).catch(() => null),
   fetch("towns.json").then((res) => res.json())
 ])
-  .then(([geoData, townsData]) => {
+  .then(([geoData, waterData, townsData]) => {
     irelandLayer = L.geoJSON(geoData, {
       style: defaultMapStyle,
       onEachFeature: function (feature, layer) {
@@ -89,6 +100,12 @@ Promise.all([
         });
       }
     }).addTo(map);
+
+    if (waterData) {
+      L.geoJSON(waterData, {
+        style: waterStyle
+      }).addTo(map);
+    }
 
     allTowns = townsData
       .map((t) => {

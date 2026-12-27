@@ -100,10 +100,33 @@ body, html {
   margin-bottom: 2px;
 }
 
-#town-name {
-  font-size: 1.6rem;
+/* Authentic Irish Road Sign Styling */
+.road-sign {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  padding: 6px 22px 8px;
+  margin: 4px 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.town-irish {
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #d1fae5;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.road-sign #town-name {
+  font-size: 1.55rem;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   color: #ffffff;
   line-height: 1.15;
 }
@@ -220,35 +243,143 @@ body, html {
   cursor: not-allowed;
 }
 
-/* Round Result Banner */
+/* Desktop: Dock Reveal Card in Top-Right Corner so Map Center stays 100% open */
 .result-modal {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: calc(100% - 32px);
-  max-width: 380px;
-  background: rgba(15, 23, 42, 0.95);
+  top: 124px;
+  right: 20px;
+  left: auto;
+  transform: none;
+  width: 320px;
+  background: rgba(15, 23, 42, 0.94);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1.5px solid #10b981;
-  padding: 16px 20px;
+  padding: 16px 18px;
   border-radius: 18px;
   text-align: center;
   z-index: 1001;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
 }
 
-#result-title {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-
 #result-details {
   font-size: 0.88rem;
   color: #cbd5e1;
   line-height: 1.4;
+}
+
+/* =========================================
+   POST-GUESS SHOCKWAVE & TIER CASCADE
+   ========================================= */
+
+.tier-cascade-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+}
+
+.tier-badge {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #fde68a;
+  transition: opacity 0.15s ease, transform 0.2s ease, color 0.15s ease;
+}
+
+.tier-badge.eliminated {
+  opacity: 0.45;
+  color: #fca5a5;
+}
+
+.tier-badge.landed {
+  color: #34d399;
+  transform: scale(1.06);
+}
+
+/* Animated Red Strikethrough Slash */
+.tier-strike {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 3px;
+  width: 0%;
+  background: #ef4444;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  transform: translateY(-50%) rotate(-3deg);
+  pointer-events: none;
+}
+
+.tier-strike.slashing {
+  animation: slashAcross 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slashAcross {
+  from { width: 0%; opacity: 1; }
+  to   { width: 100%; opacity: 1; }
+}
+
+/* Live Score Roll-Down & Earthquake Jitter */
+.rolling-score-box {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 4px 0 8px;
+}
+
+.rolling-score-box small {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.rolling-score-box.shaking {
+  animation: quakeJitter 0.09s infinite linear;
+  color: #fbbf24;
+}
+
+.rolling-score-box.pop-land {
+  animation: scorePop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  color: #34d399;
+}
+
+@keyframes quakeJitter {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  25%  { transform: translate(-2px, 1.5px) rotate(-0.6deg); }
+  50%  { transform: translate(2px, -1px) rotate(0.6deg); }
+  75%  { transform: translate(-1.5px, -1.5px) rotate(-0.4deg); }
+  100% { transform: translate(1.5px, 1px) rotate(0.4deg); }
+}
+
+@keyframes scorePop {
+  0%   { transform: scale(1.28); }
+  65%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Distance Label Pill on Connecting Line */
+.distance-pill {
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff;
+  border: 1.5px solid #f43f5e;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.skip-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+  color: #64748b;
+  letter-spacing: 0.3px;
 }
 
 /* Final Game Scorecard Overlay */
@@ -418,7 +549,6 @@ body, html {
     border-radius: 16px;
   }
 
-  /* Row 1: Badge/Round on left, Score on right */
   .brand {
     order: 1;
     display: flex;
@@ -439,14 +569,13 @@ body, html {
   }
 
   .score-box .label {
-    display: none; /* Saves horizontal space on small phones */
+    display: none;
   }
 
   #total-score {
     font-size: 1.15rem;
   }
 
-  /* Row 2: Town Name & Free Clue take full width cleanly */
   .target-box {
     order: 3;
     flex-basis: 100%;
@@ -458,100 +587,6 @@ body, html {
     display: none;
   }
 
-  #town-name {
-    font-size: 1.32rem;
-  }
-
-  .free-clue {
-    font-size: 0.74rem;
-    padding: 4px 10px;
-    margin-top: 4px;
-  }
-
-  /* Hide +/- zoom buttons on phones (pinch-to-zoom is natural & keeps map clear) */
-  .leaflet-control-zoom {
-    display: none;
-  }
-
-  /* Position result banner slightly higher so it never overlaps the bottom dock */
-  .result-modal {
-    top: auto;
-    bottom: 138px;
-    transform: translateX(-50%);
-    padding: 12px 16px;
-  }
-
-  #result-title {
-    font-size: 1.12rem;
-  }
-
-  #result-details {
-    font-size: 0.82rem;
-  }
-}
-/* Irish Road Sign Styling */
-.road-sign {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
-  border: 2px solid #ffffff;
-  border-radius: 12px;
-  padding: 6px 20px 8px;
-  margin: 4px 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.town-irish {
-  font-size: 0.92rem;
-  font-style: italic;
-  font-weight: 500;
-  color: #d1fae5;
-  letter-spacing: 0.3px;
-  line-height: 1.2;
-}
-
-.road-sign #town-name {
-  font-size: 1.55rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #ffffff;
-  line-height: 1.15;
-}
-
-/* Authentic Irish Road Sign Styling */
-.road-sign {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
-  border: 2px solid #ffffff;
-  border-radius: 12px;
-  padding: 6px 22px 8px;
-  margin: 4px 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.town-irish {
-  font-size: 0.92rem;
-  font-style: italic;
-  font-weight: 500;
-  color: #d1fae5;
-  letter-spacing: 0.3px;
-  line-height: 1.2;
-}
-
-.road-sign #town-name {
-  font-size: 1.55rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #ffffff;
-  line-height: 1.15;
-}
-
-@media (max-width: 640px) {
   .road-sign {
     padding: 5px 14px 6px;
   }
@@ -563,117 +598,34 @@ body, html {
   .road-sign #town-name {
     font-size: 1.25rem;
   }
-}
-/* =========================================
-   POST-GUESS SHOCKWAVE & TIER CASCADE
-   ========================================= */
 
-.tier-cascade-wrap {
-  position: relative;
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 10px;
-}
+  .free-clue {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    margin-top: 4px;
+  }
 
-.tier-badge {
-  display: inline-block;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  color: #fde68a;
-  transition: opacity 0.15s ease, transform 0.2s ease, color 0.15s ease;
-}
+  .leaflet-control-zoom {
+    display: none;
+  }
 
-.tier-badge.eliminated {
-  opacity: 0.45;
-  color: #fca5a5;
-}
+  .result-modal {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 420px;
+    padding: 10px 14px;
+  }
 
-.tier-badge.landed {
-  color: #34d399;
-  transform: scale(1.06);
-}
+  .rolling-score-box {
+    font-size: 1.6rem;
+    margin: 2px 0 4px;
+  }
 
-/* Animated Red Strikethrough Slash */
-.tier-strike {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  height: 3px;
-  width: 0%;
-  background: #ef4444;
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
-  transform: translateY(-50%) rotate(-3deg);
-  pointer-events: none;
-}
-
-.tier-strike.slashing {
-  animation: slashAcross 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes slashAcross {
-  from { width: 0%; opacity: 1; }
-  to   { width: 100%; opacity: 1; }
-}
-
-/* Live Score Roll-Down & Earthquake Jitter */
-.rolling-score-box {
-  font-size: 2.1rem;
-  font-weight: 800;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  margin: 4px 0 8px;
-}
-
-.rolling-score-box small {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #94a3b8;
-}
-
-.rolling-score-box.shaking {
-  animation: quakeJitter 0.09s infinite linear;
-  color: #fbbf24;
-}
-
-.rolling-score-box.pop-land {
-  animation: scorePop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  color: #34d399;
-}
-
-@keyframes quakeJitter {
-  0%   { transform: translate(0px, 0px) rotate(0deg); }
-  25%  { transform: translate(-2px, 1.5px) rotate(-0.6deg); }
-  50%  { transform: translate(2px, -1px) rotate(0.6deg); }
-  75%  { transform: translate(-1.5px, -1.5px) rotate(-0.4deg); }
-  100% { transform: translate(1.5px, 1px) rotate(0.4deg); }
-}
-
-@keyframes scorePop {
-  0%   { transform: scale(1.28); }
-  65%  { transform: scale(0.95); }
-  100% { transform: scale(1); }
-}
-
-/* Distance Label Pill on Connecting Line */
-.distance-pill {
-  background: rgba(15, 23, 42, 0.95);
-  color: #ffffff;
-  border: 1.5px solid #f43f5e;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-}
-
-.skip-hint {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.7rem;
-  color: #64748b;
-  letter-spacing: 0.3px;
+  #result-details {
+    font-size: 0.82rem;
+  }
 }

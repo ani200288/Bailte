@@ -146,6 +146,7 @@ map.on("click", (e) => {
 });
 
 // 3. Load Round
+// 3. Load Round
 function loadRound() {
   const town = gameTowns[currentRound];
   roundSubmitted = false;
@@ -156,9 +157,20 @@ function loadRound() {
     irelandLayer.eachLayer((layer) => layer.setStyle(defaultMapStyle));
   }
 
-  // Reset UI & Display Free Fact 1
+  // Reset UI & Update Bilingual Road Sign + Free Fact 1
   document.getElementById("round-indicator").textContent = `Round ${currentRound + 1} / ${gameTowns.length}`;
-  document.getElementById("town-name").textContent = town.name;
+
+  const irishEl = document.getElementById("town-irish");
+  const englishEl = document.getElementById("town-name");
+
+  if (town.irish && town.irish.toLowerCase() !== town.name.toLowerCase()) {
+    irishEl.textContent = town.irish;
+    irishEl.style.display = "block";
+  } else {
+    irishEl.style.display = "none";
+  }
+  englishEl.textContent = town.name.toUpperCase();
+
   document.getElementById("fact-1").textContent = `💡 ${town.facts[0]}`;
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("next-btn").classList.add("hidden");

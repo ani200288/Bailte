@@ -374,7 +374,7 @@ function submitGuess() {
     }, 280);
   }
 
-  // Finalize reveal when wave hits target town (or when player skips)
+    // Finalize reveal when wave hits target town (or when player skips)
   function finishReveal() {
     if (completed) return;
     completed = true;
@@ -401,9 +401,8 @@ function submitGuess() {
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
-    // Frame both pins cleanly on screen
-    const finalBounds = L.latLngBounds([guessCoords, targetLatLng]);
-    map.fitBounds(finalBounds, { padding: new L.Point(100, 100), maxZoom: 13 });
+    // Snap cleanly to final pre-calculated camera framing
+    map.setView(endCenter, endZoom, { animate: false });
 
     // Highlight target county in gold
     highlightCountyOnMap(town.county, "#f59e0b");
@@ -444,6 +443,7 @@ function submitGuess() {
     nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
   }
 
+
   // Skip Listeners (Click/Tap anywhere or Press Spacebar)
   function onSkipKey(e) {
     if (e.code === "Space") {
@@ -479,14 +479,12 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Smoothly zoom camera out in sync with the expanding shockwave circle
-    if (currentRadiusMeters > 150) {
-      map.fitBounds(shockwaveCircle.getBounds(), {
-        padding: new L.Point(90, 90),
-        maxZoom: 13,
-        animate: false
-      });
-    }
+    // 2. Silky-smooth fractional camera zoom-out & pan toward target
+    const currentZoom = startZoom + (endZoom - startZoom) * easedProgress;
+    const currentLat = guessCoords.lat + (endCenter.lat - guessCoords.lat) * easedProgress;
+    const currentLng = guessCoords.lng + (endCenter.lng - guessCoords.lng) * easedProgress;
+    map.setView([currentLat, currentLng], currentZoom, { animate: false });
+
 
     // 3. Countdown
     const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);

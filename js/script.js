@@ -163,7 +163,6 @@ map.on("click", (e) => {
 });
 
 // 3. Load Round
-// 3. Load Round
 function loadRound() {
   const town = gameTowns[currentRound];
   roundSubmitted = false;
@@ -204,11 +203,17 @@ function loadRound() {
   // Re-enable Fact 2 & Fact 3 buttons
   document.querySelectorAll(".hint-btn").forEach((btn) => (btn.disabled = false));
 
-  // Clear previous map markers/lines
+  // Clear previous map markers, lines, and shockwave layers
   if (userPin) map.removeLayer(userPin);
   if (targetPin) map.removeLayer(targetPin);
   if (distanceLine) map.removeLayer(distanceLine);
+  if (shockwaveCircle) map.removeLayer(shockwaveCircle);
+  if (distanceTooltip) map.removeLayer(distanceTooltip);
   userPin = null;
+  targetPin = null;
+  distanceLine = null;
+  shockwaveCircle = null;
+  distanceTooltip = null;
 
   map.setView([53.4, -7.9], 7);
 }

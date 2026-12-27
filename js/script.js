@@ -254,65 +254,237 @@ function getDistanceKm(lat1, lon1, lat2, lon2) {
   return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-// 6. Submit Guess & Calculate Score
+// Bilingual Rank Tiers (Ordered Highest -> Lowest)
+const REVEAL_TIERS = [
+  { maxKm: 2, label: "BAILTE — Ar Fheabhas!" },
+  { maxKm: 15, label: "Same Parish — Go Hiontach!" },
+  { maxKm: 40, label: "Down the Road — Ceart Go Leor" },
+  { maxKm: 100, label: "Wrong County — Ó Mo Dhia!" },
+  { maxKm: Infinity, label: "Lost in the Bog — Cá Bhfuil Tú?!" }
+];
+
+function getTierIndexForDistance(km) {
+  return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
+}
+
+// 6. Submit Guess & Run 1.8s Earthquake Reveal Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
 
   const town = gameTowns[currentRound];
   const guessCoords = userPin.getLatLng();
-  const distance = getDistanceKm(guessCoords.lat, guessCoords.lng, town.lat, town.lng);
+  const targetLatLng = new L.LatLng(town.lat, town.lng);
 
-  // Exponential decay scoring (max 5000 pts)
-  const rawScore = Math.round(5000 * Math.exp(-distance / 65));
+  // Exact geodesic distance in meters & kilometers
+  const distanceMeters = guessCoords.distanceTo(targetLatLng);
+  const distanceKm = distanceMeters / 1000;
+
+  // Score calculation (max 5,000 minus hint penalties)
+  const startScore = Math.max(0, 5000 - hintPenalty);
+  const rawScore = Math.round(5000 * Math.exp(-distanceKm / 65));
   const finalRoundScore = Math.max(0, rawScore - hintPenalty);
-  totalScore += finalRoundScore;
+  const earnedTierIdx = getTierIndexForDistance(distanceKm);
 
-  // Save round result for final scorecard
+  // Record round for final scorecard
   roundHistory.push({
     name: town.name,
     county: town.county,
-    distance: distance,
+    distance: distanceKm,
     score: finalRoundScore
   });
 
-  document.getElementById("total-score").textContent = totalScore.toLocaleString();
-
-  // Highlight the target county in gold
-  highlightCountyOnMap(town.county, "#f59e0b");
-
-  // Show actual town marker & connecting line
-  targetPin = L.marker([town.lat, town.lng], { icon: targetIcon })
-    .addTo(map)
-    .bindPopup(`<b>${town.name}</b> (${town.county})`)
-    .openPopup();
-
-  distanceLine = L.polyline(
-    [
-      new L.LatLng(guessCoords.lat, guessCoords.lng),
-      new L.LatLng(town.lat, town.lng)
-    ],
-    { color: "#f43f5e", weight: 3, dashArray: "6, 8" }
-  ).addTo(map);
-
-  map.fitBounds(distanceLine.getBounds(), { padding: new L.Point(80, 80) });
-
-  // Display Result Banner
-  const modal = document.getElementById("result-modal");
-  modal.classList.remove("hidden");
-  document.getElementById("result-title").textContent =
-    distance < 5 ? "Spot On! 🎯" : `${distance.toFixed(1)} km away`;
-  document.getElementById("result-details").innerHTML = `
-    <strong>${town.name}</strong> is in <strong>${town.county}</strong>.<br>
-    You scored <strong>+${finalRoundScore.toLocaleString()} pts</strong> ${
-      hintPenalty > 0 ? `(includes -${hintPenalty} hint penalty)` : ""
-    }
-  `;
-
+  // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
-  const nextBtn = document.getElementById("next-btn");
-  nextBtn.classList.remove("hidden");
-  nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
+
+  // Zoom map smoothly to frame both the player's pin and target town
+  const revealBounds = L.latLngBounds([guessCoords, targetLatLng]);
+  map.fitBounds(revealBounds, { padding: new L.Point(95, 95), maxZoom: 11 });
+
+  // Prepare UI Reveal Card
+  const modal = document.getElementById("result-modal");
+  const tierBadge = document.getElementById("tier-badge");
+  const tierStrike = document.getElementById("tier-strike");
+  const scoreBox = document.getElementById("rolling-score-box");
+  const scoreNum = document.getElementById("rolling-score");
+  const detailsEl = document.getElementById("result-details");
+  const skipHintEl = document.getElementById("skip-hint");
+
+  modal.classList.remove("hidden");
+  skipHintEl.classList.remove("hidden");
+
+  // Reset classes for fresh round
+  let activeTierIdx = 0;
+  let isSlashing = false;
+  tierBadge.className = "tier-badge";
+  tierBadge.textContent = REVEAL_TIERS[0].label;
+  tierStrike.className = "tier-strike";
+
+  scoreBox.className = "rolling-score-box shaking";
+  scoreNum.textContent = startScore.toLocaleString();
+  detailsEl.innerHTML = `Measuring shockwave from your pin...`;
+
+  // Create expanding Leaflet earthquake circle starting at radius 0
+  shockwaveCircle = L.circle(guessCoords, {
+    radius: 0,
+    color: "#38bdf8",
+    weight: 2.5,
+    fillColor: "#38bdf8",
+    fillOpacity: 0.14,
+    interactive: false
+  }).addTo(map);
+
+  const DURATION = 1800; // 1.8 seconds
+  const startTime = performance.now();
+  let animFrameId = null;
+  let completed = false;
+
+  // Helper to slash current tier and swap to next tier down
+  function advanceTierCascade(targetIdx) {
+    if (isSlashing || activeTierIdx >= targetIdx) return;
+    isSlashing = true;
+
+    tierBadge.classList.add("eliminated");
+    tierStrike.classList.remove("slashing");
+    void tierStrike.offsetWidth; // Force reflow to restart slash animation
+    tierStrike.classList.add("slashing");
+
+    setTimeout(() => {
+      if (completed) return;
+      activeTierIdx++;
+      tierStrike.classList.remove("slashing");
+      tierBadge.classList.remove("eliminated");
+      tierBadge.textContent = REVEAL_TIERS[activeTierIdx].label;
+      isSlashing = false;
+
+      // If the shockwave already crossed another threshold while slashing, keep cascading
+      if (activeTierIdx < targetIdx) {
+        advanceTierCascade(targetIdx);
+      }
+    }, 190);
+  }
+
+  // Finalize reveal when wave hits target town (or when player skips)
+  function finishReveal() {
+    if (completed) return;
+    completed = true;
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    cleanupSkipListeners();
+
+    // Freeze circle right at target town edge
+    shockwaveCircle.setRadius(distanceMeters);
+    shockwaveCircle.setStyle({
+      color: "#10b981",
+      fillColor: "#10b981",
+      fillOpacity: 0.1,
+      dashArray: "5, 6"
+    });
+
+    // Snap UI to final tier, score & pop animation
+    tierStrike.classList.remove("slashing");
+    tierBadge.className = "tier-badge landed";
+    tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
+
+    scoreBox.className = "rolling-score-box pop-land";
+    scoreNum.textContent = finalRoundScore.toLocaleString();
+    skipHintEl.classList.add("hidden");
+
+    // Update top header total score
+    totalScore += finalRoundScore;
+    document.getElementById("total-score").textContent = totalScore.toLocaleString();
+
+    // Highlight target county in gold
+    highlightCountyOnMap(town.county, "#f59e0b");
+
+    // Drop target pin
+    targetPin = L.marker(targetLatLng, { icon: targetIcon })
+      .addTo(map)
+      .bindPopup(`<b>${town.name}</b> (${town.county})`);
+
+    // Draw dashed connecting line + midpoint distance pill
+    distanceLine = L.polyline([guessCoords, targetLatLng], {
+      color: "#f43f5e",
+      weight: 3,
+      dashArray: "6, 8"
+    }).addTo(map);
+
+    const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
+    const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
+    distanceTooltip = L.marker([midLat, midLng], {
+      interactive: false,
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="distance-pill">${distanceKm < 1 ? (distanceMeters.toFixed(0) + " m") : (distanceKm.toFixed(1) + " km")}</div>`,
+        iconSize: new L.Point(80, 24),
+        iconAnchor: new L.Point(40, 12)
+      })
+    }).addTo(map);
+
+    // Show town & county summary + Next button
+    detailsEl.innerHTML = `
+      <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
+      ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} hint penalty</small>` : ""}
+    `;
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
+  }
+
+  // Skip Listeners (Click/Tap anywhere or Press Spacebar)
+  function onSkipKey(e) {
+    if (e.code === "Space") {
+      e.preventDefault();
+      finishReveal();
+    }
+  }
+  function onSkipClick() {
+    finishReveal();
+  }
+  function cleanupSkipListeners() {
+    document.removeEventListener("keydown", onSkipKey);
+    document.removeEventListener("pointerdown", onSkipClick);
+  }
+
+  // Delay attaching skip click slightly so the "Lock In Guess" tap doesn't trigger instant skip
+  setTimeout(() => {
+    if (!completed) {
+      document.addEventListener("keydown", onSkipKey);
+      document.addEventListener("pointerdown", onSkipClick);
+    }
+  }, 120);
+
+  // 60fps Animation Loop (Cubic Ease-Out)
+  function animateWave(now) {
+    if (completed) return;
+
+    const elapsed = now - startTime;
+    const linearProgress = Math.min(elapsed / DURATION, 1);
+    const easedProgress = 1 - Math.pow(1 - linearProgress, 3); // Ease-out cubic
+
+    // 1. Expand shockwave circle radius toward target town
+    const currentRadiusMeters = distanceMeters * easedProgress;
+    const currentRadiusKm = currentRadiusMeters / 1000;
+    shockwaveCircle.setRadius(currentRadiusMeters);
+
+    // 2. Roll down live score in sync with wave
+    const liveScore = Math.round(startScore - (startScore - finalRoundScore) * easedProgress);
+    scoreNum.textContent = liveScore.toLocaleString();
+
+    // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
+    const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
+    if (waveTierIdx > activeTierIdx) {
+      advanceTierCascade(waveTierIdx);
+    }
+
+    if (linearProgress < 1) {
+      animFrameId = requestAnimationFrame(animateWave);
+    } else {
+      finishReveal();
+    }
+  }
+
+  animFrameId = requestAnimationFrame(animateWave);
 }
 
 // 7. Advance Round or Show Final Scorecard

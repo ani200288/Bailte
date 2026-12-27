@@ -337,7 +337,7 @@ function submitGuess() {
     interactive: false
   }).addTo(map);
 
-  const DURATION = 1800; // 1.8 seconds
+  const DURATION = 5000; // 1.8 seconds
   const startTime = performance.now();
   let animFrameId = null;
   let completed = false;

@@ -269,7 +269,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Lowest Score Wins)
+// 6. Submit Guess & Run 5s Earthquake Reveal Sequence (Pointless Countdown)
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -282,12 +282,11 @@ function submitGuess() {
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
+  // Pointless Tower Formula: 0 = Bullseye, 250 = Top of Tower + Hint Penalties
   const basePoints = Math.min(250, Math.round(250 * (1 - Math.exp(-distanceKm / 110))));
   const finalRoundScore = basePoints + hintPenalty;
   const towerStartScore = 250 + hintPenalty;
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
-
-
 
   // Record round for final scorecard
   roundHistory.push({
@@ -300,9 +299,8 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-  // Zoom map smoothly to frame both the player's pin and target town
-  const revealBounds = L.latLngBounds([guessCoords, targetLatLng]);
-  map.fitBounds(revealBounds, { padding: new L.Point(95, 95), maxZoom: 11 });
+  // Start zoomed tightly into the player's guessed pin (zoom 13)
+  map.setView(guessCoords, 13, { animate: false });
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
@@ -316,7 +314,7 @@ function submitGuess() {
   modal.classList.remove("hidden");
   skipHintEl.classList.remove("hidden");
 
-  // Reset classes for fresh round (Starts at hintPenalty and ticks UP)
+  // Reset classes for fresh round (Starts at towerStartScore and counts DOWN)
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
@@ -324,8 +322,8 @@ function submitGuess() {
   tierStrike.className = "tier-strike";
 
   scoreBox.className = "rolling-score-box shaking";
-  scoreNum.textContent = hintPenalty.toLocaleString();
-  detailsEl.innerHTML = `Measuring shockwave from your pin...`;
+  scoreNum.textContent = towerStartScore.toLocaleString();
+  detailsEl.innerHTML = `Dropping down the Bailte tower...`;
 
   // Create expanding Leaflet earthquake circle starting at radius 0
   shockwaveCircle = L.circle(guessCoords, {
@@ -341,6 +339,165 @@ function submitGuess() {
   const startTime = performance.now();
   let animFrameId = null;
   let completed = false;
+
+  // Helper to slash current tier and swap to next tier down
+  function advanceTierCascade(targetIdx) {
+    if (isSlashing || activeTierIdx >= targetIdx) return;
+    isSlashing = true;
+
+    tierBadge.classList.add("eliminated");
+    tierStrike.classList.remove("slashing");
+    void tierStrike.offsetWidth;
+    tierStrike.classList.add("slashing");
+
+    setTimeout(() => {
+      if (completed) return;
+      activeTierIdx++;
+      tierStrike.classList.remove("slashing");
+      tierBadge.classList.remove("eliminated");
+      tierBadge.textContent = REVEAL_TIERS[activeTierIdx].label;
+      isSlashing = false;
+
+      if (activeTierIdx < targetIdx) {
+        advanceTierCascade(targetIdx);
+      }
+    }, 280);
+  }
+
+  // Finalize reveal when wave hits target town (or when player skips)
+  function finishReveal() {
+    if (completed) return;
+    completed = true;
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    cleanupSkipListeners();
+
+    shockwaveCircle.setRadius(distanceMeters);
+    shockwaveCircle.setStyle({
+      color: "#10b981",
+      fillColor: "#10b981",
+      fillOpacity: 0.1,
+      dashArray: "5, 6"
+    });
+
+    tierStrike.classList.remove("slashing");
+    tierBadge.className = "tier-badge landed";
+    tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
+
+    scoreBox.className = "rolling-score-box pop-land";
+    scoreNum.textContent = finalRoundScore.toLocaleString();
+    skipHintEl.classList.add("hidden");
+
+    // Add penalty points to total score (Lowest total wins)
+    totalScore += finalRoundScore;
+    document.getElementById("total-score").textContent = totalScore.toLocaleString();
+
+    // Frame both pins cleanly on screen
+    const finalBounds = L.latLngBounds([guessCoords, targetLatLng]);
+    map.fitBounds(finalBounds, { padding: new L.Point(100, 100), maxZoom: 13 });
+
+    // Highlight target county in gold
+    highlightCountyOnMap(town.county, "#f59e0b");
+
+    // Drop target pin
+    targetPin = L.marker(targetLatLng, { icon: targetIcon })
+      .addTo(map)
+      .bindPopup(`<b>${town.name}</b> (${town.county})`);
+
+    // Draw dashed connecting line
+    distanceLine = L.polyline([guessCoords, targetLatLng], {
+      color: "#f43f5e",
+      weight: 3,
+      dashArray: "6, 8"
+    }).addTo(map);
+
+    // Place distance pill offset ABOVE the midpoint so it never covers either pin
+    const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
+    const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
+    distanceTooltip = L.marker([midLat, midLng], {
+      interactive: false,
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="distance-pill">${distanceKm < 1 ? (distanceMeters.toFixed(0) + " m") : (distanceKm.toFixed(1) + " km")}</div>`,
+        iconSize: new L.Point(80, 24),
+        iconAnchor: new L.Point(40, 34)
+      })
+    }).addTo(map);
+
+    // Show town & county summary + Next button
+    detailsEl.innerHTML = `
+      <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
+      ${hintPenalty > 0 ? `<br><small>Includes +${hintPenalty.toLocaleString()} hint penalty</small>` : ""}
+    `;
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
+  }
+
+  // Skip Listeners (Click/Tap anywhere or Press Spacebar)
+  function onSkipKey(e) {
+    if (e.code === "Space") {
+      e.preventDefault();
+      finishReveal();
+    }
+  }
+  function onSkipClick() {
+    finishReveal();
+  }
+  function cleanupSkipListeners() {
+    document.removeEventListener("keydown", onSkipKey);
+    document.removeEventListener("pointerdown", onSkipClick);
+  }
+
+  setTimeout(() => {
+    if (!completed) {
+      document.addEventListener("keydown", onSkipKey);
+      document.addEventListener("pointerdown", onSkipClick);
+    }
+  }, 120);
+
+  // 60fps Animation Loop (Quadratic Ease-Out, Counting DOWN)
+  function animateWave(now) {
+    if (completed) return;
+
+    const elapsed = now - startTime;
+    const linearProgress = Math.min(elapsed / DURATION, 1);
+    const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
+
+    // 1. Expand shockwave circle radius toward target town
+    const currentRadiusMeters = distanceMeters * easedProgress;
+    const currentRadiusKm = currentRadiusMeters / 1000;
+    shockwaveCircle.setRadius(currentRadiusMeters);
+
+    // 2. Smoothly zoom camera out in sync with the expanding shockwave circle
+    if (currentRadiusMeters > 150) {
+      map.fitBounds(shockwaveCircle.getBounds(), {
+        padding: new L.Point(90, 90),
+        maxZoom: 13,
+        animate: false
+      });
+    }
+
+    // 3. Count DOWN like Pointless (from 250 + hintPenalty down toward 0)
+    const liveScore = Math.round(towerStartScore - (towerStartScore - finalRoundScore) * easedProgress);
+    scoreNum.textContent = liveScore.toLocaleString();
+
+    // 4. Trigger red strikethrough cascade as wave crosses each km cutoff
+    const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
+    if (waveTierIdx > activeTierIdx) {
+      advanceTierCascade(waveTierIdx);
+    }
+
+    if (linearProgress < 1) {
+      animFrameId = requestAnimationFrame(animateWave);
+    } else {
+      finishReveal();
+    }
+  }
+
+  animFrameId = requestAnimationFrame(animateWave);
+}
+
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {

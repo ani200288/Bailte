@@ -529,9 +529,9 @@ function showFinalScorecard() {
 function shareResults() {
   const emojis = roundHistory
     .map((r) => {
-      if (r.score <= 8) return "🟩";
-      if (r.score <= 25) return "🟨";
-      if (r.score <= 65) return "🟧";
+      if (r.score <= 15) return "🟩";
+      if (r.score <= 45) return "🟨";
+      if (r.score <= 115) return "🟧";
       return "🟥";
     })
     .join("");

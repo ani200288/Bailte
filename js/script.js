@@ -68,14 +68,14 @@ function highlightCountyOnMap(countyName, fillColor = "#f59e0b") {
   });
 }
 
-// Water Styling (Lakes & Rivers)
+// Water Styling 
 const waterStyle = {
-  fillColor: "#1d4ed8",   // Deep lough blue
-  fillOpacity: 0.85,
-  color: "#38bdf8",       // Crisp sky-blue river & shoreline stroke
-  weight: 1.8,
-  opacity: 0.85,
-  interactive: false      // Prevents rivers/lakes from blocking map clicks
+  fillColor: "#0f2942",   // Deep Atlantic lough blue (matches your ocean!)
+  fillOpacity: 0.9,
+  color: "#1e4976",       // Muted slate-blue river stroke
+  weight: 1.1,
+  opacity: 0.75,
+  interactive: false
 };
 
 // 2. Load Custom GeoJSON Map, Waterways & towns.json

@@ -302,14 +302,14 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-  // Start zoomed tightly into the player's guessed pin (zoom 13)
-  // Pre-calculate exact start & end camera positions for buttery 60fps zoom-out
-  const finalBounds = L.latLngBounds([guessCoords, targetLatLng]);
-  const endZoom = Math.min(12.5, map.getBoundsZoom(finalBounds, false, new L.Point(110, 110)));
-  const startZoom = Math.max(endZoom + 0.8, 12.5);
-  const endCenter = finalBounds.getCenter();
+  // Pre-calculate camera bounds for the FULL shockwave circle radius
+  const fullCircleBounds = L.circle(guessCoords, { radius: Math.max(distanceMeters, 500) }).getBounds();
+  const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(140, 140)));
+  const startZoom = Math.max(endZoom + 1.2, 12.5);
+  const endCenter = guessCoords; // Keep the shockwave's center pin centered so the full ring fits!
 
   map.setView(guessCoords, startZoom, { animate: false });
+
 
 
   // Prepare UI Reveal Card

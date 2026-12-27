@@ -489,3 +489,88 @@ body, html {
     font-size: 0.82rem;
   }
 }
+/* Irish Road Sign Styling */
+.road-sign {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  padding: 6px 20px 8px;
+  margin: 4px 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.town-irish {
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #d1fae5;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.road-sign #town-name {
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* Gaeilge-Only Mode Styling */
+.road-sign.gaeilge-only .town-irish {
+  font-size: 1.45rem;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.road-sign.gaeilge-only #town-name {
+  display: none;
+}
+
+/* Language Toggle Pill Button */
+.lang-btn {
+  margin-top: 6px;
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.lang-btn:hover {
+  border-color: var(--emerald);
+  color: #6ee7b7;
+}
+
+/* Mobile Adjustments for Road Sign */
+@media (max-width: 640px) {
+  .lang-btn {
+    margin-top: 0;
+    padding: 2px 7px;
+  }
+
+  .road-sign {
+    padding: 5px 14px 6px;
+  }
+
+  .town-irish {
+    font-size: 0.82rem;
+  }
+
+  .road-sign #town-name {
+    font-size: 1.25rem;
+  }
+
+  .road-sign.gaeilge-only .town-irish {
+    font-size: 1.25rem;
+  }
+}

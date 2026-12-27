@@ -321,32 +321,70 @@ body, html {
   to   { width: 100%; opacity: 1; }
 }
 
-/* Live Score Roll-Down & Earthquake Jitter */
-.rolling-score-box {
-  font-size: 2.1rem;
+/* Phone Battery / Health Bar Gauge */
+.battery-gauge-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 10px;
+}
+
+.battery-shell {
+  position: relative;
+  width: 170px;
+  height: 44px;
+  background: rgba(9, 15, 23, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.battery-nub {
+  width: 5px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0 4px 4px 0;
+  margin-left: 2px;
+}
+
+.battery-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+  transition: background-color 0.25s ease;
+  z-index: 1;
+}
+
+.battery-readout {
+  position: relative;
+  z-index: 2;
+  font-size: 1.45rem;
   font-weight: 800;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  margin: 4px 0 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
-.rolling-score-box small {
-  font-size: 0.95rem;
+.battery-readout small {
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #94a3b8;
+  opacity: 0.85;
 }
 
-.rolling-score-box.shaking {
+.battery-gauge-wrap.shaking {
   animation: quakeJitter 0.09s infinite linear;
-  color: #fbbf24;
 }
 
-.rolling-score-box.pop-land {
+.battery-gauge-wrap.pop-land {
   animation: scorePop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  color: #34d399;
 }
-
 @keyframes quakeJitter {
   0%   { transform: translate(0px, 0px) rotate(0deg); }
   25%  { transform: translate(-2px, 1.5px) rotate(-0.6deg); }
@@ -360,6 +398,9 @@ body, html {
   65%  { transform: scale(0.95); }
   100% { transform: scale(1); }
 }
+
+/* Remove '+' from End-of-Game Breakdown Points */
+
 
 /* Distance Label Pill on Connecting Line */
 .distance-pill {

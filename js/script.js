@@ -303,7 +303,14 @@ function submitGuess() {
   document.getElementById("guess-btn").classList.add("hidden");
 
   // Start zoomed tightly into the player's guessed pin (zoom 13)
-  map.setView(guessCoords, 13, { animate: false });
+  // Pre-calculate exact start & end camera positions for buttery 60fps zoom-out
+  const finalBounds = L.latLngBounds([guessCoords, targetLatLng]);
+  const endZoom = Math.min(12.5, map.getBoundsZoom(finalBounds, false, new L.Point(110, 110)));
+  const startZoom = Math.max(endZoom + 0.8, 12.5);
+  const endCenter = finalBounds.getCenter();
+
+  map.setView(guessCoords, startZoom, { animate: false });
+
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");

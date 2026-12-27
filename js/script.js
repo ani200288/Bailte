@@ -18,11 +18,14 @@ const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
   minZoom: 6,
+  zoomSnap: 0,      // Enables silky-smooth fractional zoom levels!
+  zoomDelta: 0.5,
   maxBounds: [
     new L.LatLng(51.0, -11.5),
     new L.LatLng(55.8, -4.8)
   ]
 });
+
 
 const defaultMapStyle = {
   fillColor: "#15803d", // Rich emerald green

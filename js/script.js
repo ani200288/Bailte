@@ -13,14 +13,15 @@ let distanceTooltip = null;
 let roundSubmitted = false;
 let irelandLayer = null;
 
-// 1. Initialize Custom Vector Map
+// 1. Initialize Custom Vector Map (Canvas renderer prevents SVG clipping during smooth flyTo zoom)
 const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
   minZoom: 6,
   zoomSnap: 0,
   zoomDelta: 0.5,
-  renderer: L.svg({ padding: 2.0 }), // Prevents vector map rectangle clipping during zoom-out!
+  preferCanvas: true,
+  renderer: L.canvas({ padding: 1.5 }),
   maxBounds: [
     new L.LatLng(51.0, -11.5),
     new L.LatLng(55.8, -4.8)
@@ -272,7 +273,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Pouring Pint Reveal Sequence (Up to 2,000 pts)
+// 6. Submit Guess & Run 5s Fingerpost Sign Reveal Sequence (Up to 2,000 pts)
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -285,7 +286,7 @@ function submitGuess() {
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
-  // High-Score Pint Formula: 2,000 = Full Pint Bullseye, minus distance decay & hint penalties
+  // High-Score Formula: 2,000 = Bullseye, minus distance decay & hint penalties
   const rawScore = Math.round(2000 * Math.exp(-distanceKm / 75));
   const finalRoundScore = Math.max(0, rawScore - hintPenalty);
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
@@ -313,30 +314,42 @@ function submitGuess() {
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
+  const roundLabel = document.getElementById("result-round-label");
   const tierBadge = document.getElementById("tier-badge");
   const tierStrike = document.getElementById("tier-strike");
   const scoreBox = document.getElementById("rolling-score-box");
   const scoreNum = document.getElementById("rolling-score");
-  const pintReadout = document.querySelector(".pint-readout");
-  const pintFill = document.getElementById("pint-fill");
+  const signDistance = document.getElementById("sign-distance");
+  const signIrish = document.getElementById("sign-irish");
+  const signEnglish = document.getElementById("sign-english");
   const detailsEl = document.getElementById("result-details");
   const skipHintEl = document.getElementById("skip-hint");
 
   modal.classList.remove("hidden");
   skipHintEl.classList.remove("hidden");
 
-  // Reset classes for fresh round (Starts empty at 0% and fills UP!)
+  // Populate Round Header & Fingerpost Town Names
+  roundLabel.textContent = `ROUND ${currentRound + 1} RESULT`;
+  signEnglish.textContent = town.name.toUpperCase();
+  if (town.irish && town.irish.toLowerCase() !== town.name.toLowerCase()) {
+    signIrish.textContent = town.irish;
+    signIrish.style.display = "block";
+  } else {
+    signIrish.style.display = "none";
+  }
+
+  // Reset classes for fresh round
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
   tierBadge.textContent = REVEAL_TIERS[0].label;
   tierStrike.className = "tier-strike";
 
-  scoreBox.className = "pint-gauge-wrap pouring";
+  scoreBox.className = "score-tile";
   scoreNum.textContent = "0";
-  pintReadout.style.color = "#f87171";
-  pintFill.style.height = "0%";
-  detailsEl.innerHTML = `Pouring your pint...`;
+  scoreNum.style.color = "#f87171";
+  signDistance.textContent = "0.0 km";
+  detailsEl.innerHTML = `Measuring distance to ${town.name}...`;
 
   // Create expanding Leaflet pulse circle starting at radius 0
   shockwaveCircle = L.circle(guessCoords, {
@@ -353,20 +366,16 @@ function submitGuess() {
   let animFrameId = null;
   let completed = false;
 
-  // Helper to fill pint glass upward & dynamically shift score number color
-  function updatePintVisual(currentPts) {
-    const pct = Math.min(100, Math.max(0, (currentPts / 2000) * 100));
-    pintFill.style.height = `${pct}%`;
-
+  // Dynamically shift score number color as points climb toward 2,000
+  function updateScoreColor(currentPts) {
     if (currentPts >= 1400) {
-      pintReadout.style.color = "#34d399"; // Emerald green (Great pour!)
+      scoreNum.style.color = "#34d399"; // Emerald green
     } else if (currentPts >= 600) {
-      pintReadout.style.color = "#fbbf24"; // Warm gold (Solid)
+      scoreNum.style.color = "#fbbf24"; // Warm gold
     } else {
-      pintReadout.style.color = "#f87171"; // Soft coral red (Low score)
+      scoreNum.style.color = "#f87171"; // Coral red
     }
   }
-
 
   // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {
@@ -414,9 +423,10 @@ function submitGuess() {
     tierBadge.className = "tier-badge landed";
     tierBadge.textContent = REVEAL_TIERS[earnedTierIdx].label;
 
-    scoreBox.className = "pint-gauge-wrap pop-land";
+    scoreBox.className = "score-tile pop-land";
     scoreNum.textContent = finalRoundScore.toLocaleString();
-    updatePintVisual(finalRoundScore);
+    updateScoreColor(finalRoundScore);
+    signDistance.textContent = distanceKm < 1 ? `${distanceMeters.toFixed(0)} m` : `${distanceKm.toFixed(1)} km`;
     skipHintEl.classList.add("hidden");
 
     // Add earned points to total score (Higher total wins!)
@@ -484,7 +494,7 @@ function submitGuess() {
     }
   }, 120);
 
-  // 60fps Animation Loop (Pint Fills UP + Pulse Expands)
+  // 60fps Animation Loop (Score & Distance Roll Up + Pulse Expands)
   function animateWave(now) {
     if (completed) return;
 
@@ -497,10 +507,11 @@ function submitGuess() {
     const currentRadiusKm = currentRadiusMeters / 1000;
     shockwaveCircle.setRadius(currentRadiusMeters);
 
-    // 2. Fill pint upward from 0 to finalRoundScore
+    // 2. Roll up live score & live fingerpost distance
     const liveScore = Math.round(finalRoundScore * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
-    updatePintVisual(liveScore);
+    updateScoreColor(liveScore);
+    signDistance.textContent = `${currentRadiusKm.toFixed(1)} km`;
 
     // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
     const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);

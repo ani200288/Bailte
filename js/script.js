@@ -275,7 +275,7 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// 6. Submit Guess & Run 5s Fingerpost Sign Reveal Sequence (Up to 2,000 pts)
+// 6. Submit Guess & Run 5s Zoom-In + Circle Fade-In Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -304,15 +304,18 @@ function submitGuess() {
   // Hide Guess button immediately during animation
   document.getElementById("guess-btn").classList.add("hidden");
 
-  // Pre-calculate camera bounds for the FULL pulse circle diameter
-  const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1000));
-  const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(140, 140)));
-  const startZoom = Math.max(endZoom + 1.2, 12.5);
-  const endCenter = guessCoords;
+  // Pre-calculate target zoom so the FULL circle diameter fits inside the viewport
+  const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1200));
+  const endZoom = Math.min(12.5, map.getBoundsZoom(fullCircleBounds, false, new L.Point(130, 130)));
+  const startZoom = Math.min(6.8, endZoom - 0.5);
 
-  // Snap to zoomed-in pin, then start ONE smooth hardware-accelerated flyTo zoom-out
-  map.setView(guessCoords, startZoom, { animate: false });
-  map.flyTo(endCenter, endZoom, { duration: 4.8, easeLinearity: 0.35 });
+  // Start zoomed OUT showing all of Ireland + player's pin, then smoothly zoom IN
+  map.setView([53.4, -7.9], startZoom, { animate: false });
+  setTimeout(() => {
+    if (!completed) {
+      map.flyTo(guessCoords, endZoom, { duration: 4.6, easeLinearity: 0.35 });
+    }
+  }, 60);
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
@@ -351,15 +354,17 @@ function submitGuess() {
   scoreNum.textContent = "0";
   scoreNum.style.color = "#f87171";
   signDistance.textContent = "0.0 km";
-  detailsEl.innerHTML = `Measuring distance to ${town.name}...`;
+  detailsEl.innerHTML = `Locating ${town.name}...`;
 
-  // Create expanding Leaflet pulse circle starting at radius 0
+  // Create full-radius emerald circle at opacity 0 (fades into view during zoom-in)
   shockwaveCircle = L.circle(guessCoords, {
-    radius: 0,
-    color: "#38bdf8",
+    radius: distanceMeters,
+    color: "#34d399",
     weight: 2.5,
-    fillColor: "#38bdf8",
-    fillOpacity: 0.14,
+    opacity: 0,
+    fillColor: "#10b981",
+    fillOpacity: 0,
+    dashArray: "6, 6",
     interactive: false
   }).addTo(map);
 
@@ -368,7 +373,6 @@ function submitGuess() {
   let animFrameId = null;
   let completed = false;
 
-  // Dynamically shift score number color as points climb toward 2,000
   function updateScoreColor(currentPts) {
     if (currentPts >= 1400) {
       scoreNum.style.color = "#34d399"; // Emerald green
@@ -379,7 +383,6 @@ function submitGuess() {
     }
   }
 
-  // Helper to slash current tier and swap to next tier down
   function advanceTierCascade(targetIdx) {
     if (isSlashing || activeTierIdx >= targetIdx) return;
     isSlashing = true;
@@ -403,7 +406,6 @@ function submitGuess() {
     }, 280);
   }
 
-  // Finalize reveal when wave hits target town (or when player skips)
   function finishReveal() {
     if (completed) return;
     completed = true;
@@ -411,14 +413,16 @@ function submitGuess() {
     cleanupSkipListeners();
 
     map.stop();
-    map.setView(endCenter, endZoom, { animate: false });
+    map.setView(guessCoords, endZoom, { animate: false });
 
-    shockwaveCircle.setRadius(distanceMeters);
+    // Lock circle to full crisp emerald road-sign styling
     shockwaveCircle.setStyle({
-      color: "#10b981",
+      color: "#34d399",
+      weight: 2.5,
+      opacity: 0.9,
       fillColor: "#10b981",
-      fillOpacity: 0.1,
-      dashArray: "5, 6"
+      fillOpacity: 0.08,
+      dashArray: "6, 6"
     });
 
     tierStrike.classList.remove("slashing");
@@ -431,11 +435,10 @@ function submitGuess() {
     signDistance.textContent = distanceKm < 1 ? `${distanceMeters.toFixed(0)} m` : `${distanceKm.toFixed(1)} km`;
     skipHintEl.classList.add("hidden");
 
-    // Add earned points to total score (Higher total wins!)
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
-    // Highlight target county in gold
+    // Highlight target county in warm gold
     highlightCountyOnMap(town.county, "#f59e0b");
 
     // Drop target pin
@@ -443,14 +446,15 @@ function submitGuess() {
       .addTo(map)
       .bindPopup(`<b>${town.name}</b> (${town.county})`);
 
-    // Draw dashed connecting line
+    // Draw themed warm-gold dashed connecting line matching the road sign theme
     distanceLine = L.polyline([guessCoords, targetLatLng], {
-      color: "#f43f5e",
+      color: "#fbbf24",
       weight: 3,
+      opacity: 0.9,
       dashArray: "6, 8"
     }).addTo(map);
 
-    // Place distance pill offset ABOVE the midpoint so it never covers either pin
+    // Place themed distance pill offset ABOVE the midpoint
     const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
     const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
     distanceTooltip = L.marker([midLat, midLng], {
@@ -463,7 +467,6 @@ function submitGuess() {
       })
     }).addTo(map);
 
-    // Show town & county summary + Next button
     detailsEl.innerHTML = `
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
       ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
@@ -474,7 +477,6 @@ function submitGuess() {
     nextBtn.textContent = currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
   }
 
-  // Skip Listeners (Click/Tap anywhere or Press Spacebar)
   function onSkipKey(e) {
     if (e.code === "Space") {
       e.preventDefault();
@@ -496,7 +498,7 @@ function submitGuess() {
     }
   }, 120);
 
-  // 60fps Animation Loop (Score & Distance Roll Up + Pulse Expands)
+  // 60fps Animation Loop (Fade-In Circle + Score/Distance Roll Up)
   function animateWave(now) {
     if (completed) return;
 
@@ -504,19 +506,22 @@ function submitGuess() {
     const linearProgress = Math.min(elapsed / DURATION, 1);
     const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
 
-    // 1. Expand pulse circle radius toward target town
-    const currentRadiusMeters = distanceMeters * easedProgress;
-    const currentRadiusKm = currentRadiusMeters / 1000;
-    shockwaveCircle.setRadius(currentRadiusMeters);
+    // 1. Smoothly fade in the full-radius circle during the second half of zoom-in
+    const fadeProgress = Math.max(0, (linearProgress - 0.25) / 0.75);
+    shockwaveCircle.setStyle({
+      opacity: 0.9 * fadeProgress,
+      fillOpacity: 0.08 * fadeProgress
+    });
 
     // 2. Roll up live score & live fingerpost distance
     const liveScore = Math.round(finalRoundScore * easedProgress);
+    const liveKm = distanceKm * easedProgress;
     scoreNum.textContent = liveScore.toLocaleString();
     updateScoreColor(liveScore);
-    signDistance.textContent = `${currentRadiusKm.toFixed(1)} km`;
+    signDistance.textContent = `${liveKm.toFixed(1)} km`;
 
-    // 3. Trigger red strikethrough cascade as wave crosses each km cutoff
-    const waveTierIdx = Math.min(getTierIndexForDistance(currentRadiusKm), earnedTierIdx);
+    // 3. Trigger red strikethrough cascade as distance rolls up
+    const waveTierIdx = Math.min(getTierIndexForDistance(liveKm), earnedTierIdx);
     if (waveTierIdx > activeTierIdx) {
       advanceTierCascade(waveTierIdx);
     }
@@ -530,7 +535,6 @@ function submitGuess() {
 
   animFrameId = requestAnimationFrame(animateWave);
 }
-
 // 7. Advance Round or Show Final Scorecard (Up to 10,000 pts)
 function nextRound() {
   currentRound++;

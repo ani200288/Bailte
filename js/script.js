@@ -13,7 +13,7 @@ let distanceTooltip = null;
 let roundSubmitted = false;
 let irelandLayer = null;
 
-// 1. Initialize Custom Vector Map (Canvas renderer prevents SVG clipping during smooth flyTo zoom)
+// 1. Initialize Custom Vector Map
 const map = L.map("map", {
   center: [53.4, -7.9],
   zoom: 7,
@@ -23,10 +23,12 @@ const map = L.map("map", {
   preferCanvas: true,
   renderer: L.canvas({ padding: 1.5 }),
   maxBounds: [
-    new L.LatLng(51.0, -11.5),
-    new L.LatLng(55.8, -4.8)
-  ]
+    new L.LatLng(48.5, -15.5),
+    new L.LatLng(58.5, -0.5)
+  ],
+  maxBoundsViscosity: 0.5
 });
+
 
 const defaultMapStyle = {
   fillColor: "#15803d", // Rich emerald green

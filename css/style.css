@@ -383,7 +383,8 @@ body, html {
 /* Authentic Irish Fingerpost Sign + Pole */
 .fingerpost-wrap {
   position: relative;
-  flex: 1.3;
+  flex: 1.45;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -395,7 +396,7 @@ body, html {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
   border: 2px solid #ffffff;
   border-right: none;
@@ -403,22 +404,25 @@ body, html {
   padding: 8px 10px;
   margin-right: 12px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(16, 185, 129, 0.25);
-  min-width: 175px;
+  width: calc(100% - 12px);
+  min-width: 0;
 }
 
 .sign-chevrons {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -2px;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .sign-km {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #e2e8f0;
   white-space: nowrap;
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -428,21 +432,28 @@ body, html {
   align-items: flex-end;
   text-align: right;
   margin-left: auto;
+  min-width: 0;
+  flex: 1;
 }
 
 .sign-irish {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-style: italic;
   color: #d1fae5;
   line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .sign-english {
-  font-size: 0.95rem;
+  font-size: clamp(0.72rem, 2.2vw, 0.92rem);
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .fingerpost-pole {
@@ -734,12 +745,13 @@ body, html {
   }
 
   .fingerpost-sign {
-    min-width: 152px;
+    width: calc(100% - 12px);
+    min-width: 0;
     padding: 6px 8px;
   }
 
   .sign-english {
-    font-size: 0.84rem;
+    font-size: clamp(0.68rem, 3.2vw, 0.84rem);
   }
 
   #result-details {

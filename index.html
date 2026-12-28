@@ -62,32 +62,38 @@
       </div>
     </footer>
 
-    <!-- Round Result Reveal Card -->
+        <!-- Round Result Reveal Card -->
     <div id="result-modal" class="result-modal hidden">
+      <span id="result-round-label" class="result-round-label">ROUND 1 RESULT</span>
       <div class="tier-cascade-wrap">
         <span id="tier-badge" class="tier-badge">BAILTE — Ar Fheabhas!</span>
         <span id="tier-strike" class="tier-strike"></span>
       </div>
 
-      <!-- Pouring Pint Gauge (Fills up to 2,000 pts) -->
-      <div id="rolling-score-box" class="pint-gauge-wrap">
-        <div class="pint-glass">
-          <div id="pint-fill" class="pint-fill" style="height: 0%;">
-            <div class="pint-head"></div>
-            <div class="pint-bubbles">
-              <span></span><span></span><span></span><span></span><span></span>
+      <!-- Two-Column Score Box + Irish Fingerpost Road Sign -->
+      <div class="reveal-grid">
+        <div id="rolling-score-box" class="score-tile">
+          <span id="rolling-score" class="tile-score-num">0</span>
+          <span class="tile-score-label">POINTS</span>
+        </div>
+
+        <div class="fingerpost-wrap">
+          <div class="fingerpost-sign">
+            <div class="sign-chevrons">‹‹</div>
+            <div class="sign-km" id="sign-distance">0.0 km</div>
+            <div class="sign-town-group">
+              <span id="sign-irish" class="sign-irish">Gaillimh</span>
+              <span id="sign-english" class="sign-english">GALWAY</span>
             </div>
           </div>
-          <div class="pint-readout">
-            <span id="rolling-score">0</span>
-          </div>
+          <div class="fingerpost-pole"></div>
         </div>
       </div>
 
-      <p id="result-details" class="result-details">Pouring your pint...</p>
+      <p id="result-details" class="result-details">Measuring distance...</p>
       <span id="skip-hint" class="skip-hint">Tap anywhere or press Space to skip</span>
     </div>
-
+    
     <!-- Final Game Scorecard Modal -->
     <div id="gameover-modal" class="gameover-modal hidden">
       <div class="gameover-card">

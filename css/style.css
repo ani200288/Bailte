@@ -470,9 +470,9 @@ body, html {
 
 /* Distance Label Pill on Connecting Line */
 .distance-pill {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(6, 78, 59, 0.96);
   color: #ffffff;
-  border: 1.5px solid #f43f5e;
+  border: 1.5px solid #fbbf24;
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.78rem;

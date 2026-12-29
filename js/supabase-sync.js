@@ -1,7 +1,7 @@
-const SUPABASE_URL = "https://pywuywhhwoybldmnofab.supabase.co";
+const SUPABASE_URL = ["https://pywuywhhwoybldmnofab", ".supabase.co"].join("");
 const SUPABASE_ANON_KEY = "sb_publishable_Z4XL4J1qzNTDQwjlCaUVbw_12nfhowW";
 
-const sb = window.supabase 
+const sb = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
@@ -38,7 +38,7 @@ async function getCurrentUser() {
   return session?.user || null;
 }
 
-// Ensure user has a row in public.profiles and keep Google name/avatar updated
+// Ensure user has a row in public.profiles (preserves custom display_name if set)
 async function ensureUserProfile(user) {
   if (!user) return null;
 
@@ -48,17 +48,21 @@ async function ensureUserProfile(user) {
     .eq("user_id", user.id)
     .maybeSingle();
 
+  const savedCustomName = localStorage.getItem("eire_daily_display_name");
   const googleName =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
     (user.email ? user.email.split("@")[0] : "Player");
   const googleAvatar = user.user_metadata?.avatar_url || null;
 
+  const resolvedName =
+    (existing?.display_name && existing.display_name !== "Player" ? existing.display_name : null) ||
+    savedCustomName ||
+    googleName;
+
   const payload = {
     user_id: user.id,
-    display_name: existing?.display_name && existing.display_name !== "Player"
-      ? existing.display_name
-      : googleName,
+    display_name: resolvedName,
     avatar_url: googleAvatar || existing?.avatar_url || null,
     county: existing?.county || localStorage.getItem("eire_daily_county") || null,
     updated_at: new Date().toISOString()
@@ -75,21 +79,58 @@ async function ensureUserProfile(user) {
     return existing || payload;
   }
 
+  if (data?.display_name) {
+    localStorage.setItem("eire_daily_display_name", data.display_name);
+  }
   if (data?.county) {
     localStorage.setItem("eire_daily_county", data.county);
   }
   return data;
 }
 
-// Save player's chosen Home County for the 32-County Team Leaderboard
+// Save player's custom Display Name
+async function updateUserDisplayName(newName) {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Please sign in first." };
+
+  const cleanName = (newName || "").trim().slice(0, 24);
+  if (!cleanName) return { error: "Please enter a display name." };
+
+  const currentCounty = localStorage.getItem("eire_daily_county") || null;
+
+  const { data, error } = await sb
+    .from("profiles")
+    .upsert(
+      {
+        user_id: user.id,
+        display_name: cleanName,
+        avatar_url: user.user_metadata?.avatar_url || null,
+        county: currentCounty,
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: "user_id" }
+    )
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Failed to save display name:", error.message);
+    return { error: error.message };
+  }
+
+  localStorage.setItem("eire_daily_display_name", cleanName);
+  return { data };
+}
+
+// Save player's chosen Home County without overwriting their custom Display Name
 async function updateUserCounty(county) {
   const user = await getCurrentUser();
   if (!user) return { error: "Please sign in first." };
 
   const cleanCounty = IRISH_COUNTIES.includes(county) ? county : null;
-  const googleName =
+  const currentName =
+    localStorage.getItem("eire_daily_display_name") ||
     user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
     (user.email ? user.email.split("@")[0] : "Player");
 
   const { data, error } = await sb
@@ -97,7 +138,7 @@ async function updateUserCounty(county) {
     .upsert(
       {
         user_id: user.id,
-        display_name: googleName,
+        display_name: currentName,
         avatar_url: user.user_metadata?.avatar_url || null,
         county: cleanCounty,
         updated_at: new Date().toISOString()
@@ -354,6 +395,7 @@ async function joinPrivateGroupByCode(rawCode) {
       { group_id: group.id, user_id: user.id },
       { onConflict: "group_id,user_id" }
     );
+
   if (joinErr) {
     console.error("Join group failed:", joinErr.message);
     return { error: joinErr.message };
@@ -372,4 +414,3 @@ async function leavePrivateGroup(groupId) {
     .eq("group_id", groupId)
     .eq("user_id", user.id);
 }
-

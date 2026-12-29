@@ -1,7 +1,7 @@
 :root {
   --bg-ocean-center: #162436;
   --bg-ocean-edge: #090f17;
-  --panel-glass: rgba(15, 23, 42, 0.88);
+  --panel-glass: rgba(15, 23, 42, 0.86);
   --panel-border: rgba(255, 255, 255, 0.12);
   --emerald: #10b981;
   --emerald-hover: #059669;
@@ -29,22 +29,31 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg-ocean-edge);
-  /* Subtle Nautical / Topographic Grid + Radial Atlantic Glow */
   background-image:
-    radial-gradient(circle at 50% 25%, rgba(22, 36, 54, 0.92) 0%, rgba(9, 15, 23, 0.97) 85%),
-    linear-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.04) 1px, transparent 1px),
-    radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 40%);
-  background-size: 100% 100%, 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    radial-gradient(circle at 50% 25%, rgba(22, 36, 54, 0.88) 0%, rgba(9, 15, 23, 0.96) 85%),
+    linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
   background-attachment: fixed;
   padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
 }
 
+/* Full-Screen 32-County Ireland Vector Map Canvas */
+#bg-ireland-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* 3-Column Page Wrapper (Left Ad Rail | Center Game Shell | Right Ad Rail) */
 .page-frame {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
@@ -63,56 +72,62 @@ body {
   gap: 18px;
 }
 
-/* Reserved AdSense Slots */
+/* AdSense-Compliant Containers (Invisible until live <ins> ad unit is inserted) */
 .ad-rail {
   position: sticky;
   top: 20px;
-  min-height: 600px;
-  border-radius: 16px;
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
+  width: 160px;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 8px;
+  justify-content: flex-start;
+}
+
+.ad-rail:has(ins) {
+  min-height: 600px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .ad-banner-bottom {
-  margin-top: 6px;
-  min-height: 90px;
+  margin-top: 8px;
   width: 100%;
-  border-radius: 16px;
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+}
+
+.ad-banner-bottom:has(ins) {
+  min-height: 90px;
+  padding: 6px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .ad-label {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(148, 163, 184, 0.45);
+  display: none;
 }
 
-/* Hide side rails when screen is narrower than 1140px; show bottom banner */
+/* Hide side rails below 1140px; show bottom banner on mobile/tablet */
 @media (max-width: 1140px) {
   .page-frame {
     grid-template-columns: minmax(0, 720px);
   }
   .ad-rail {
-    display: none;
+    display: none !important;
   }
 }
 
 @media (min-width: 1141px) {
   .ad-banner-bottom {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -508,7 +523,6 @@ body {
   color: #cbd5e1;
   border-radius: 6px;
 }
-
 .dist-bar-fill.has-val {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
@@ -644,3 +658,4 @@ body {
     font-size: 0.8rem;
   }
 }
+

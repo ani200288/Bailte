@@ -1245,3 +1245,77 @@ body {
     transform: rotate(360deg);
   }
 }
+/* Mobile Layout Polish (<= 520px) */
+@media (max-width: 520px) {
+  .hero-card,
+  .howto-card,
+  .stats-card,
+  .history-card,
+  .leaderboard-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .nav-tabs {
+    gap: 4px;
+  }
+
+  .nav-tabs .tab-btn {
+    padding: 7px 3px;
+    font-size: 0.72rem;
+  }
+
+  .lb-context-box {
+    padding: 12px;
+  }
+
+  .lb-row {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+
+  .lb-rank {
+    width: 22px;
+    font-size: 0.85rem;
+  }
+
+  .lb-name {
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lb-sub {
+    font-size: 0.7rem;
+  }
+
+  .lb-points {
+    font-size: 0.95rem;
+  }
+
+  /* Prevent "Taoiseach of Townlands" truncation on mobile */
+  .dist-row {
+    grid-template-columns: 148px 1fr;
+    gap: 8px;
+  }
+
+  .dist-label {
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+
+.you-team-pill {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}

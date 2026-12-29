@@ -7,170 +7,195 @@
   <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
-  <main class="home-shell">
-    <!-- Top Pill Navigation (All 4 Views Unified) -->
-    <header class="home-nav">
-      <div class="nav-brand">
-        <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">ÉIRE</span>
-        <span class="nav-sub" id="daily-badge-label">Daily #1</span>
+  <div class="page-frame">
+    <!-- Left Desktop AdSense Rail (160x600) -->
+    <aside class="ad-rail" aria-label="Advertisement">
+      <span class="ad-label">Ad Space</span>
+      <!-- Paste Google AdSense 160x600 <ins> unit here -->
+    </aside>
+
+    <main class="home-shell">
+      <!-- Top Pill Navigation (All 4 Views Unified) -->
+      <header class="home-nav">
+        <div class="nav-brand">
+          <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">ÉIRE</span>
+          <span class="nav-sub" id="daily-badge-label">Daily #1</span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main Navigation">
+          <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+          <button class="tab-btn" data-tab="howto" onclick="switchTab('howto')">How to Play</button>
+          <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
+          <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
+        </nav>
+      </header>
+
+      <!-- TAB 1: HOME -->
+      <div id="tab-home" class="tab-panel active">
+        <section class="hero-card">
+          <span class="hero-kicker">DAILY IRISH GEOGRAPHY & TRIVIA</span>
+
+          <div class="road-sign hero-sign">
+            <span class="sign-irish">Cá bhfuil sé?</span>
+            <h1 class="sign-title">FIND THE PLACE</h1>
+          </div>
+
+          <p class="hero-desc">
+            One 5-round challenge every day across Ireland's cities, towns, and villages.
+            Everyone gets the same 5 places—read the clues, drop your pin, and compare scores.
+          </p>
+
+          <div class="hero-actions">
+            <a href="play.html" class="play-btn" id="hero-play-btn">Play Daily #1</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
+              <span class="stat-num" id="home-streak-num">0🔥</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-pill" onclick="switchTab('history')" style="cursor: pointer;">
+              <span class="stat-num" id="home-played-num">0</span>
+              <span class="stat-label">Played</span>
+            </div>
+            <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
+              <span class="stat-num" id="home-best-num">—</span>
+              <span class="stat-label">Best Score</span>
+            </div>
+          </div>
+
+          <div class="home-countdown-strip">
+            <span>Next daily challenge in</span>
+            <strong id="home-midnight-clock">--:--:--</strong>
+          </div>
+        </section>
       </div>
 
-      <nav class="nav-tabs" aria-label="Main Navigation">
-        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
-        <button class="tab-btn" data-tab="howto" onclick="switchTab('howto')">How to Play</button>
-        <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
-        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
-      </nav>
-    </header>
-
-    <!-- TAB 1: HOME -->
-    <div id="tab-home" class="tab-panel active">
-      <section class="hero-card">
-        <span class="hero-kicker">DAILY IRISH GEOGRAPHY & TRIVIA</span>
-
-        <div class="road-sign hero-sign">
-          <span class="sign-irish">Cá bhfuil sé?</span>
-          <h1 class="sign-title">FIND THE PLACE</h1>
-        </div>
-
-        <p class="hero-desc">
-          One 5-round challenge every day across Ireland's cities, towns, and villages.
-          Everyone gets the same 5 places—read the clues, drop your pin, and compare scores.
-        </p>
-
-        <div class="hero-actions" style="max-width: 320px;">
-          <a href="play.html" class="play-btn" id="hero-play-btn">Play Daily #1</a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
-            <span class="stat-num" id="home-streak-num">0🔥</span>
-            <span class="stat-label">Day Streak</span>
+      <!-- TAB 2: HOW TO PLAY -->
+      <div id="tab-howto" class="tab-panel hidden">
+        <section class="howto-card">
+          <div class="section-header">
+            <span class="section-kicker">GAME RULES</span>
+            <h2>How to Play</h2>
           </div>
-          <div class="stat-pill" onclick="switchTab('history')" style="cursor: pointer;">
-            <span class="stat-num" id="home-played-num">0</span>
-            <span class="stat-label">Played</span>
-          </div>
-          <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
-            <span class="stat-num" id="home-best-num">—</span>
-            <span class="stat-label">Best Score</span>
-          </div>
-        </div>
-      </section>
-    </div>
 
-    <!-- TAB 2: HOW TO PLAY -->
-    <div id="tab-howto" class="tab-panel hidden">
-      <section class="howto-card">
-        <div class="section-header">
-          <span class="section-kicker">GAME RULES</span>
-          <h2>How to Play</h2>
-        </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Read the Road Sign & Free Clue</h3>
+                <p>Each round shows a place name on an Irish road sign alongside a free general-knowledge clue covering GAA, history, music, or landmarks.</p>
+              </div>
+            </div>
 
-        <div class="steps-grid">
-          <div class="step-item">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <h3>Read the Road Sign & Free Clue</h3>
-              <p>Each round shows a place name on an Irish road sign alongside a free general-knowledge clue covering GAA, history, music, or landmarks.</p>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Use Hints If You're Stuck</h3>
+                <p>Need help narrowing it down? Unlock the <strong>Province Clue (-200 pts)</strong> or highlight the exact county with the <strong>County Clue (-500 pts)</strong>.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Drop Your Pin & Lock It In</h3>
+                <p>Tap or click anywhere on the island of Ireland to drop your pin, drag or tap again to adjust, then hit <strong>Lock In Guess</strong>.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <h3>One Challenge Every Day</h3>
+                <p>Everyone plays the same 5 places each day for up to <strong>10,000 points</strong>. Share your score grid and come back at midnight for the next puzzle.</p>
+              </div>
             </div>
           </div>
 
-          <div class="step-item">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <h3>Use Hints If You're Stuck</h3>
-              <p>Need help narrowing it down? Unlock the <strong>Province Clue (-200 pts)</strong> or highlight the exact county with the <strong>County Clue (-500 pts)</strong>.</p>
-            </div>
+          <div class="howto-cta">
+            <a href="play.html" class="play-btn" id="footer-play-btn">Play Daily #1</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: STATISTICS -->
+      <div id="tab-stats" class="tab-panel hidden">
+        <section class="stats-card">
+          <div class="section-header">
+            <span class="section-kicker">YOUR PERFORMANCE</span>
+            <h2>Statistics</h2>
           </div>
 
-          <div class="step-item">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <h3>Drop Your Pin & Lock It In</h3>
-              <p>Tap or click anywhere on the island of Ireland to drop your pin, drag or tap again to adjust, then hit <strong>Lock In Guess</strong>.</p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <div class="step-num">4</div>
-            <div class="step-body">
-              <h3>One Challenge Every Day</h3>
-              <p>Everyone plays the same 5 places each day for up to <strong>10,000 points</strong>. Share your score grid and come back at midnight for the next puzzle.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="howto-cta">
-          <a href="play.html" class="play-btn" id="footer-play-btn">Play Daily #1</a>
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 3: STATISTICS -->
-    <div id="tab-stats" class="tab-panel hidden">
-      <section class="stats-card">
-        <div class="section-header">
-          <span class="section-kicker">YOUR PERFORMANCE</span>
-          <h2>Statistics</h2>
-        </div>
-
-        <div class="stats-grid-4">
-          <div class="stat-pill">
-            <span class="stat-num" id="stat-played">0</span>
-            <span class="stat-label">Played</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num" id="stat-streak">0🔥</span>
-            <span class="stat-label">Current Streak</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num" id="stat-max-streak">0</span>
-            <span class="stat-label">Max Streak</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-num" id="stat-avg-score">—</span>
-            <span class="stat-label">Avg Score</span>
-          </div>
-        </div>
-
-        <div class="dist-section">
-          <h3 class="sub-heading">Rank Distribution</h3>
-          <div id="rank-distribution" class="dist-list"></div>
-        </div>
-
-        <div class="round-acc-section">
-          <h3 class="sub-heading">Round Accuracy</h3>
-          <div class="stats-grid-3">
+          <div class="stats-grid-4">
             <div class="stat-pill">
-              <span class="stat-num" id="stat-best">—</span>
-              <span class="stat-label">Best Game</span>
+              <span class="stat-num" id="stat-played">0</span>
+              <span class="stat-label">Played</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-num" id="stat-avg-dist">—</span>
-              <span class="stat-label">Avg Distance</span>
+              <span class="stat-num" id="stat-streak">0🔥</span>
+              <span class="stat-label">Current Streak</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-num" id="stat-bullseyes">0</span>
-              <span class="stat-label">Spot Ons (&le;2km)</span>
+              <span class="stat-num" id="stat-max-streak">0</span>
+              <span class="stat-label">Max Streak</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num" id="stat-avg-score">—</span>
+              <span class="stat-label">Avg Score</span>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
 
-    <!-- TAB 4: GAME HISTORY -->
-    <div id="tab-history" class="tab-panel hidden">
-      <section class="history-card">
-        <div class="section-header">
-          <span class="section-kicker">COMPLETED DAILIES</span>
-          <h2>Game History</h2>
-        </div>
+          <div class="dist-section">
+            <h3 class="sub-heading">Rank Distribution</h3>
+            <div id="rank-distribution" class="dist-list"></div>
+          </div>
 
-        <div id="history-list" class="history-list"></div>
-      </section>
-    </div>
-  </main>
+          <div class="round-acc-section">
+            <h3 class="sub-heading">Round Accuracy</h3>
+            <div class="stats-grid-3">
+              <div class="stat-pill">
+                <span class="stat-num" id="stat-best">—</span>
+                <span class="stat-label">Best Game</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-num" id="stat-avg-dist">—</span>
+                <span class="stat-label">Avg Distance</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-num" id="stat-bullseyes">0</span>
+                <span class="stat-label">Spot Ons (&le;2km)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: GAME HISTORY -->
+      <div id="tab-history" class="tab-panel hidden">
+        <section class="history-card">
+          <div class="section-header">
+            <span class="section-kicker">COMPLETED DAILIES</span>
+            <h2>Game History</h2>
+          </div>
+
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </div>
+
+      <!-- Mobile / Tablet Bottom AdSense Banner -->
+      <aside class="ad-banner-bottom" aria-label="Advertisement">
+        <span class="ad-label">Ad Space</span>
+        <!-- Paste Google AdSense Responsive Banner <ins> unit here -->
+      </aside>
+    </main>
+
+    <!-- Right Desktop AdSense Rail (160x600) -->
+    <aside class="ad-rail" aria-label="Advertisement">
+      <span class="ad-label">Ad Space</span>
+      <!-- Paste Google AdSense 160x600 <ins> unit here -->
+    </aside>
+  </div>
 
   <script>
     const LAUNCH_DATE = "2026-12-29";
@@ -418,6 +443,23 @@
           }
         }
       } catch (e) {}
+
+      // Live Midnight Countdown Clock (Europe/Dublin)
+      function updateHomeClock() {
+        const el = document.getElementById("home-midnight-clock");
+        if (!el) return;
+        const now = new Date();
+        const dublinNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Dublin" }));
+        const tomorrow = new Date(dublinNow);
+        tomorrow.setHours(24, 0, 0, 0);
+        const diff = Math.max(0, tomorrow - dublinNow);
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      }
+      updateHomeClock();
+      setInterval(updateHomeClock, 1000);
 
       // Open #howto, #stats, or #history directly if present in URL hash
       const initialHash = window.location.hash.replace("#", "");

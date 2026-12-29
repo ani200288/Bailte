@@ -1,8 +1,15 @@
-// Replace these two values from Supabase Dashboard -> Project Settings -> API
 const SUPABASE_URL = "https://pywuywhhwoybldmnofab.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Z4XL4J1qzNTDQwjlCaUVbw_12nfhowW";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const IRISH_COUNTIES = [
+  "Antrim", "Armagh", "Carlow", "Cavan", "Clare", "Cork", "Derry", "Donegal",
+  "Down", "Dublin", "Fermanagh", "Galway", "Kerry", "Kildare", "Kilkenny",
+  "Laois", "Leitrim", "Limerick", "Longford", "Louth", "Mayo", "Meath",
+  "Monaghan", "Offaly", "Roscommon", "Sligo", "Tipperary", "Tyrone",
+  "Waterford", "Westmeath", "Wexford", "Wicklow"
+];
 
 // Trigger Google OAuth Sign-In (preserves /Bailte/ subpath on GitHub Pages)
 async function signInWithGoogle() {
@@ -27,6 +34,88 @@ async function signOutUser() {
 async function getCurrentUser() {
   const { data: { session } } = await sb.auth.getSession();
   return session?.user || null;
+}
+
+// Ensure user has a row in public.profiles and keep Google name/avatar updated
+async function ensureUserProfile(user) {
+  if (!user) return null;
+
+  const { data: existing } = await sb
+    .from("profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const googleName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    (user.email ? user.email.split("@")[0] : "Player");
+  const googleAvatar = user.user_metadata?.avatar_url || null;
+
+  const payload = {
+    user_id: user.id,
+    display_name: existing?.display_name && existing.display_name !== "Player"
+      ? existing.display_name
+      : googleName,
+    avatar_url: googleAvatar || existing?.avatar_url || null,
+    county: existing?.county || localStorage.getItem("eire_daily_county") || null,
+    updated_at: new Date().toISOString()
+  };
+
+  const { data, error } = await sb
+    .from("profiles")
+    .upsert(payload, { onConflict: "user_id" })
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Profile sync failed:", error.message);
+    return existing || payload;
+  }
+
+  if (data?.county) {
+    localStorage.setItem("eire_daily_county", data.county);
+  }
+  return data;
+}
+
+// Save player's chosen Home County for the 32-County Team Leaderboard
+async function updateUserCounty(county) {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Please sign in first." };
+
+  const cleanCounty = IRISH_COUNTIES.includes(county) ? county : null;
+  const googleName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    (user.email ? user.email.split("@")[0] : "Player");
+
+  const { data, error } = await sb
+    .from("profiles")
+    .upsert(
+      {
+        user_id: user.id,
+        display_name: googleName,
+        avatar_url: user.user_metadata?.avatar_url || null,
+        county: cleanCounty,
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: "user_id" }
+    )
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Failed to save county:", error.message);
+    return { error: error.message };
+  }
+
+  if (cleanCounty) {
+    localStorage.setItem("eire_daily_county", cleanCounty);
+  } else {
+    localStorage.removeItem("eire_daily_county");
+  }
+  return { data };
 }
 
 // Upsert a completed daily game to public.daily_scores
@@ -54,6 +143,8 @@ async function syncAllDailyScores(storagePrefix = "eire_daily_") {
   const user = await getCurrentUser();
   if (!user) return null;
 
+  await ensureUserProfile(user);
+
   // 1. Gather all completed local games
   const localGames = {};
   for (let i = 0; i < localStorage.length; i++) {
@@ -73,6 +164,7 @@ async function syncAllDailyScores(storagePrefix = "eire_daily_") {
   const { data: cloudRows, error } = await sb
     .from("daily_scores")
     .select("*")
+    .eq("user_id", user.id)
     .order("daily_date", { ascending: true });
 
   if (error) {
@@ -145,13 +237,137 @@ async function syncAllDailyScores(storagePrefix = "eire_daily_") {
   return user;
 }
 
-sb.auth.onAuthStateChange(async (event, session) => {
-  if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user) {
-    await syncAllDailyScores("eire_daily_");
-    if (typeof renderUserPill === "function" && typeof refreshDashboardUI === "function") {
-      const authContainer = document.getElementById("auth-controls");
-      if (authContainer) renderUserPill(authContainer, session.user);
-      refreshDashboardUI();
-    }
+// =========================================
+// LEADERBOARD & PRIVATE GROUPS API
+// =========================================
+
+async function fetchLeaderboard(scope, period, todayStr, groupId = null) {
+  const { data, error } = await sb.rpc("get_leaderboard", {
+    p_scope: scope,
+    p_period: period,
+    p_today: todayStr,
+    p_group_id: groupId
+  });
+  if (error) {
+    console.error("Leaderboard fetch failed:", error.message);
+    return [];
   }
-});
+  return data || [];
+}
+
+async function fetchCountyLeaderboard(period, todayStr) {
+  const { data, error } = await sb.rpc("get_county_leaderboard", {
+    p_period: period,
+    p_today: todayStr
+  });
+  if (error) {
+    console.error("County leaderboard fetch failed:", error.message);
+    return [];
+  }
+  return data || [];
+}
+
+async function getUserGroups() {
+  const user = await getCurrentUser();
+  if (!user) return [];
+
+  const { data: memberships, error } = await sb
+    .from("group_members")
+    .select("group_id, groups(id, name, invite_code, created_by)")
+    .eq("user_id", user.id);
+
+  if (error) {
+    console.error("Fetch groups failed:", error.message);
+    return [];
+  }
+  return (memberships || [])
+    .map((m) => m.groups)
+    .filter(Boolean);
+}
+
+function generateInviteCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 6; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
+async function createPrivateGroup(groupName) {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Please sign in to create a group." };
+
+  const cleanName = (groupName || "").trim().slice(0, 32);
+  if (!cleanName) return { error: "Enter a group name." };
+
+  const inviteCode = generateInviteCode();
+  const { data: group, error: createErr } = await sb
+    .from("groups")
+    .insert({
+      name: cleanName,
+      invite_code: inviteCode,
+      created_by: user.id
+    })
+    .select()
+    .single();
+
+  if (createErr) {
+    console.error("Create group failed:", createErr.message);
+    return { error: createErr.message };
+  }
+
+  const { error: joinErr } = await sb
+    .from("group_members")
+    .insert({ group_id: group.id, user_id: user.id });
+
+  if (joinErr) {
+    console.error("Auto-join group failed:", joinErr.message);
+    return { error: joinErr.message };
+  }
+
+  return { group };
+}
+
+async function joinPrivateGroupByCode(rawCode) {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Please sign in to join a group." };
+
+  const code = (rawCode || "").trim().toUpperCase();
+  if (!code) return { error: "Enter an invite code." };
+
+  const { data: group, error: findErr } = await sb
+    .from("groups")
+    .select("*")
+    .eq("invite_code", code)
+    .maybeSingle();
+
+  if (findErr || !group) {
+    return { error: "No group found with that invite code." };
+  }
+
+  const { error: joinErr } = await sb
+    .from("group_members")
+    .upsert(
+      { group_id: group.id, user_id: user.id },
+      { onConflict: "group_id,user_id" }
+    );
+  if (joinErr) {
+    console.error("Join group failed:", joinErr.message);
+    return { error: joinErr.message };
+  }
+
+  return { group };
+}
+
+async function leavePrivateGroup(groupId) {
+  const user = await getCurrentUser();
+  if (!user || !groupId) return;
+
+  await sb
+    .from("group_members")
+    .delete()
+    .eq("group_id", groupId)
+    .eq("user_id", user.id);
+}
+

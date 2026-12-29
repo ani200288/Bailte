@@ -13,6 +13,149 @@
     ]
   },
   {
+    "city": "Rosslare Harbour",
+    "irish": "Calafort Ros Láir",
+    "lat": 52.2536,
+    "lng": -6.3389,
+    "admin_name": "Wexford",
+    "population": 1732,
+    "facts": [
+      "Ireland's busiest southern roll-on/roll-off ferry port, linking the island directly with Britain, France, and Spain.",
+      "Sits at the southern entrance to a wide east-coast bay near Carnsore Point, located in Leinster.",
+      "Anchors the far south-eastern corner of its county, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Courtown",
+    "irish": "Baile na Cúirte",
+    "lat": 52.6447,
+    "lng": -6.2289,
+    "admin_name": "Wexford",
+    "population": 1353,
+    "facts": [
+      "A classic Victorian seaside holiday resort featuring a stone pier, sandy beaches, and coastal forest walks.",
+      "Sits along the Irish Sea coast just east of Gorey, located in Leinster.",
+      "Lies immediately north of Riverchapel in the north-east of its county, located in Co. Wexford."
+    ]
+  },
+  {
+    "city": "Bray",
+    "irish": "Bré",
+    "lat": 53.2028,
+    "lng": -6.0983,
+    "admin_name": "Wicklow",
+    "population": 33512,
+    "facts": [
+      "Famous for its mile-long Victorian seafront promenade, Bray Head cliff walk, and birthplace of singer Hozier and boxer Katie Taylor.",
+      "Sits on the Irish Sea coast right beside the Dublin border on the DART rail line, located in Leinster.",
+      "The largest town in its county, sitting at the mouth of the River Dargle, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Rathdrum",
+    "irish": "Ráth Droma",
+    "lat": 52.9289,
+    "lng": -6.2314,
+    "admin_name": "Wicklow",
+    "population": 1663,
+    "facts": [
+      "Overlooks the wooded Avonmore River valley and sits right beside Avondale House, birthplace of Charles Stewart Parnell.",
+      "A hillside railway town east of Glendalough and the Vale of Clara, located in Leinster.",
+      "Lies in the central uplands between Laragh and Arklow, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Aughrim",
+    "irish": "Eachroim",
+    "lat": 52.8519,
+    "lng": -6.3264,
+    "admin_name": "Wicklow",
+    "population": 1445,
+    "facts": [
+      "Known as the 'Granite Village', famous for its historic stone buildings and Aughrim county GAA grounds.",
+      "Sits where the Ow and Derry rivers meet to form the Aughrim River, located in Leinster.",
+      "Lies north-west of Arklow in the southern foothills of the mountains, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Tinahely",
+    "irish": "Tigh na hÉille",
+    "lat": 52.7969,
+    "lng": -6.4639,
+    "admin_name": "Wicklow",
+    "population": 1037,
+    "facts": [
+      "Home to the historic Courthouse Arts Centre, the Railway Walk, and sits along the Derry River near Tomnafinnoge Wood.",
+      "A market town in the southern valleys near the Carlow and Wexford borders, located in Leinster.",
+      "Lies south-west of Aughrim and north-west of Carnew, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Carnew",
+    "irish": "Carn an Bhua",
+    "lat": 52.7089,
+    "lng": -6.4944,
+    "admin_name": "Wicklow",
+    "population": 1152,
+    "facts": [
+      "Site of a fierce 1798 United Irishmen Rebellion battle and dominated by a 17th-century stone castle.",
+      "Home to Carnew Emmets GAA club in the far south of its county, located in Leinster.",
+      "Lies right beside the Wexford border north-west of Gorey, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Ashford",
+    "irish": "Áth na Fuinseoige",
+    "lat": 53.0089,
+    "lng": -6.1139,
+    "admin_name": "Wicklow",
+    "population": 1663,
+    "facts": [
+      "Home to Ashford Studios (where 'Vikings' was filmed) and the dramatic Devil's Glen wooded gorge and waterfall.",
+      "Sits along the River Vartry right beside the M11 motorway, located in Leinster.",
+      "Lies north-west of Rathnew and Wicklow town, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Newcastle",
+    "irish": "An Caisleán Nua",
+    "lat": 53.0689,
+    "lng": -6.0669,
+    "admin_name": "Wicklow",
+    "population": 1037,
+    "facts": [
+      "Once a royal Anglo-Norman manor guarding the southern frontier of the medieval Pale, featuring a ruined motte castle.",
+      "A quiet village just inland from the Murrough coastal wetlands, located in Leinster.",
+      "Lies between Kilcoole and Ashford near the Irish Sea coast, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Glendalough",
+    "irish": "Gleann Dá Loch",
+    "lat": 53.0119,
+    "lng": -6.3297,
+    "admin_name": "Wicklow",
+    "population": 258,
+    "facts": [
+      "World-famous 6th-century monastic valley founded by Saint Kevin, featuring a 30-metre round tower and two glacial lakes.",
+      "Nestled deep in the mountains along the Wicklow Way hiking trail, located in Leinster.",
+      "Lies west of Rathdrum and south of Roundwood in the heart of its county, located in Co. Wicklow."
+    ]
+  },
+  {
+    "city": "Dunlavin",
+    "irish": "Dún Luáin",
+    "lat": 53.0589,
+    "lng": -6.7014,
+    "admin_name": "Wicklow",
+    "population": 1081,
+    "facts": [
+      "Dominated by a grand 18th-century Palladian Market House standing in the middle of its wide main street.",
+      "Home to Dunlavin GAA club on the western plains near the Kildare border, located in Leinster.",
+      "Lies south of Kilcullen and north of Baltinglass, located in Co. Wicklow."
+    ]
+  }
+  {
     "city": "Coalisland",
     "irish": "Oileán an Ghuail",
     "lat": 54.5419,

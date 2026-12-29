@@ -428,7 +428,7 @@ async function handleLeaveGroup(groupId) {
 
 function copyGroupInvite(groupName, inviteCode, btnEl) {
   const homeUrl = `${window.location.href.split("#")[0]}#leaderboard`;
-  const text = `Join my Bailte private league "${groupName}"!\nInvite Code: ${inviteCode}\nPlay here: ${homeUrl}`;
+  const text = `Join my ÉirePin private league "${groupName}"!\nInvite Code: ${inviteCode}\nPlay here: ${homeUrl}`;
   navigator.clipboard.writeText(text).then(() => {
     const prev = btnEl.textContent;
     btnEl.textContent = "Copied!";

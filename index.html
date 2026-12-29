@@ -8,21 +8,22 @@
 </head>
 <body>
   <main class="home-shell">
-    <!-- Top Pill Navigation -->
+    <!-- Top Pill Navigation (All 4 Views Unified) -->
     <header class="home-nav">
       <div class="nav-brand">
-        <span class="badge">ÉIRE</span>
+        <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">ÉIRE</span>
         <span class="nav-sub" id="daily-badge-label">Daily #1</span>
       </div>
 
       <nav class="nav-tabs" aria-label="Main Navigation">
         <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+        <button class="tab-btn" data-tab="howto" onclick="switchTab('howto')">How to Play</button>
         <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
         <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
       </nav>
     </header>
 
-    <!-- TAB 1: HOME & HOW TO PLAY -->
+    <!-- TAB 1: HOME -->
     <div id="tab-home" class="tab-panel active">
       <section class="hero-card">
         <span class="hero-kicker">DAILY IRISH GEOGRAPHY & TRIVIA</span>
@@ -37,9 +38,8 @@
           Everyone gets the same 5 places—read the clues, drop your pin, and compare scores.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions" style="max-width: 320px;">
           <a href="play.html" class="play-btn" id="hero-play-btn">Play Daily #1</a>
-          <a href="#how-to-play" class="secondary-btn">How to Play</a>
         </div>
 
         <div class="hero-stats">
@@ -57,8 +57,11 @@
           </div>
         </div>
       </section>
+    </div>
 
-      <section id="how-to-play" class="howto-card">
+    <!-- TAB 2: HOW TO PLAY -->
+    <div id="tab-howto" class="tab-panel hidden">
+      <section class="howto-card">
         <div class="section-header">
           <span class="section-kicker">GAME RULES</span>
           <h2>How to Play</h2>
@@ -104,7 +107,7 @@
       </section>
     </div>
 
-    <!-- TAB 2: STATISTICS -->
+    <!-- TAB 3: STATISTICS -->
     <div id="tab-stats" class="tab-panel hidden">
       <section class="stats-card">
         <div class="section-header">
@@ -156,7 +159,7 @@
       </section>
     </div>
 
-    <!-- TAB 3: GAME HISTORY -->
+    <!-- TAB 4: GAME HISTORY -->
     <div id="tab-history" class="tab-panel hidden">
       <section class="history-card">
         <div class="section-header">
@@ -416,9 +419,9 @@
         }
       } catch (e) {}
 
-      // Open #stats or #history directly if present in URL hash
+      // Open #howto, #stats, or #history directly if present in URL hash
       const initialHash = window.location.hash.replace("#", "");
-      if (initialHash === "stats" || initialHash === "history") {
+      if (["howto", "stats", "history"].includes(initialHash)) {
         switchTab(initialHash);
       }
     })();

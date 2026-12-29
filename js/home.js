@@ -7,6 +7,93 @@ let currentLbPeriod = "daily";   // 'daily' | 'weekly' | 'monthly'
 let userGroups = [];
 let selectedGroupId = localStorage.getItem(`${STORAGE_PREFIX}selected_group`) || "";
 let isEditingCounty = false;
+const COUNTY_THEMES = {
+  Antrim:    { code: "ANT", p: "#facc15", s: "#ffffff", style: "split" },
+  Armagh:    { code: "ARM", p: "#f97316", s: "#ffffff", style: "split" },
+  Carlow:    { code: "CAR", p: "#dc2626", s: "#16a34a", t: "#facc15", style: "tri" },
+  Cavan:     { code: "CAV", p: "#1d4ed8", s: "#ffffff", style: "split" },
+  Clare:     { code: "CLA", p: "#facc15", s: "#1d4ed8", style: "split" },
+  Cork:      { code: "COR", p: "#dc2626", s: "#ffffff", style: "split" },
+  Derry:     { code: "DER", p: "#ffffff", s: "#dc2626", style: "band" },
+  Donegal:   { code: "DON", p: "#facc15", s: "#15803d", style: "split" },
+  Down:      { code: "DOW", p: "#dc2626", s: "#111827", style: "split" },
+  Dublin:    { code: "DUB", p: "#38bdf8", s: "#1e3a8a", style: "split" },
+  Fermanagh: { code: "FER", p: "#15803d", s: "#ffffff", style: "split" },
+  Galway:    { code: "GAL", p: "#7f1d1d", s: "#ffffff", style: "split" },
+  Kerry:     { code: "KER", p: "#15803d", s: "#facc15", style: "split" },
+  Kildare:   { code: "KIL", p: "#ffffff", s: "#1e293b", style: "solid" },
+  Kilkenny:  { code: "KKY", p: "#111827", s: "#f59e0b", style: "stripes" },
+  Laois:     { code: "LAO", p: "#1d4ed8", s: "#ffffff", style: "split" },
+  Leitrim:   { code: "LEI", p: "#15803d", s: "#facc15", style: "split" },
+  Limerick:  { code: "LIM", p: "#15803d", s: "#ffffff", style: "split" },
+  Longford:  { code: "LON", p: "#1e3a8a", s: "#facc15", style: "split" },
+  Louth:     { code: "LOU", p: "#dc2626", s: "#ffffff", style: "split" },
+  Mayo:      { code: "MAY", p: "#15803d", s: "#dc2626", style: "band" },
+  Meath:     { code: "MEA", p: "#15803d", s: "#facc15", style: "split" },
+  Monaghan:  { code: "MON", p: "#ffffff", s: "#1d4ed8", style: "split" },
+  Offaly:    { code: "OFF", p: "#15803d", s: "#ffffff", t: "#f97316", style: "tri" },
+  Roscommon: { code: "ROS", p: "#facc15", s: "#1e3a8a", style: "band" },
+  Sligo:     { code: "SLI", p: "#111827", s: "#ffffff", style: "split" },
+  Tipperary: { code: "TIP", p: "#1d4ed8", s: "#facc15", style: "split" },
+  Tyrone:    { code: "TYR", p: "#ffffff", s: "#dc2626", style: "split" },
+  Waterford: { code: "WAT", p: "#ffffff", s: "#1d4ed8", style: "split" },
+  Westmeath: { code: "WME", p: "#7f1d1d", s: "#ffffff", style: "split" },
+  Wexford:   { code: "WEX", p: "#6b21a8", s: "#facc15", style: "split" },
+  Wicklow:   { code: "WIC", p: "#1d4ed8", s: "#facc15", style: "split" }
+};
+
+function renderCountyCrestSvg(county) {
+  const theme = COUNTY_THEMES[county] || { code: (county || "IE").slice(0, 3).toUpperCase(), p: "#065f46", s: "#10b981", style: "split" };
+  const clipId = `shield-${theme.code}`;
+  let patternSvg = "";
+
+  if (theme.style === "tri") {
+    patternSvg = `
+      <rect x="0" y="0" width="12" height="40" fill="${theme.p}" />
+      <rect x="12" y="0" width="12" height="40" fill="${theme.s}" />
+      <rect x="24" y="0" width="12" height="40" fill="${theme.t}" />
+    `;
+  } else if (theme.style === "band") {
+    patternSvg = `
+      <rect x="0" y="0" width="36" height="40" fill="${theme.p}" />
+      <rect x="0" y="13" width="36" height="14" fill="${theme.s}" />
+    `;
+  } else if (theme.style === "stripes") {
+    patternSvg = `
+      <rect x="0" y="0" width="36" height="40" fill="${theme.p}" />
+      <rect x="7" y="0" width="6" height="40" fill="${theme.s}" />
+      <rect x="23" y="0" width="6" height="40" fill="${theme.s}" />
+    `;
+  } else if (theme.style === "solid") {
+    patternSvg = `<rect x="0" y="0" width="36" height="40" fill="${theme.p}" />`;
+  } else {
+    patternSvg = `
+      <rect x="0" y="0" width="18" height="40" fill="${theme.p}" />
+      <rect x="18" y="0" width="18" height="40" fill="${theme.s}" />
+    `;
+  }
+
+  return `
+    <svg class="county-crest" width="34" height="38" viewBox="0 0 36 40" aria-hidden="true">
+      <defs>
+        <clipPath id="${clipId}">
+          <path d="M4 3 H32 V19 C32 29 18 37 18 37 C18 37 4 29 4 19 Z" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#${clipId})">
+        ${patternSvg}
+        <rect x="0" y="0" width="36" height="40" fill="rgba(9, 15, 23, 0.22)" />
+      </g>
+      <path d="M4 3 H32 V19 C32 29 18 37 18 37 C18 37 4 29 4 19 Z"
+            fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
+      <text x="18" y="22.5" text-anchor="middle"
+            font-size="9.2" font-weight="900" letter-spacing="0.4"
+            fill="#ffffff" stroke="#090f17" stroke-width="2.6" paint-order="stroke">
+        ${theme.code}
+      </text>
+    </svg>
+  `;
+}
 
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {

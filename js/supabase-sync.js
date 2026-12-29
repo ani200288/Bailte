@@ -337,12 +337,25 @@ function generateInviteCode() {
   return code;
 }
 
+const MAX_CREATED_GROUPS = 5;
+const MAX_JOINED_GROUPS = 10;
+
 async function createPrivateGroup(groupName) {
   const user = await getCurrentUser();
   if (!user) return { error: "Please sign in to create a group." };
 
   const cleanName = (groupName || "").trim().slice(0, 32);
   if (!cleanName) return { error: "Enter a group name." };
+
+  // Check how many leagues this user has already created
+  const { count: createdCount, error: countErr } = await sb
+    .from("groups")
+    .select("*", { count: "exact", head: true })
+    .eq("created_by", user.id);
+
+  if (!countErr && (createdCount || 0) >= MAX_CREATED_GROUPS) {
+    return { error: `You can create up to ${MAX_CREATED_GROUPS} private leagues.` };
+  }
 
   const inviteCode = generateInviteCode();
   const { data: group, error: createErr } = await sb
@@ -357,6 +370,9 @@ async function createPrivateGroup(groupName) {
 
   if (createErr) {
     console.error("Create group failed:", createErr.message);
+    if (createErr.message.toLowerCase().includes("row-level security")) {
+      return { error: `You have reached the limit of ${MAX_CREATED_GROUPS} created leagues.` };
+    }
     return { error: createErr.message };
   }
 
@@ -378,6 +394,16 @@ async function joinPrivateGroupByCode(rawCode) {
 
   const code = (rawCode || "").trim().toUpperCase();
   if (!code) return { error: "Enter an invite code." };
+
+  // Check total memberships cap
+  const { count: joinedCount, error: countErr } = await sb
+    .from("group_members")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id);
+
+  if (!countErr && (joinedCount || 0) >= MAX_JOINED_GROUPS) {
+    return { error: `You can belong to at most ${MAX_JOINED_GROUPS} leagues. Leave one first.` };
+  }
 
   const { data: group, error: findErr } = await sb
     .from("groups")

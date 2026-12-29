@@ -2,126 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Bailte — Irish Town Guessing Game</title>
-  
-  <!-- 1. Local Leaflet CSS -->
-  <link rel="stylesheet" href="leaflet/leaflet.css" />
-  
-  <!-- 2. Your Custom CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ireland Map Guessing Game</title>
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-
 <body>
-  <div class="game-container">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <div class="brand">
-        <span class="badge">BAILTE</span>
-        <span id="round-indicator">Round 1 / 5</span>
+  <main class="home-shell">
+    <!-- Top Pill Navigation -->
+    <header class="home-nav">
+      <div class="nav-brand">
+        <span class="badge">ÉIRE</span>
+        <span class="nav-sub">32 Counties</span>
       </div>
-
-      <div class="target-box">
-        <span class="label">FIND THIS TOWN:</span>
-        <div class="road-sign">
-          <span id="town-irish" class="town-irish">Gaillimh</span>
-          <h1 id="town-name">GALWAY</h1>
-        </div>
-        <p id="fact-1" class="free-clue">Loading first fact...</p>
-        <div id="hint-display" class="hint-stack hidden"></div>
-      </div>
-
-      <div class="score-box">
-        <span class="label">TOTAL SCORE</span>
-        <span id="total-score">0</span>
-      </div>
+      <a href="#how-to-play" class="nav-link">How to Play</a>
     </header>
 
-    <!-- Map Area -->
-    <div id="map"></div>
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <span class="hero-kicker">IRISH GEOGRAPHY & TRIVIA</span>
 
-    <!-- Bottom Controls & Hints -->
-    <footer class="controls-bar">
-      <div class="hints-panel">
-        <button class="hint-btn" id="hint-fact2" onclick="useHint(2)">
-          <span class="hint-btn-title">Province Clue</span>
-          <span class="hint-cost">-200</span>
-        </button>
-        <button class="hint-btn hint-btn-major" id="hint-fact3" onclick="useHint(3)">
-          <span class="hint-btn-title">County Clue</span>
-          <span class="hint-cost">-500</span>
-        </button>
+      <div class="road-sign hero-sign">
+        <span class="sign-irish">Cá bhfuil sé?</span>
+        <h1 class="sign-title">FIND THE PLACE</h1>
       </div>
 
-      <div class="action-panel">
-        <button id="guess-btn" class="primary-btn" disabled onclick="submitGuess()">
-          Tap map to drop a pin
-        </button>
-        <button id="next-btn" class="primary-btn hidden" onclick="nextRound()">
-          Next Town →
-        </button>
-      </div>
-    </footer>
+      <p class="hero-desc">
+        Test your knowledge of Ireland's cities, towns, and villages across all 32 counties.
+        Read the clues, drop your pin on the map, and see how close you get.
+      </p>
 
-    <!-- Round Result Reveal Card -->
-    <div id="result-modal" class="result-modal hidden">
-      <span id="result-round-label" class="result-round-label">ROUND 1 RESULT</span>
-      <div class="tier-cascade-wrap">
-        <span id="tier-badge" class="tier-badge">BAILTE — Ar Fheabhas!</span>
-        <span id="tier-strike" class="tier-strike"></span>
+      <div class="hero-actions">
+        <a href="play.html" class="play-btn">Play Now</a>
+        <a href="#how-to-play" class="secondary-btn">How to Play</a>
       </div>
 
-      <!-- Two-Column Score Box + Irish Fingerpost Road Sign -->
-      <div class="reveal-grid">
-        <div id="rolling-score-box" class="score-tile">
-          <span id="rolling-score" class="tile-score-num">0</span>
-          <span class="tile-score-label">POINTS</span>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">32</span>
+          <span class="stat-label">Counties</span>
         </div>
+        <div class="stat-pill">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Rounds</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">5,000</span>
+          <span class="stat-label">Max / Round</span>
+        </div>
+      </div>
+    </section>
 
-        <div class="fingerpost-wrap">
-          <div class="fingerpost-sign">
-            <div class="sign-chevrons">‹‹</div>
-            <div class="sign-km" id="sign-distance">0.0 km</div>
-            <div class="sign-town-group">
-              <span id="sign-irish" class="sign-irish">Gaillimh</span>
-              <span id="sign-english" class="sign-english">GALWAY</span>
-            </div>
+    <!-- How to Play Section -->
+    <section id="how-to-play" class="howto-card">
+      <div class="section-header">
+        <span class="section-kicker">GAME RULES</span>
+        <h2>How to Play</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Read the Road Sign & Free Clue</h3>
+            <p>Each round gives you a bilingual Irish/English placename and one general-knowledge clue covering GAA, history, music, or landmarks.</p>
           </div>
-          <div class="fingerpost-pole"></div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Use Hints If You're Stuck</h3>
+            <p>Need help narrowing it down? Unlock the <strong>Province Clue (-200 pts)</strong> or highlight the exact county with the <strong>County Clue (-500 pts)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Drop Your Pin & Lock It In</h3>
+            <p>Tap or click anywhere on the island of Ireland to drop your pin, drag or tap again to adjust, then hit <strong>Confirm Guess</strong>.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Score Up to 25,000 Points</h3>
+            <p>Earn up to <strong>5,000 points per round</strong> based on how close your pin lands to the real location across 5 rounds.</p>
+          </div>
         </div>
       </div>
 
-      <p id="result-details" class="result-details">Measuring distance...</p>
-      <span id="skip-hint" class="skip-hint">
-        Tap anywhere<span class="desktop-only-hint"> or press Space</span> to skip
-      </span>
-    </div>
-    
-    <!-- Final Game Scorecard Modal -->
-    <div id="gameover-modal" class="gameover-modal hidden">
-      <div class="gameover-card">
-        <span class="badge">GAME COMPLETE</span>
-        <h2 id="final-score-display">0 / 10,000</h2>
-        <p id="final-rank-text" class="rank-text">Townland Explorer</p>
-        
-        <div id="round-breakdown" class="round-breakdown"></div>
-        
-        <div class="gameover-actions">
-          <button id="share-btn" class="primary-btn" onclick="shareResults()">
-            Copy Score for WhatsApp
-          </button>
-          <button class="secondary-btn" onclick="startNewGame()">
-            Play Again ↻
-          </button>
-        </div>
+      <div class="howto-cta">
+        <a href="play.html" class="play-btn">Start 5-Round Game</a>
       </div>
-    </div>
-  </div>
-
-  <!-- 3. Local Leaflet JS (MUST load BEFORE your script.js) -->
-  <script src="leaflet/leaflet.js"></script>
-  
-  <!-- 4. Your Game Logic -->
-  <script src="js/script.js"></script>
+    </section>
+  </main>
 </body>
 </html>

@@ -13,6 +13,228 @@
     ]
   },
   {
+    "city": "Abbeyleix",
+    "irish": "Mainistir Laoise",
+    "lat": 52.9136,
+    "lng": -7.3478,
+    "admin_name": "Laois",
+    "population": 1897,
+    "facts": [
+      "A planned 18th-century estate heritage town famous for weaving carpets for the Titanic and its Bog Walk boardwalk.",
+      "Home to Abbeyleix St. Lazarian's GAA club along the River Nore, located in Leinster.",
+      "Lies 14 km south of Portlaoise along the N77 route, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Stradbally",
+    "irish": "An Sráidbhaile",
+    "lat": 53.0156,
+    "lng": -7.1525,
+    "admin_name": "Laois",
+    "population": 1445,
+    "facts": [
+      "World-famous for hosting the annual Electric Picnic music and arts festival at Stradbally Hall and the National Steam Rally.",
+      "Home to Stradbally GAA club along the Bauteogue River, located in Leinster.",
+      "Lies east of Portlaoise along the N80 route toward Carlow, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Rathdowney",
+    "irish": "Ráth Domhnaigh",
+    "lat": 52.8558,
+    "lng": -7.5819,
+    "admin_name": "Laois",
+    "population": 1271,
+    "facts": [
+      "Historically renowned for its Perry's brewery and sits along the River Erkina in the south-west midlands.",
+      "Home to Rathdowney-Errill hurling club near the Tipperary and Kilkenny borders, located in Leinster.",
+      "Lies in the south-west of its county near the M8 motorway, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Durrow",
+    "irish": "Darú",
+    "lat": 52.8453,
+    "lng": -7.3964,
+    "admin_name": "Laois",
+    "population": 920,
+    "facts": [
+      "Famous for its biennial Scarecrow Festival, Castle Durrow estate, and sitting where the Erkina meets the River Nore.",
+      "Home to The Harps GAA club in the south of its county, located in Leinster.",
+      "Lies south of Abbeyleix right near the Kilkenny border, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Graiguecullen",
+    "irish": "An Ghráig",
+    "lat": 52.8386,
+    "lng": -6.9425,
+    "admin_name": "Laois",
+    "population": 4565,
+    "facts": [
+      "Forms a continuous urban area across the River Barrow from Carlow town, connected by the historic Wellington Bridge.",
+      "Home to Graiguecullen GAA club on the western bank of the Barrow, located in Leinster.",
+      "Anchors the far south-eastern corner of its county, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Ballylinan",
+    "irish": "Baile Uí Laighneáin",
+    "lat": 52.9447,
+    "lng": -7.0394,
+    "admin_name": "Laois",
+    "population": 1362,
+    "facts": [
+      "A crossroads village sitting just west of the River Barrow and Athy along the N78 route.",
+      "Home to Ballylinan GAA club near the Kildare border, located in Leinster.",
+      "Lies in the eastern part of its county between Stradbally and Carlow, located in Co. Laois."
+    ]
+  },
+  {
+    "city": "Ballinamore",
+    "irish": "Béal an Átha Móir",
+    "lat": 54.0536,
+    "lng": -7.8014,
+    "admin_name": "Leitrim",
+    "population": 1102,
+    "facts": [
+      "A popular cruising and angling town along the Shannon-Erne Waterway at the foot of Slieve Anierin.",
+      "Home to Ballinamore Seán O'Heslin's GAA club in drumlin lake country, located in Connacht.",
+      "Lies in the south-east of its county near the Cavan border, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Mohill",
+    "irish": "Maothail",
+    "lat": 53.9219,
+    "lng": -7.8689,
+    "admin_name": "Leitrim",
+    "population": 1007,
+    "facts": [
+      "Grew around a 6th-century monastery founded by Saint Manchan and sits near Lough Rynn Castle.",
+      "Home to Mohill GAA club in the southern drumlin lowlands, located in Connacht.",
+      "Lies south-east of Carrick-on-Shannon near the Longford border, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Drumshanbo",
+    "irish": "Droim Seanbhó",
+    "lat": 54.0478,
+    "lng": -8.0406,
+    "admin_name": "Leitrim",
+    "population": 1152,
+    "facts": [
+      "World-famous for The Shed Distillery (maker of Gunpowder Irish Gin) and its floating boardwalk on Acres Lake.",
+      "Sits at the southern tip of Lough Allen where the River Shannon exits the lake, located in Connacht.",
+      "Lies north of Carrick-on-Shannon in the heart of its county, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Kinlough",
+    "irish": "Cionn Locha",
+    "lat": 54.4486,
+    "lng": -8.2825,
+    "admin_name": "Leitrim",
+    "population": 1154,
+    "facts": [
+      "Sits at the western end of Lough Melvin just 4 km inland from the county's tiny 4 km Atlantic coastline at Tullaghan.",
+      "Home to Melvin Gaels GAA club near Bundoran, located in Connacht.",
+      "Anchors the far northern tip of its county between Donegal and Sligo, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Dromahair",
+    "irish": "Droim Dhá Thiar",
+    "lat": 54.2314,
+    "lng": -8.3031,
+    "admin_name": "Leitrim",
+    "population": 896,
+    "facts": [
+      "Famous in Irish history as the home of Devorgilla and Tiernan O'Rourke, whose 12th-century elopement triggered the Norman invasion.",
+      "Sits along the River Bonet near the eastern shore of Lough Gill and Creevelea Abbey, located in Connacht.",
+      "Lies in the north-west of its county near the Sligo border, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Leitrim",
+    "irish": "Liatroim",
+    "lat": 53.9919,
+    "lng": -8.0628,
+    "admin_name": "Leitrim",
+    "population": 798,
+    "facts": [
+      "A bustling river-cruising marina village sitting where the Shannon-Erne Waterway joins Ireland's longest river.",
+      "Home to Leitrim Gaels GAA club and shares its name with the surrounding county, located in Connacht.",
+      "Lies 6 km north of Carrick-on-Shannon along the R280, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Drumkeeran",
+    "irish": "Droim Caorthainn",
+    "lat": 54.1736,
+    "lng": -8.1444,
+    "admin_name": "Leitrim",
+    "population": 258,
+    "facts": [
+      "Overlooks the northern shores of Lough Allen and the rugged iron-mining slopes of Arigna and Slieve Anierin.",
+      "Home to Drumkeerin GAA club in the north-central uplands, located in Connacht.",
+      "Lies between Drumshanbo and Manorhamilton, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Carrigallen",
+    "irish": "Carraig Álainn",
+    "lat": 53.9789,
+    "lng": -7.6486,
+    "admin_name": "Leitrim",
+    "population": 452,
+    "facts": [
+      "Famous for its Corn Mill Theatre and sitting right at the tri-county meeting point with Cavan and Longford.",
+      "Home to Carrigallen GAA club in the south-eastern lake district, located in Connacht.",
+      "Lies east of Mohill and south-east of Ballinamore, located in Co. Leitrim."
+    ]
+  },
+  {
+    "city": "Rathkeale",
+    "irish": "Ráth Caola",
+    "lat": 52.5239,
+    "lng": -8.9389,
+    "admin_name": "Limerick",
+    "population": 1762,
+    "facts": [
+      "Historically settled by 18th-century German Palatine refugees and sits along the River Deel and Limerick Greenway.",
+      "Home to St. Mary's and Rathkeale GAA clubs in the western plains, located in Munster.",
+      "Lies along the N21 route between Adare and Newcastle West, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Askeaton",
+    "irish": "Eas Géitine",
+    "lat": 52.5997,
+    "lng": -8.975,
+    "admin_name": "Limerick",
+    "population": 1599,
+    "facts": [
+      "Dominated by an island castle stronghold of the Earls of Desmond and a 14th-century Franciscan friary.",
+      "Sits on the River Deel just south of the Shannon Estuary along the N69 coast road, located in Munster.",
+      "Lies west of Limerick city between Kildimo and Foynes, located in Co. Limerick."
+    ]
+  },
+  {
+    "city": "Foynes",
+    "irish": "Faing",
+    "lat": 52.6114,
+    "lng": -9.1103,
+    "admin_name": "Limerick",
+    "population": 546,
+    "facts": [
+      "World-famous as a 1930s transatlantic flying-boat port and the exact birthplace of Irish Coffee in 1943.",
+      "A major deep-water port on the southern shore of the Shannon Estuary, located in Munster.",
+      "Lies west of Askeaton near the Kerry border, located in Co. Limerick."
+    ]
+  }
+
+  {
     "city": "Waterville",
     "irish": "An Coireán",
     "lat": 51.8256,

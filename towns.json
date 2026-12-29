@@ -154,7 +154,7 @@
       "Home to Dunlavin GAA club on the western plains near the Kildare border, located in Leinster.",
       "Lies south of Kilcullen and north of Baltinglass, located in Co. Wicklow."
     ]
-  }
+  },
   {
     "city": "Coalisland",
     "irish": "Oileán an Ghuail",
@@ -349,8 +349,7 @@
       "Sits near the eastern shore of Lough Ree along the N55 route, located in Leinster.",
       "Lies 9 km north-east of Athlone in the west of its county, located in Co. Westmeath."
     ]
-  }
-
+  },
   {
     "city": "Boyle",
     "irish": "Mainistir na Búille",
@@ -519,8 +518,7 @@
       "Sits along the Clashawley River at the foot of Slievenamon mountain, located in Munster.",
       "Lies east of Cashel and north of Clonmel in the south-east of its county, located in Co. Tipperary."
     ]
-  }
-
+  },
   {
     "city": "Ashbourne",
     "irish": "Cill Dhéagláin",
@@ -767,8 +765,7 @@
       "A historic village in the far south-west midlands between Birr and Roscrea, located in Leinster.",
       "Lies near the Tipperary border in the southern panhandle of its county, located in Co. Offaly."
     ]
-  }
-
+  },
   {
     "city": "Lanesborough",
     "irish": "Béal Átha Liag",
@@ -963,7 +960,7 @@
       "Dominated by St. Muredach's Cathedral near the southern tip of Killala Bay, located in Connacht.",
       "The largest town in the northern half of its county near the Sligo border, located in Co. Mayo."
     ]
-  }
+  },
   {
     "city": "Abbeyleix",
     "irish": "Mainistir Laoise",
@@ -1184,8 +1181,7 @@
       "A major deep-water port on the southern shore of the Shannon Estuary, located in Munster.",
       "Lies west of Askeaton near the Kerry border, located in Co. Limerick."
     ]
-  }
-
+  },
   {
     "city": "Waterville",
     "irish": "An Coireán",
@@ -1367,7 +1363,7 @@
       "Home to Bennettsbridge hurling club straddling the River Nore, located in Leinster.",
       "Lies 9 km south-east of the county city between Kilkenny and Thomastown, located in Co. Kilkenny."
     ]
-  }
+  },
   {
     "city": "Newtownards",
     "irish": "Baile Nua na hArda",
@@ -1640,8 +1636,7 @@
       "A picturesque Connemara fishing village overlooking Bertraghboy Bay, located in Connacht.",
       "Lies south-east of Clifden on the far western coast, located in Co. Galway."
     ]
-  }
-
+  },
   {
     "city": "Virginia",
     "irish": "Achadh an Iúir",
@@ -1901,7 +1896,7 @@
       "A historic market town in the Laggan Valley near the Tyrone border, located in Ulster.",
       "Lies north-west of Lifford and south-east of Letterkenny, located in Co. Donegal."
     ]
-  }
+  },
   {
     "city": "Muine Bheag",
     "irish": "Muine Bheag",
@@ -2123,7 +2118,6 @@
       "Lies south-east of the county city, located in Co. Armagh."
     ]
   },
-
   {
     "city": "Carrickfergus",
     "irish": "Carraig Fhearghais",
@@ -2423,7 +2417,6 @@
       "Sits in the north-central plains of its county, located in Co. Antrim."
     ]
   },
-
   {
     "city": "Howth",
     "irish": "Binn Éadair",
@@ -3346,8 +3339,7 @@
       "Home to Round Towers Lusk GAA club and sits just inland from Rush, located in Leinster.",
       "An ancient village in northern Fingal east of the M1 motorway, located in Co. Dublin."
     ]
-  }
-
+  },
   {
     "city": "New Ross",
     "irish": "Ros Mhic Thriúin",
@@ -4180,8 +4172,7 @@
       "Lies in Fingal close to the Meath border, located in Co. Dublin."
     ]
   },
-
-   {
+  {
     "city": "Mitchelstown",
     "irish": "Baile Mhistéala",
     "lat": 52.2656,
@@ -4506,8 +4497,7 @@
       "Lies south-west of Navan in the Boyne Valley, located in Co. Meath."
     ]
   },
-
-   {
+  {
     "city": "Adare",
     "irish": "Áth Dara",
     "lat": 52.5639,
@@ -4832,8 +4822,7 @@
       "Lies south-east of the county city along the R700, located in Co. Kilkenny."
     ]
   },
-
-    {
+  {
     "city": "Ballaghaderreen",
     "irish": "Bealach an Doirín",
     "lat": 53.9017,
@@ -5158,8 +5147,7 @@
       "Lies just south-east of Gorey in the north-east of its county, located in Co. Wexford."
     ]
   },
-
-    {
+  {
     "city": "Delgany",
     "irish": "Deilgne",
     "lat": 53.1308,
@@ -5471,8 +5459,7 @@
       "Lies along the N83 road toward Tuam, located in Co. Galway."
     ]
   },
-
-   {
+  {
     "city": "Castlebridge",
     "irish": "Droichead an Chaisleáin",
     "lat": 52.3833,

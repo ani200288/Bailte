@@ -8,9 +8,10 @@ let hintPenalty = 0;
 let userPin = null;
 let targetPin = null;
 let distanceLine = null;
-let shockwaveCircle = null;
+let distanceLineGlow = null;
 let distanceTooltip = null;
 let roundSubmitted = false;
+let ignoreMapClicksUntil = 0;
 let irelandLayer = null;
 
 // 1. Initialize Custom Vector Map
@@ -155,9 +156,10 @@ function startNewGame() {
   loadRound();
 }
 
-// Listen for Map Clicks
+// Listen for Map Clicks (ignoring ghost taps from "Tap anywhere to continue")
 map.on("click", (e) => {
   if (roundSubmitted || gameTowns.length === 0) return;
+  if (performance.now() < ignoreMapClicksUntil) return;
 
   if (userPin) {
     userPin.setLatLng(e.latlng);
@@ -175,6 +177,9 @@ function loadRound() {
   const town = gameTowns[currentRound];
   roundSubmitted = false;
   hintPenalty = 0;
+
+  // Swallow the trailing synthetic click event from tapping to advance
+  ignoreMapClicksUntil = performance.now() + 350;
 
   // Restore full gameplay UI (top sign, clues, hints, guess button)
   document.body.classList.remove("is-animating-result", "result-complete");
@@ -216,16 +221,16 @@ function loadRound() {
   // Re-enable Fact 2 & Fact 3 buttons
   document.querySelectorAll(".hint-btn").forEach((btn) => (btn.disabled = false));
 
-  // Clear previous map markers, lines, and pulse layers
+  // Clear previous map markers, lines, and tooltip layers
   if (userPin) map.removeLayer(userPin);
   if (targetPin) map.removeLayer(targetPin);
   if (distanceLine) map.removeLayer(distanceLine);
-  if (shockwaveCircle) map.removeLayer(shockwaveCircle);
+  if (distanceLineGlow) map.removeLayer(distanceLineGlow);
   if (distanceTooltip) map.removeLayer(distanceTooltip);
   userPin = null;
   targetPin = null;
   distanceLine = null;
-  shockwaveCircle = null;
+  distanceLineGlow = null;
   distanceTooltip = null;
 
   map.setView([53.4, -7.9], 7);
@@ -253,20 +258,6 @@ function useHint(tier) {
   hintDisplay.innerHTML += `<div>${text}</div>`;
 }
 
-// 5. Haversine Distance Calculation (in km)
-function getDistanceKm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
 // Bilingual Rank Tiers (Ordered Highest -> Lowest)
 const REVEAL_TIERS = [
   { maxKm: 2, label: "BAILTE — Ar Fheabhas!" },
@@ -280,13 +271,13 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// Responsive viewport padding so pins & radar stay clear of the result card
+// Responsive viewport padding so pins & line stay clear of the result card
 function getResultViewportPadding() {
   const isMobile = window.innerWidth <= 640;
   if (isMobile) {
     return {
-      topLeft: L.point(36, 92),
-      bottomRight: L.point(36, 215)
+      topLeft: L.point(44, 96),
+      bottomRight: L.point(44, 215)
     };
   }
   return {
@@ -305,8 +296,7 @@ function calculateRoundScore(distanceKm, hintPenalty) {
   const rawScore = Math.round(2000 * Math.exp(-adjustedKm / 75));
   return Math.max(0, rawScore - hintPenalty);
 }
-
-// 6. Submit Guess & Run 5s Zoom-In + Circle Fade-In Sequence
+// 6. Submit Guess & Run Animated Bailte Line-Draw Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -335,28 +325,27 @@ function submitGuess() {
     score: finalRoundScore
   });
 
-  // Pre-calculate target bounds & zoom accounting for bottom scorecard on mobile
+  // Frame both the guess pin and target pin cleanly above the scorecard
   const pad = getResultViewportPadding();
-  const fullCircleBounds = guessCoords.toBounds(Math.max(distanceMeters * 2, 1200));
-  const combinedBounds = fullCircleBounds.extend(targetLatLng);
+  const pinBounds = L.latLngBounds([guessCoords, targetLatLng]);
   const endZoom = Math.min(
     12.5,
-    map.getBoundsZoom(combinedBounds, false, pad.topLeft.add(pad.bottomRight))
+    map.getBoundsZoom(pinBounds, false, pad.topLeft.add(pad.bottomRight))
   );
-  const startZoom = Math.min(6.8, endZoom - 0.5);
 
   let animFrameId = null;
   let completed = false;
   let readyForNext = false;
   let pointerDownPos = null;
 
-  // Start zoomed OUT showing all of Ireland + player's pin, then smoothly zoom IN
-  map.setView([53.4, -7.9], startZoom, { animate: false });
-  setTimeout(() => {
-    if (!completed) {
-      map.flyTo(guessCoords, endZoom, { duration: 4.6, easeLinearity: 0.35 });
-    }
-  }, 60);
+  // Smoothly fly to frame the route while the line draws across
+  map.flyToBounds(pinBounds, {
+    paddingTopLeft: pad.topLeft,
+    paddingBottomRight: pad.bottomRight,
+    maxZoom: 12.5,
+    duration: 2.2,
+    easeLinearity: 0.35
+  });
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
@@ -396,21 +385,27 @@ function submitGuess() {
   scoreNum.textContent = "0";
   scoreNum.style.color = "#f87171";
   signDistance.textContent = "0.0 km";
-  detailsEl.innerHTML = `Locating ${town.name}...`;
+  detailsEl.innerHTML = `Measuring route to ${town.name}...`;
 
-  // Create full-radius emerald circle at opacity 0 (fades into view during zoom-in)
-  shockwaveCircle = L.circle(guessCoords, {
-    radius: distanceMeters,
-    color: "#34d399",
-    weight: 2.5,
-    opacity: 0,
-    fillColor: "#10b981",
-    fillOpacity: 0,
-    dashArray: "6, 6",
+  // Bailte-themed dual-layer route line: emerald road-sign glow + warm gold dashed path
+  distanceLineGlow = L.polyline([guessCoords, guessCoords], {
+    color: "#10b981",
+    weight: 8,
+    opacity: 0.35,
+    lineCap: "round",
     interactive: false
   }).addTo(map);
 
-  const DURATION = 5000;
+  distanceLine = L.polyline([guessCoords, guessCoords], {
+    color: "#fbbf24",
+    weight: 3.2,
+    opacity: 0.95,
+    dashArray: "7, 7",
+    lineCap: "round",
+    interactive: false
+  }).addTo(map);
+
+  const DURATION = 3200;
   const startTime = performance.now();
 
   function updateScoreColor(currentPts) {
@@ -443,7 +438,7 @@ function submitGuess() {
       if (activeTierIdx < targetIdx) {
         advanceTierCascade(targetIdx);
       }
-    }, 280);
+    }, 260);
   }
 
   function finishReveal() {
@@ -453,15 +448,9 @@ function submitGuess() {
 
     map.stop();
 
-    // Lock circle to full crisp emerald road-sign styling
-    shockwaveCircle.setStyle({
-      color: "#34d399",
-      weight: 2.5,
-      opacity: 0.9,
-      fillColor: "#10b981",
-      fillOpacity: 0.08,
-      dashArray: "6, 6"
-    });
+    // Complete the Bailte emerald + gold line all the way to the target pin
+    distanceLineGlow.setLatLngs([guessCoords, targetLatLng]);
+    distanceLine.setLatLngs([guessCoords, targetLatLng]);
 
     tierStrike.classList.remove("slashing");
     tierBadge.className = "tier-badge landed";
@@ -491,14 +480,6 @@ function submitGuess() {
       .addTo(map)
       .bindPopup(`<b>${town.name}</b> (${town.county})`);
 
-    // Draw themed warm-gold dashed connecting line matching the road sign theme
-    distanceLine = L.polyline([guessCoords, targetLatLng], {
-      color: "#fbbf24",
-      weight: 3,
-      opacity: 0.9,
-      dashArray: "6, 8"
-    }).addTo(map);
-
     // Place themed distance pill offset ABOVE the midpoint so short pins stay clear
     const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
     const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
@@ -521,14 +502,14 @@ function submitGuess() {
 
     document.body.classList.add("result-complete");
 
-    // Frame both pins cleanly above the bottom-docked scorecard
+    // Lock final bounds cleanly above the bottom-docked scorecard
     const finalPad = getResultViewportPadding();
-    map.fitBounds(combinedBounds, {
+    map.fitBounds(pinBounds, {
       paddingTopLeft: finalPad.topLeft,
       paddingBottomRight: finalPad.bottomRight,
-      maxZoom: 12.5,
+      maxZoom: endZoom,
       animate: true,
-      duration: 0.35
+      duration: 0.3
     });
 
     // Brief 250ms debounce so a skip-tap doesn't immediately jump to the next round
@@ -550,8 +531,12 @@ function submitGuess() {
     if (moved > 10) return;
 
     if (!completed) {
+      e.preventDefault();
+      e.stopPropagation();
       finishReveal();
     } else if (readyForNext) {
+      e.preventDefault();
+      e.stopPropagation();
       cleanupAdvanceListeners();
       nextRound();
     }
@@ -571,30 +556,31 @@ function submitGuess() {
 
   function cleanupAdvanceListeners() {
     document.removeEventListener("keydown", onAdvanceKey);
-    document.removeEventListener("pointerdown", onPointerDown);
-    document.removeEventListener("pointerup", onPointerUp);
+    document.removeEventListener("pointerdown", onPointerDown, true);
+    document.removeEventListener("pointerup", onPointerUp, true);
   }
 
   setTimeout(() => {
     document.addEventListener("keydown", onAdvanceKey);
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("pointerup", onPointerUp);
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("pointerup", onPointerUp, true);
   }, 120);
 
-  // 60fps Animation Loop (Fade-In Circle + Score/Distance Roll Up)
-  function animateWave(now) {
+  // 60fps Animation Loop (Bailte Line Draw + Score/Distance Roll Up)
+  function animateRoute(now) {
     if (completed) return;
 
     const elapsed = now - startTime;
     const linearProgress = Math.min(elapsed / DURATION, 1);
-    const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
+    const easedProgress = 1 - Math.pow(1 - linearProgress, 2.2);
 
-    // 1. Smoothly fade in the full-radius circle during the second half of zoom-in
-    const fadeProgress = Math.max(0, (linearProgress - 0.25) / 0.75);
-    shockwaveCircle.setStyle({
-      opacity: 0.9 * fadeProgress,
-      fillOpacity: 0.08 * fadeProgress
-    });
+    // 1. Interpolate the line endpoint smoothly from guessCoords -> targetLatLng
+    const currentLat = guessCoords.lat + (targetLatLng.lat - guessCoords.lat) * easedProgress;
+    const currentLng = guessCoords.lng + (targetLatLng.lng - guessCoords.lng) * easedProgress;
+    const currentPoint = new L.LatLng(currentLat, currentLng);
+
+    distanceLineGlow.setLatLngs([guessCoords, currentPoint]);
+    distanceLine.setLatLngs([guessCoords, currentPoint]);
 
     // 2. Roll up live score & live fingerpost distance (clamped >= 0)
     const liveScore = Math.max(0, Math.round(finalRoundScore * easedProgress));
@@ -610,13 +596,13 @@ function submitGuess() {
     }
 
     if (linearProgress < 1) {
-      animFrameId = requestAnimationFrame(animateWave);
+      animFrameId = requestAnimationFrame(animateRoute);
     } else {
       finishReveal();
     }
   }
 
-  animFrameId = requestAnimationFrame(animateWave);
+  animFrameId = requestAnimationFrame(animateRoute);
 }
 
 // 7. Advance Round or Show Final Scorecard (Up to 10,000 pts)

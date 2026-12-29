@@ -1068,12 +1068,18 @@ function refreshDashboardUI() {
                 <span class="history-chevron">Details ▾</span>
               </div>
             </summary>
-            <div class="history-details">
+              <div class="history-details">
               ${roundsHtml}
-              <button class="secondary-btn history-copy-btn" onclick="copyHistoryShare(${g.dailyNum}, ${g.totalScore}, '${emojis}', this)">
-                Copy Score for WhatsApp
-              </button>
+              <div style="display: flex; gap: 8px; margin-top: 6px;">
+                <button class="play-btn history-copy-btn" style="margin-top: 0;" onclick="generateAndShareScoreImage('${escapeHtml(g.date)}', this)">
+                  Share Score Image
+                </button>
+                <button class="secondary-btn history-copy-btn" style="margin-top: 0;" onclick="copyHistoryShare(${g.dailyNum}, ${g.totalScore}, '${emojis}', this)">
+                  Copy Text
+                </button>
+              </div>
             </div>
+
           </details>
         `;
       })

@@ -547,19 +547,6 @@
     ]
   },
   {
-    "city": "Portstewart",
-    "irish": "Port Stíobhaird",
-    "lat": 55.1825,
-    "lng": -6.7167,
-    "admin_name": "Antrim",
-    "population": 8003,
-    "facts": [
-      "Known for its crescent promenade, Dominican convent perched on a sea cliff, and National Trust Strand beach.",
-      "A classic seaside resort on the Causeway Coast just west of Portrush, located in Ulster.",
-      "Sits on the far north coast near the mouth of the River Bann, located in Co. Antrim."
-    ]
-  },
-  {
     "city": "Crumlin",
     "irish": "Cromghlinn",
     "lat": 54.6214,

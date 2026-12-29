@@ -201,9 +201,17 @@ Promise.all([
     document.getElementById("town-name").textContent = "Error loading files";
   });
 
-// Initialize Today's Daily Challenge (Resumes in-progress or locks if completed)
-function initDailyGame() {
+// Initialize Today's Daily Challenge (Syncs Supabase cloud state first, then resumes or locks if completed)
+async function initDailyGame() {
   gameTowns = pickDailyTowns(allTowns, TODAY_STR, 5);
+
+  if (typeof syncAllDailyScores === "function") {
+    try {
+      await syncAllDailyScores(STORAGE_PREFIX);
+    } catch (err) {
+      console.warn("Supabase sync skipped on play page:", err);
+    }
+  }
 
   const savedRaw = localStorage.getItem(`${STORAGE_PREFIX}state_${TODAY_STR}`);
   if (savedRaw) {
@@ -235,7 +243,7 @@ function initDailyGame() {
   loadRound();
 }
 
-function saveDailyProgress(isCompleted) {
+async function saveDailyProgress(isCompleted) {
   const payload = {
     date: TODAY_STR,
     dailyNum: TODAY_NUM,
@@ -247,6 +255,16 @@ function saveDailyProgress(isCompleted) {
 
   if (isCompleted) {
     updateStreakStats();
+    if (typeof getCurrentUser === "function" && typeof pushGameToCloud === "function") {
+      try {
+        const user = await getCurrentUser();
+        if (user) {
+          await pushGameToCloud(user, payload);
+        }
+      } catch (err) {
+        console.warn("Could not push completed game to Supabase:", err);
+      }
+    }
   }
 }
 

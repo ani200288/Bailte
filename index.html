@@ -230,6 +230,34 @@
           <div id="history-list" class="history-list"></div>
         </section>
       </div>
+      <!-- Private League Create / Join Modal -->
+      <div id="league-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="league-modal-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="league-modal-title">Private League</h3>
+            <button class="modal-close-btn" onclick="closeLeagueModal()" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="modal-tabs">
+            <button class="modal-tab-btn active" data-mtab="create" onclick="switchLeagueModalTab('create')">Create League</button>
+            <button class="modal-tab-btn" data-mtab="join" onclick="switchLeagueModalTab('join')">Join with Code</button>
+          </div>
+
+          <div id="league-modal-create" class="modal-body">
+            <label class="modal-label" for="lb-new-group-name">League Name</label>
+            <input id="lb-new-group-name" class="lb-input" type="text" maxlength="32" placeholder="e.g. Murphy Family or Work Lads" />
+            <button class="play-btn" style="width: 100%; margin-top: 12px;" onclick="handleCreateGroup()">Create Private League</button>
+          </div>
+
+          <div id="league-modal-join" class="modal-body hidden">
+            <label class="modal-label" for="lb-join-code-input">6-Character Invite Code</label>
+            <input id="lb-join-code-input" class="lb-input" type="text" maxlength="8" placeholder="e.g. HS28BY" style="text-transform: uppercase; letter-spacing: 2px; font-weight: 800;" />
+            <button class="play-btn" style="width: 100%; margin-top: 12px;" onclick="handleJoinGroup()">Join League</button>
+          </div>
+
+          <div id="league-modal-status" class="lb-status-msg" style="margin-top: 10px;"></div>
+        </div>
+      </div>
 
       <!-- Mobile / Tablet Bottom AdSense Banner -->
       <aside class="ad-banner-bottom" aria-label="Advertisement">

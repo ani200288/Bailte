@@ -256,7 +256,7 @@ function useHint(tier) {
 
     hintDisplay.innerHTML += `
       <div class="hint-pill-item">
-        <span class="hint-pill-tag">Clue 2</span>
+        <span class="hint-pill-tag">Province Clue</span>
         <span>${town.facts[1]}</span>
       </div>
     `;

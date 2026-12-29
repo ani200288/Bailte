@@ -250,24 +250,7 @@
   </div>
 
   <!-- Supabase JS SDK + Sync + Home Scripts -->
-    <script>
-    (function () {
-      const cdn = ["https://cdn.js", "delivr.net/npm/@supabase/", "supabase-js@2"].join("");
-      const s1 = document.createElement("script");
-      s1.src = cdn;
-      s1.onload = function () {
-        const s2 = document.createElement("script");
-        s2.src = "js/supabase-sync.js";
-        s2.onload = function () {
-          const s3 = document.createElement("script");
-          s3.src = "js/home.js";
-          document.body.appendChild(s3);
-        };
-        document.body.appendChild(s2);
-      };
-      document.body.appendChild(s1);
-    })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-sync.js"></script>
   <script src="js/home.js"></script>
 </body>

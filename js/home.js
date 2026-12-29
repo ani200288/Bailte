@@ -1,6 +1,12 @@
 const LAUNCH_DATE = "2026-12-29";
 const STORAGE_PREFIX = "eire_daily_";
 
+let currentUser = null;
+let currentLbScope = "global";   // 'global' | 'private' | 'county'
+let currentLbPeriod = "daily";   // 'daily' | 'weekly' | 'monthly'
+let userGroups = [];
+let selectedGroupId = localStorage.getItem(`${STORAGE_PREFIX}selected_group`) || "";
+
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Dublin",
@@ -36,6 +42,15 @@ function getEmojisForRounds(rounds) {
     .join("");
 }
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function switchTab(tabName) {
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -49,6 +64,9 @@ function switchTab(tabName) {
     history.replaceState(null, "", window.location.pathname);
   } else {
     history.replaceState(null, "", `#${tabName}`);
+  }
+  if (tabName === "leaderboard") {
+    refreshLeaderboardView();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -130,6 +148,330 @@ function renderUserPill(container, user) {
 
   container.appendChild(pill);
 }
+
+// =========================================
+// LEADERBOARD UI LOGIC
+// =========================================
+
+function setLeaderboardScope(scope) {
+  currentLbScope = scope;
+  document.querySelectorAll(".lb-scope-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.scope === scope);
+  });
+  refreshLeaderboardView();
+}
+
+function setLeaderboardPeriod(period) {
+  currentLbPeriod = period;
+  document.querySelectorAll(".lb-period-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.period === period);
+  });
+  refreshLeaderboardView();
+}
+
+function onPrivateGroupSelectChange(groupId) {
+  selectedGroupId = groupId;
+  localStorage.setItem(`${STORAGE_PREFIX}selected_group`, groupId);
+  refreshLeaderboardView();
+}
+
+async function handleCreateGroup() {
+  const input = document.getElementById("lb-new-group-name");
+  const statusEl = document.getElementById("lb-context-status");
+  if (!input || typeof createPrivateGroup !== "function") return;
+
+  const { group, error } = await createPrivateGroup(input.value);
+  if (error) {
+    if (statusEl) statusEl.textContent = error;
+    return;
+  }
+
+  input.value = "";
+  selectedGroupId = group.id;
+  localStorage.setItem(`${STORAGE_PREFIX}selected_group`, group.id);
+  await refreshLeaderboardView();
+}
+
+async function handleJoinGroup() {
+  const input = document.getElementById("lb-join-code-input");
+  const statusEl = document.getElementById("lb-context-status");
+  if (!input || typeof joinPrivateGroupByCode !== "function") return;
+
+  const { group, error } = await joinPrivateGroupByCode(input.value);
+  if (error) {
+    if (statusEl) statusEl.textContent = error;
+    return;
+  }
+
+  input.value = "";
+  selectedGroupId = group.id;
+  localStorage.setItem(`${STORAGE_PREFIX}selected_group`, group.id);
+  await refreshLeaderboardView();
+}
+
+async function handleLeaveGroup(groupId) {
+  if (typeof leavePrivateGroup !== "function") return;
+  await leavePrivateGroup(groupId);
+  if (selectedGroupId === groupId) {
+    selectedGroupId = "";
+    localStorage.removeItem(`${STORAGE_PREFIX}selected_group`);
+  }
+  await refreshLeaderboardView();
+}
+
+function copyGroupInvite(groupName, inviteCode, btnEl) {
+  const homeUrl = `${window.location.href.split("#")[0]}#leaderboard`;
+  const text = `Join my Bailte private league "${groupName}"!\nInvite Code: ${inviteCode}\nPlay here: ${homeUrl}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btnEl.textContent;
+    btnEl.textContent = "Copied!";
+    setTimeout(() => {
+      btnEl.textContent = prev;
+    }, 1800);
+  });
+}
+
+async function handleCountySelectChange(county) {
+  const statusEl = document.getElementById("lb-context-status");
+  if (typeof updateUserCounty !== "function") return;
+
+  if (statusEl) statusEl.textContent = "Saving county...";
+  const { error } = await updateUserCounty(county);
+  if (error) {
+    if (statusEl) statusEl.textContent = error;
+    return;
+  }
+  await refreshLeaderboardView();
+}
+
+async function renderLeaderboardContextBox() {
+  const box = document.getElementById("lb-context-box");
+  if (!box) return;
+
+  if (currentLbScope === "global") {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+
+  box.classList.remove("hidden");
+
+  if (!currentUser) {
+    const msg =
+      currentLbScope === "private"
+        ? "Sign in with Google to create or join a private family & friends leaderboard."
+        : "Sign in with Google to pick your Home County and represent your county team.";
+    box.innerHTML = `
+      <div class="lb-context-row" style="justify-content: space-between;">
+        <span style="font-size: 0.84rem; color: #cbd5e1;">${msg}</span>
+        <button class="google-signin-btn" onclick="signInWithGoogle()">Sign in</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentLbScope === "private") {
+    userGroups = typeof getUserGroups === "function" ? await getUserGroups() : [];
+    if (userGroups.length > 0 && !userGroups.some((g) => g.id === selectedGroupId)) {
+      selectedGroupId = userGroups[0].id;
+      localStorage.setItem(`${STORAGE_PREFIX}selected_group`, selectedGroupId);
+    }
+
+    const activeGroup = userGroups.find((g) => g.id === selectedGroupId) || null;
+    const selectorHtml =
+      userGroups.length > 0
+        ? `
+          <div class="lb-context-row">
+            <select class="lb-select" aria-label="Select Private League" onchange="onPrivateGroupSelectChange(this.value)">
+              ${userGroups
+                .map(
+                  (g) =>
+                    `<option value="${escapeHtml(g.id)}" ${g.id === selectedGroupId ? "selected" : ""}>${escapeHtml(g.name)}</option>`
+                )
+                .join("")}
+            </select>
+            ${
+              activeGroup
+                ? `<button class="secondary-btn lb-small-btn" onclick="handleLeaveGroup('${escapeHtml(activeGroup.id)}')">Leave</button>`
+                : ""
+            }
+          </div>
+        `
+        : "";
+
+    const inviteHtml = activeGroup
+      ? `
+        <div class="lb-invite-strip">
+          <span>Invite Code: <span class="lb-code-badge">${escapeHtml(activeGroup.invite_code)}</span></span>
+          <button class="secondary-btn lb-small-btn" onclick="copyGroupInvite('${escapeHtml(activeGroup.name)}', '${escapeHtml(activeGroup.invite_code)}', this)">
+            Copy Invite
+          </button>
+        </div>
+      `
+      : "";
+
+    box.innerHTML = `
+      ${selectorHtml}
+      <div class="lb-context-row">
+        <input id="lb-new-group-name" class="lb-input" type="text" maxlength="32" placeholder="New group name (e.g. Murphy Family)" />
+        <button class="play-btn lb-small-btn" onclick="handleCreateGroup()">Create</button>
+      </div>
+      <div class="lb-context-row">
+        <input id="lb-join-code-input" class="lb-input" type="text" maxlength="8" placeholder="Enter 6-char invite code" style="text-transform: uppercase;" />
+        <button class="secondary-btn lb-small-btn" onclick="handleJoinGroup()">Join</button>
+      </div>
+      ${inviteHtml}
+      <div id="lb-context-status" class="lb-status-msg"></div>
+    `;
+    return;
+  }
+
+  if (currentLbScope === "county") {
+    const myCounty = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
+    const countiesList = typeof IRISH_COUNTIES !== "undefined" ? IRISH_COUNTIES : [];
+    box.innerHTML = `
+      <div class="lb-context-row">
+        <span style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0;">Your County Team:</span>
+        <select class="lb-select" aria-label="Choose Your Home County" onchange="handleCountySelectChange(this.value)">
+          <option value="">-- Select your county (32) --</option>
+          ${countiesList
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c)}" ${c === myCounty ? "selected" : ""}>Co. ${escapeHtml(c)}</option>`
+            )
+            .join("")}
+        </select>
+      </div>
+      <div id="lb-context-status" class="lb-status-msg">
+        ${
+          myCounty
+            ? `Representing Co. ${escapeHtml(myCounty)} — ranked by county average score.`
+            : "Pick a county above so your scores count toward your county's average."
+        }
+      </div>
+    `;
+  }
+}
+
+async function refreshLeaderboardView() {
+  const listEl = document.getElementById("lb-list");
+  if (!listEl) return;
+
+  listEl.innerHTML = `<div class="empty-history"><p>Loading rankings...</p></div>`;
+  await renderLeaderboardContextBox();
+
+  const todayStr = getDublinDateString();
+
+  if (currentLbScope === "county") {
+    const myCounty = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
+    const rows =
+      typeof fetchCountyLeaderboard === "function"
+        ? await fetchCountyLeaderboard(currentLbPeriod, todayStr)
+        : [];
+
+    if (!rows || rows.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-history">
+          <p>No county scores recorded for this timeframe yet.</p>
+          <p style="font-size: 0.82rem; margin-top: 6px;">Select your county above and play today's daily challenge to put your county on top!</p>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = rows
+      .map((row, idx) => {
+        const isMyCounty = myCounty && row.county === myCounty;
+        const avg = Number(row.avg_score || 0).toLocaleString();
+        const games = Number(row.games_played || 0);
+        const players = Number(row.players_count || 0);
+        return `
+          <div class="lb-row ${isMyCounty ? "is-me" : ""}">
+            <div class="lb-rank">${idx + 1}</div>
+            <div class="lb-player">
+              <div class="lb-avatar-fallback">${escapeHtml(row.county.slice(0, 2).toUpperCase())}</div>
+              <div class="lb-info">
+                <div class="lb-name">Co. ${escapeHtml(row.county)} ${isMyCounty ? "(Your Team)" : ""}</div>
+                <div class="lb-sub">${players} ${players === 1 ? "player" : "players"} • ${games} ${games === 1 ? "game" : "games"}</div>
+              </div>
+            </div>
+            <div class="lb-score-col">
+              <div class="lb-points">${avg}</div>
+              <div class="lb-points-sub">AVG PTS</div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+    return;
+  }
+
+  // Global or Private League
+  if (currentLbScope === "private" && (!currentUser || !selectedGroupId)) {
+    listEl.innerHTML = `
+      <div class="empty-history">
+        <p>${currentUser ? "Create a private group or join with an invite code above." : "Sign in above to view your private groups."}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const rows =
+    typeof fetchLeaderboard === "function"
+      ? await fetchLeaderboard(
+          currentLbScope,
+          currentLbPeriod,
+          todayStr,
+          currentLbScope === "private" ? selectedGroupId : null
+        )
+      : [];
+
+  if (!rows || rows.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-history">
+        <p>No scores posted for this period yet. Play today's puzzle to claim #1!</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = rows
+    .map((row, idx) => {
+      const isMe = currentUser && row.user_id === currentUser.id;
+      const name = row.display_name || "Player";
+      const initials = name.slice(0, 1).toUpperCase();
+      const totalPts = Number(row.total_points || 0).toLocaleString();
+      const avgPts = Number(row.avg_score || 0).toLocaleString();
+      const games = Number(row.games_played || 0);
+      const countyTag = row.county ? `Co. ${escapeHtml(row.county)} • ` : "";
+
+      const avatarHtml = row.avatar_url
+        ? `<img src="${escapeHtml(row.avatar_url)}" alt="" class="lb-avatar" referrerpolicy="no-referrer" />`
+        : `<div class="lb-avatar-fallback">${escapeHtml(initials)}</div>`;
+
+      return `
+        <div class="lb-row ${isMe ? "is-me" : ""}">
+          <div class="lb-rank">${idx + 1}</div>
+          <div class="lb-player">
+            ${avatarHtml}
+            <div class="lb-info">
+              <div class="lb-name">${escapeHtml(name)} ${isMe ? "(You)" : ""}</div>
+              <div class="lb-sub">${countyTag}${games} ${games === 1 ? "day" : "days"} • Avg ${avgPts}</div>
+            </div>
+          </div>
+          <div class="lb-score-col">
+            <div class="lb-points">${totalPts}</div>
+            <div class="lb-points-sub">TOTAL PTS</div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// =========================================
+// HOME / STATS / HISTORY DASHBOARD UI
+// =========================================
 
 function refreshDashboardUI() {
   const todayStr = getDublinDateString();
@@ -235,7 +577,7 @@ function refreshDashboardUI() {
               .map(
                 (r, idx) => `
                 <div class="hist-round-row">
-                  <span>${idx + 1}. <strong>${r.name}</strong> (${r.county})</span>
+                  <span>${idx + 1}. <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.county)})</span>
                   <span>${Number(r.distance).toFixed(1)} km • <strong>${Number(r.score).toLocaleString()}</strong></span>
                 </div>
               `
@@ -247,7 +589,7 @@ function refreshDashboardUI() {
           <details class="history-item">
             <summary class="history-summary">
               <div class="history-left">
-                <div class="history-title">Daily #${g.dailyNum} <span class="history-date">${g.date}</span></div>
+                <div class="history-title">Daily #${g.dailyNum} <span class="history-date">${escapeHtml(g.date)}</span></div>
                 <div class="history-rank">${rank}</div>
                 <div class="history-emojis">${emojis}</div>
               </div>
@@ -411,8 +753,12 @@ function refreshDashboardUI() {
     try {
       const user = await syncAllDailyScores(STORAGE_PREFIX);
       if (user) {
+        currentUser = user;
         renderUserPill(authContainer, user);
         refreshDashboardUI();
+        if (currentLbScope !== "global") {
+          refreshLeaderboardView();
+        }
       }
     } catch (err) {
       console.warn("Supabase sync skipped:", err);
@@ -436,7 +782,7 @@ function refreshDashboardUI() {
   setInterval(updateHomeClock, 1000);
 
   const initialHash = window.location.hash.replace("#", "");
-  if (["howto", "stats", "history"].includes(initialHash)) {
+  if (["leaderboard", "howto", "stats", "history"].includes(initialHash)) {
     switchTab(initialHash);
   }
 })();

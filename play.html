@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Play – Ireland Map Guessing Game</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <!-- Floating Glass Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <a href="index.html" class="badge" style="text-decoration: none;" title="Back to Home">ÉIRE</a>
+        <span id="round-indicator">Round 1 / 5</span>
+      </div>
+
+      <div class="target-box">
+        <span class="label">FIND THIS PLACE</span>
+        <div class="road-sign">
+          <span id="town-irish" class="town-irish"></span>
+          <h1 id="town-name">Loading...</h1>
+        </div>
+        <p id="fact-1" class="free-clue">Loading clue...</p>
+        <div id="hint-display" class="hint-stack hidden"></div>
+      </div>
+
+      <div class="score-box">
+        <span class="label">SCORE</span>
+        <span id="total-score">0</span>
+      </div>
+    </header>
+
+    <!-- Full-Screen Map Canvas -->
+    <div id="map"></div>
+
+    <!-- Floating Bottom Controls -->
+    <footer class="controls-bar">
+      <div class="hints-panel">
+        <button class="hint-btn" id="hint-fact2" onclick="useHint(2)">
+          <span class="hint-btn-title">Province Clue</span>
+          <span class="hint-cost">-200</span>
+        </button>
+        <button class="hint-btn" id="hint-fact3" onclick="useHint(3)">
+          <span class="hint-btn-title">County Clue</span>
+          <span class="hint-cost">-500</span>
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="guess-btn" class="primary-btn" disabled onclick="submitGuess()">
+          Click map to drop a pin
+        </button>
+        <button id="next-btn" class="primary-btn hidden" onclick="nextRound()">
+          Next Round &rarr;
+        </button>
+      </div>
+    </footer>
+
+    <!-- Compact Post-Guess Scorecard -->
+    <div id="result-modal" class="result-modal hidden" onclick="handleCardTap()">
+      <span id="result-round-label" class="result-round-label">ROUND 1 OF 5</span>
+
+      <div class="tier-cascade-wrap">
+        <span id="result-tier" class="tier-badge">Spot on!</span>
+        <div id="tier-strike" class="tier-strike"></div>
+      </div>
+
+      <div class="reveal-grid">
+        <div class="score-tile" id="score-tile">
+          <span id="round-score-display" class="tile-score-num">+0</span>
+          <span class="tile-score-label">POINTS</span>
+        </div>
+
+        <div class="fingerpost-wrap">
+          <div class="fingerpost-sign">
+            <span class="sign-chevrons">&laquo;</span>
+            <span id="sign-km" class="sign-km">0 km</span>
+            <div class="sign-town-group">
+              <span id="sign-irish" class="sign-irish"></span>
+              <span id="sign-english" class="sign-english">PLACE</span>
+            </div>
+          </div>
+          <div class="fingerpost-pole"></div>
+        </div>
+      </div>
+
+      <p id="result-details"></p>
+      <span id="skip-hint" class="skip-hint">Tap to skip tally</span>
+    </div>
+
+    <!-- Final 5-Round Scorecard Overlay -->
+    <div id="gameover-modal" class="gameover-modal hidden">
+      <div class="gameover-card">
+        <span class="badge">FINAL SCORE</span>
+        <h2 id="final-score-display">0 / 25,000</h2>
+        <p id="final-rank" class="rank-text">Irish Explorer</p>
+        <div id="round-breakdown" class="round-breakdown"></div>
+        <div class="gameover-actions">
+          <button class="primary-btn" onclick="restartGame()">Play Again</button>
+          <button class="secondary-btn" onclick="shareScore()">Share on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS & Game Logic -->
+  <script src="https://unpkg.com"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

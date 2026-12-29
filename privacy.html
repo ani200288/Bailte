@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — Éire Daily</title>
+  <link rel="stylesheet" href="css/home.css" />
+  <style>
+    .policy-card {
+      background: var(--panel-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      line-height: 1.65;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .policy-card h1 { color: #ffffff; font-size: 1.6rem; margin-bottom: 6px; }
+    .policy-card h2 { color: #34d399; font-size: 1.05rem; margin: 20px 0 8px; }
+    .policy-card ul { padding-left: 20px; margin: 8px 0; }
+    .policy-card li { margin-bottom: 6px; }
+    .policy-card a { color: #34d399; }
+    .policy-meta { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="page-frame" style="grid-template-columns: minmax(0, 720px);">
+    <main class="home-shell">
+      <header class="home-nav">
+        <div class="nav-brand">
+          <a href="index.html" class="badge" style="text-decoration: none;">ÉIRE</a>
+          <span class="nav-sub">Privacy Policy</span>
+        </div>
+        <a href="index.html" class="tab-btn" style="text-decoration: none;">← Back to Game</a>
+      </header>
+
+      <article class="policy-card">
+        <h1>Privacy Policy</h1>
+        <p class="policy-meta">Last updated: December 29, 2026</p>
+
+        <p>
+          Éire Daily ("we", "our", or "us") operates this Irish geography web game. This page explains what data is collected when you play and how it is used.
+        </p>
+
+        <h2>1. Data We Collect</h2>
+        <ul>
+          <li><strong>Guest Play (Browser Storage):</strong> If you play without signing in, your daily scores, round guesses, and streak statistics are stored locally on your device using browser <code>localStorage</code>.</li>
+          <li><strong>Google Sign-In (Optional):</strong> If you choose to sign in with Google, we receive your basic Google profile information (name, email address, and profile avatar) via Supabase Authentication solely to identify your account and sync your daily scores and streaks across devices.</li>
+        </ul>
+
+        <h2>2. Advertising &amp; Cookies</h2>
+        <p>
+          We use Google AdSense to display advertisements. Google and its partners may use cookies or local storage to serve ads based on your prior visits to this or other websites. You can manage or opt out of personalized advertising through <a href="https://google.com" target="_blank" rel="noopener">Google Ads Settings</a>.
+        </p>
+
+        <h2>3. Data Storage &amp; Security</h2>
+        <p>
+          Cloud-synced game scores and account identifiers are securely hosted on Supabase with Row Level Security (RLS) so that only you can read or update your own records. We do not sell, rent, or trade your personal information to third parties.
+        </p>
+
+        <h2>4. Your Rights &amp; Data Deletion</h2>
+        <p>
+          Under GDPR and applicable data protection laws, you may request access to or deletion of your account and cloud score history at any time by emailing <a href="mailto:[Your Contact Email]">[Your Contact Email]</a>. You can clear local guest data anytime via your browser settings.
+        </p>
+
+        <h2>5. Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy, contact us at <a href="mailto:[Your Contact Email]">[Your Contact Email]</a>.
+        </p>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -28,6 +28,7 @@
           <h1 id="town-name">GALWAY</h1>
         </div>
         <p id="fact-1" class="free-clue">Loading first fact...</p>
+        <div id="hint-display" class="hint-stack hidden"></div>
       </div>
 
       <div class="score-box">
@@ -43,14 +44,14 @@
     <footer class="controls-bar">
       <div class="hints-panel">
         <button class="hint-btn" id="hint-fact2" onclick="useHint(2)">
-          Fact 2 (-200)
+          <span class="hint-btn-title">Clue 2</span>
+          <span class="hint-cost">-200</span>
         </button>
-        <button class="hint-btn" id="hint-fact3" onclick="useHint(3)">
-          Fact 3 (-500)
+        <button class="hint-btn hint-btn-major" id="hint-fact3" onclick="useHint(3)">
+          <span class="hint-btn-title">County Clue</span>
+          <span class="hint-cost">-500</span>
         </button>
       </div>
-
-      <div id="hint-display" class="hint-display hidden"></div>
 
       <div class="action-panel">
         <button id="guess-btn" class="primary-btn" disabled onclick="submitGuess()">

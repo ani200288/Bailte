@@ -17,7 +17,7 @@
     <header class="top-bar">
       <div class="brand">
         <a href="index.html" class="badge" style="text-decoration: none;" title="Back to Home">ÉIRE</a>
-        <span id="round-indicator">Round 1 / 5</span>
+        <span id="round-indicator">#1 • Round 1 / 5</span>
       </div>
 
       <div class="target-box">
@@ -96,22 +96,26 @@
       </span>
     </div>
 
-    <!-- Final Game Scorecard Modal -->
+    <!-- Daily Challenge Complete Scorecard Modal -->
     <div id="gameover-modal" class="gameover-modal hidden">
       <div class="gameover-card">
-        <span class="badge">GAME COMPLETE</span>
+        <span class="badge">DAILY CHALLENGE COMPLETE</span>
         <h2 id="final-score-display">0 / 10,000</h2>
         <p id="final-rank-text" class="rank-text">Townland Explorer</p>
 
         <div id="round-breakdown" class="round-breakdown"></div>
 
         <div class="gameover-actions">
+          <div style="text-align:center; padding:8px 12px; border-radius:12px; background:rgba(30,41,59,0.75); border:1px solid rgba(255,255,255,0.1); margin-bottom:4px;">
+            <span style="display:block; font-size:0.65rem; font-weight:800; letter-spacing:1.5px; color:#94a3b8;">NEXT DAILY CHALLENGE IN</span>
+            <span id="midnight-countdown" style="font-size:1.25rem; font-weight:800; color:#34d399; font-variant-numeric:tabular-nums;">--:--:--</span>
+          </div>
           <button id="share-btn" class="primary-btn" onclick="shareResults()">
             Copy Score for WhatsApp
           </button>
-          <button class="secondary-btn" onclick="startNewGame()">
-            Play Again ↻
-          </button>
+          <a href="index.html" class="secondary-btn" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+            Back to Home
+          </a>
         </div>
       </div>
     </div>

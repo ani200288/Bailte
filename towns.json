@@ -12,6 +12,19 @@
       "Straddles the mouth of the River Liffey where it meets the Irish Sea, located in Co. Dublin."
     ]
   },
+    {
+    "city": "Kanturk",
+    "irish": "Ceann Toirc",
+    "lat": 52.1767,
+    "lng": -8.9022,
+    "admin_name": "Cork",
+    "population": 2583,
+    "facts": [
+      "Famous for its massive unfinished 17th-century MacDonagh MacCarthy fortified castle and its Irish name meaning 'Boar's Head'.",
+      "Sits at the confluence of the Allow and Dallow rivers in the Duhallow region, located in Munster.",
+      "Lies north of Millstreet and west of Mallow, located in Co. Cork."
+    ]
+  },
   {
     "city": "Finglas",
     "irish": "Fionnghlas",

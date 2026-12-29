@@ -14,7 +14,7 @@
         <span class="badge">ÉIRE</span>
         <span class="nav-sub" id="daily-badge-label">Daily #1 • 32 Counties</span>
       </div>
-      <a href="#how-to-play" class="nav-link">How to Play</a>
+      <a href="#how-to-play" class="nav-link" style="white-space: nowrap;">How to Play</a>
     </header>
 
     <!-- Hero Section -->
@@ -42,12 +42,12 @@
           <span class="stat-label">Day Streak</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-num">5</span>
-          <span class="stat-label">Daily Rounds</span>
+          <span class="stat-num" id="home-played-num">0</span>
+          <span class="stat-label">Played</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-num">10,000</span>
-          <span class="stat-label">Max Score</span>
+          <span class="stat-num" id="home-best-num">—</span>
+          <span class="stat-label">Best Score</span>
         </div>
       </div>
     </section>
@@ -119,6 +119,8 @@
       const heroBtn = document.getElementById("hero-play-btn");
       const footerBtn = document.getElementById("footer-play-btn");
       const streakEl = document.getElementById("home-streak-num");
+      const playedEl = document.getElementById("home-played-num");
+      const bestEl = document.getElementById("home-best-num");
 
       if (badgeLabel) badgeLabel.textContent = `Daily #${dailyNum} • 32 Counties`;
       if (heroBtn) heroBtn.textContent = `Play Daily #${dailyNum}`;
@@ -126,11 +128,18 @@
 
       try {
         const stats = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}stats`) || "null");
-        if (stats && streakEl) {
-          streakEl.textContent = `${stats.streak || 0}🔥`;
-        }
-
         const savedToday = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}state_${todayStr}`) || "null");
+
+        const streak = stats ? (stats.streak || 0) : 0;
+        const played = stats ? (stats.played || 0) : 0;
+        const storedBest = stats ? (stats.bestScore || 0) : 0;
+        const todayScore = (savedToday && savedToday.completed) ? (savedToday.totalScore || 0) : 0;
+        const bestScore = Math.max(storedBest, todayScore);
+
+        if (streakEl) streakEl.textContent = `${streak}🔥`;
+        if (playedEl) playedEl.textContent = played.toLocaleString();
+        if (bestEl) bestEl.textContent = bestScore > 0 ? bestScore.toLocaleString() : "—";
+
         if (savedToday) {
           if (savedToday.completed) {
             const label = `View Today's Score (${savedToday.totalScore.toLocaleString()}) ✓`;

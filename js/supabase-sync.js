@@ -1,7 +1,9 @@
 const SUPABASE_URL = "https://pywuywhhwoybldmnofab.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Z4XL4J1qzNTDQwjlCaUVbw_12nfhowW";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase 
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 const IRISH_COUNTIES = [
   "Antrim", "Armagh", "Carlow", "Cavan", "Clare", "Cork", "Derry", "Donegal",

@@ -862,7 +862,7 @@ function shareResults() {
     .join("");
 
   const homeUrl = window.location.href.replace(/play\.html.*$/i, "index.html");
-  const shareText = `Éire Daily #${TODAY_NUM} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+  const shareText = `ÉirePin #${dailyNum} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";

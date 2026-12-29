@@ -18,7 +18,7 @@
     </aside>
 
     <main class="home-shell">
-      <!-- Top Pill Navigation (All 4 Views Unified + Google Auth) -->
+      <!-- Top Pill Navigation (All 5 Views Unified + Google Auth) -->
       <header class="home-nav">
         <div class="nav-brand">
           <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">ÉIRE</span>
@@ -27,6 +27,7 @@
 
         <nav class="nav-tabs" aria-label="Main Navigation">
           <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+          <button class="tab-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
           <button class="tab-btn" data-tab="howto" onclick="switchTab('howto')">How to Play</button>
           <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
           <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
@@ -76,7 +77,49 @@
         </section>
       </div>
 
-      <!-- TAB 2: HOW TO PLAY -->
+      <!-- TAB 2: LEADERBOARD (GLOBAL / PRIVATE / COUNTY) -->
+      <div id="tab-leaderboard" class="tab-panel hidden">
+        <section class="leaderboard-card">
+          <div class="section-header">
+            <span class="section-kicker">RANKINGS &amp; LEAGUES</span>
+            <h2>Leaderboard</h2>
+          </div>
+
+          <!-- Scope Sub-Tabs: Global | Private | County -->
+          <div class="lb-scope-tabs" role="tablist" aria-label="Leaderboard Scope">
+            <button class="lb-scope-btn active" data-scope="global" onclick="setLeaderboardScope('global')">
+              Global
+            </button>
+            <button class="lb-scope-btn" data-scope="private" onclick="setLeaderboardScope('private')">
+              Private
+            </button>
+            <button class="lb-scope-btn" data-scope="county" onclick="setLeaderboardScope('county')">
+              County
+            </button>
+          </div>
+
+          <!-- Timeframe Filter: Daily | Weekly | Monthly -->
+          <div class="lb-period-tabs" role="tablist" aria-label="Leaderboard Timeframe">
+            <button class="lb-period-btn active" data-period="daily" onclick="setLeaderboardPeriod('daily')">
+              Daily
+            </button>
+            <button class="lb-period-btn" data-period="weekly" onclick="setLeaderboardPeriod('weekly')">
+              Weekly
+            </button>
+            <button class="lb-period-btn" data-period="monthly" onclick="setLeaderboardPeriod('monthly')">
+              Monthly
+            </button>
+          </div>
+
+          <!-- Context Panel for Private Leagues or 32-County Team Selection -->
+          <div id="lb-context-box" class="lb-context-box hidden"></div>
+
+          <!-- Ranked Rows Container -->
+          <div id="lb-list" class="lb-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: HOW TO PLAY -->
       <div id="tab-howto" class="tab-panel hidden">
         <section class="howto-card">
           <div class="section-header">
@@ -124,7 +167,7 @@
         </section>
       </div>
 
-      <!-- TAB 3: STATISTICS -->
+      <!-- TAB 4: STATISTICS -->
       <div id="tab-stats" class="tab-panel hidden">
         <section class="stats-card">
           <div class="section-header">
@@ -176,7 +219,7 @@
         </section>
       </div>
 
-      <!-- TAB 4: GAME HISTORY -->
+      <!-- TAB 5: GAME HISTORY -->
       <div id="tab-history" class="tab-panel hidden">
         <section class="history-card">
           <div class="section-header">
@@ -207,7 +250,7 @@
   </div>
 
   <!-- Supabase JS SDK + Sync + Home Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
   <script src="js/supabase-sync.js"></script>
   <script src="js/home.js"></script>
 </body>

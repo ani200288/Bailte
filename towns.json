@@ -13,6 +13,201 @@
     ]
   },
   {
+    "city": "Lanesborough",
+    "irish": "Béal Átha Liag",
+    "lat": 53.6714,
+    "lng": -7.9919,
+    "admin_name": "Longford",
+    "population": 1454,
+    "facts": [
+      "Sits where the River Shannon enters the northern end of Lough Ree, connected by bridge to Ballyleague across the water.",
+      "Historically powered by a peat-fired power station and popular for coarse angling, located in Leinster.",
+      "Lies on the western border with Roscommon south-west of the county town, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Drumlish",
+    "irish": "Droim Lis",
+    "lat": 53.8167,
+    "lng": -7.7333,
+    "admin_name": "Longford",
+    "population": 1037,
+    "facts": [
+      "Famous for hosting the annual Marquee in Drumlish music festival and home to St. Vincent's and Fr. Manning Gaels GAA.",
+      "A drumlin-country village along the R198 road north of the county town, located in Leinster.",
+      "Lies in the north-west of its county near the Leitrim border, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Newtownforbes",
+    "irish": "An Lios Breac",
+    "lat": 53.7667,
+    "lng": -7.8444,
+    "admin_name": "Longford",
+    "population": 863,
+    "facts": [
+      "Anchored by Castleforbes, the historic wooded estate of the Earls of Granard overlooking the River Shannon.",
+      "Home to Clonguish GAA club along the N4 route north-west of the county town, located in Leinster.",
+      "Lies between Longford town and Roosky in the west of its county, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Keenagh",
+    "irish": "Caonach",
+    "lat": 53.6219,
+    "lng": -7.7689,
+    "admin_name": "Longford",
+    "population": 635,
+    "facts": [
+      "Sits right beside the ancient Iron Age Corlea Trackway bog road (built in 148 BC) and the Royal Canal.",
+      "Home to Kenagh GAA club between Ballymahon and the county town, located in Leinster.",
+      "Lies in the southern plains of its county, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Ardagh",
+    "irish": "Ardach",
+    "lat": 53.6667,
+    "lng": -7.6944,
+    "admin_name": "Longford",
+    "population": 354,
+    "facts": [
+      "Famous for its 19th-century Swiss-style estate cottages, St. Mel's early Christian cathedral ruins, and tidy-town awards.",
+      "Inspired Oliver Goldsmith's play 'She Stoops to Conquer' near Edgeworthstown, located in Leinster.",
+      "Lies south-east of the county town in the heart of its county, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Abbeylara",
+    "irish": "Mainistir Leathrátha",
+    "lat": 53.7689,
+    "lng": -7.4542,
+    "admin_name": "Longford",
+    "population": 318,
+    "facts": [
+      "Built around the ruins of a 13th-century Cistercian abbey nestled between Lough Kinale and Lough Derragh.",
+      "Home to Abbeylara GAA club just south-east of Granard, located in Leinster.",
+      "Lies in the north-east corner of its county near the Cavan and Westmeath borders, located in Co. Longford."
+    ]
+  },
+  {
+    "city": "Carlingford",
+    "irish": "Cairlinn",
+    "lat": 54.0414,
+    "lng": -6.1869,
+    "admin_name": "Louth",
+    "population": 1599,
+    "facts": [
+      "A medieval walled harbour town dominated by King John's Castle, the Taaffe's Castle tower house, and Cooley Peninsula oysters.",
+      "Overlooks a scenic sea lough at the foot of Slieve Foye, located in Leinster.",
+      "Sits on the north-eastern coast of Ireland's smallest county, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Dunleer",
+    "irish": "Dún Léire",
+    "lat": 53.8319,
+    "lng": -6.3944,
+    "admin_name": "Louth",
+    "population": 2075,
+    "facts": [
+      "Once a parliamentary borough and home to Lann Léire GAA club along the White River.",
+      "A historic market town sitting right beside the M1 motorway between Drogheda and Dundalk, located in Leinster.",
+      "Lies in the central plains of its county, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Blackrock",
+    "irish": "Na Creagacha Dubha",
+    "lat": 53.9647,
+    "lng": -6.3653,
+    "admin_name": "Louth",
+    "population": 3129,
+    "facts": [
+      "A popular seaside promenade village overlooking a wide tidal bay toward the Cooley Mountains—not to be confused with its Dublin namesake!",
+      "Home to Geraldines GAA club just south of Dundalk, located in Leinster.",
+      "Sits along the east coast in the northern half of its county, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Castlebellingham",
+    "irish": "Baile an Ghearlánaigh",
+    "lat": 53.8989,
+    "lng": -6.3894,
+    "admin_name": "Louth",
+    "population": 1126,
+    "facts": [
+      "Historically famous for its Bellingham Ale brewery and stately castle demesne along the River Glyde.",
+      "Home to O'Connells GAA club just inland from Annagassan, located in Leinster.",
+      "Lies between Dunleer and Dundalk near the east coast, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Omeath",
+    "irish": "Ó Méith",
+    "lat": 54.0889,
+    "lng": -6.2569,
+    "admin_name": "Louth",
+    "population": 602,
+    "facts": [
+      "Historically one of the last Irish-speaking Gaeltacht communities on the east coast, facing Warrenpoint across the water.",
+      "Sits along the northern shore of the Cooley Peninsula overlooking Carlingford Lough, located in Leinster.",
+      "Anchors the far north-eastern tip of its county near the Down border, located in Co. Louth."
+    ]
+  },
+  {
+    "city": "Claremorris",
+    "irish": "Clár Chlainne Mhuiris",
+    "lat": 53.7208,
+    "lng": -8.9986,
+    "admin_name": "Mayo",
+    "population": 3857,
+    "facts": [
+      "A major western railway junction and birthplace of 19th-century Irish nationalist and journalist John Blake Dillon.",
+      "Home to Claremorris GAA club and McMahon Park lake, located in Connacht.",
+      "Lies in the south-east of its county along the N17 route, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Knock",
+    "irish": "An Cnoc",
+    "lat": 53.7928,
+    "lng": -8.9181,
+    "admin_name": "Mayo",
+    "population": 1168,
+    "facts": [
+      "World-famous Catholic pilgrimage shrine following an 1879 apparition, served by its own nearby international airport.",
+      "Visited by Pope John Paul II in 1979 and Pope Francis in 2018, located in Connacht.",
+      "Lies north-east of Claremorris in the east of its county, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Crossmolina",
+    "irish": "Crois Uí Mhaoilíona",
+    "lat": 54.1011,
+    "lng": -9.3175,
+    "admin_name": "Mayo",
+    "population": 1143,
+    "facts": [
+      "Sits on the River Deel near the northern shore of Lough Conn at the foot of Nephin mountain.",
+      "Home to Crossmolina Deel Rovers GAA, former All-Ireland club football champions, located in Connacht.",
+      "Lies west of Ballina in the north of its county, located in Co. Mayo."
+    ]
+  },
+  {
+    "city": "Ballina",
+    "irish": "Béal an Átha",
+    "lat": 54.1139,
+    "lng": -9.1561,
+    "admin_name": "Mayo",
+    "population": 10556,
+    "facts": [
+      "Famous as the 'Salmon Capital of Ireland' on the River Moy and visited in 2023 by ancestral son US President Joe Biden.",
+      "Dominated by St. Muredach's Cathedral near the southern tip of Killala Bay, located in Connacht.",
+      "The largest town in the northern half of its county near the Sligo border, located in Co. Mayo."
+    ]
+  }
+  {
     "city": "Abbeyleix",
     "irish": "Mainistir Laoise",
     "lat": 52.9136,

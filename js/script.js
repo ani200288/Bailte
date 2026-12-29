@@ -868,3 +868,270 @@ function shareResults() {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";
   });
 }
+let isGeneratingEndCard = false;
+
+function drawCardRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+async function shareEndGameScoreImage(btnEl) {
+  if (isGeneratingEndCard) return;
+
+  const todayStr = typeof getDublinDateString === "function"
+    ? getDublinDateString()
+    : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Dublin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+  let savedGame = null;
+  try {
+    savedGame = JSON.parse(localStorage.getItem(`eire_daily_state_${todayStr}`) || "null");
+  } catch (e) {}
+
+  const rounds = savedGame?.roundHistory || (typeof roundHistory !== "undefined" ? roundHistory : []);
+  const finalScore = savedGame?.totalScore ?? (typeof totalScore !== "undefined" ? totalScore : 0);
+  const dailyNum = savedGame?.dailyNum || (typeof dailyNumber !== "undefined" ? dailyNumber : 1);
+
+  if (!rounds || rounds.length === 0) return;
+
+  isGeneratingEndCard = true;
+  const prevLabel = btnEl ? btnEl.textContent : "";
+  if (btnEl) btnEl.textContent = "Generating...";
+
+  try {
+    const W = 720;
+    const H = 880;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Deep Ocean Gradient Background
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#162436");
+    bgGrad.addColorStop(1, "#090f17");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.05)";
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < W; gx += 45) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 0; gy < H; gy += 45) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // 2. Outer Glass Card Frame
+    drawCardRoundedRect(ctx, 32, 32, W - 64, H - 64, 28);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 3. Centered Irish Road-Sign Badge + Gold Map-Pin Emblem
+    drawCardRoundedRect(ctx, 200, 60, 320, 68, 15);
+    const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
+    signGrad.addColorStop(0, "#059669");
+    signGrad.addColorStop(1, "#064e3b");
+    ctx.fillStyle = signGrad;
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
+    const logoText = "ÉIREPIN";
+    const textW = ctx.measureText(logoText).width;
+    const pinW = 22;
+    const gap = 12;
+    const totalGroupW = pinW + gap + textW;
+    const groupStartX = (W - totalGroupW) / 2;
+
+    const pinX = groupStartX + pinW / 2;
+    const pinY = 89;
+    ctx.save();
+    ctx.fillStyle = "#fbbf24";
+    ctx.strokeStyle = "#090f17";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 11, Math.PI * 0.85, Math.PI * 0.15, false);
+    ctx.lineTo(pinX, pinY + 21);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#064e3b";
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "left";
+    ctx.fillText(logoText, groupStartX + pinW + gap, 105);
+
+    // Daily Number & Date Subtitle
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(`Daily #${dailyNum}  •  ${todayStr}`, W / 2, 162);
+
+    // 4. Total Score & Rank Hero
+    ctx.fillStyle = "#34d399";
+    ctx.font = "900 74px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(Number(finalScore).toLocaleString(), W / 2, 246);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText("OUT OF 10,000 POINTS", W / 2, 276);
+
+    let rankTitle = "Lost in the Bog";
+    if (finalScore >= 9200) rankTitle = "Taoiseach of Townlands";
+    else if (finalScore >= 7500) rankTitle = "True Gael Navigator";
+    else if (finalScore >= 5500) rankTitle = "Cross-Country Regular";
+    else if (finalScore >= 3000) rankTitle = "Sunday Driver";
+
+    drawCardRoundedRect(ctx, 180, 296, 360, 42, 21);
+    ctx.fillStyle = "rgba(251, 191, 36, 0.15)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(rankTitle, W / 2, 324);
+
+    // 5. Round-by-Round Places, Distance Off & Points
+    let totalKm = 0;
+    rounds.forEach((r, idx) => {
+      const rowY = 366 + idx * 80;
+      const score = Number(r.score) || 0;
+      const dist = Number(r.distance) || 0;
+      totalKm += dist;
+
+      let badgeColor = "#ef4444";
+      if (score >= 1750) badgeColor = "#10b981";
+      else if (score >= 1200) badgeColor = "#eab308";
+      else if (score >= 600) badgeColor = "#f97316";
+
+      drawCardRoundedRect(ctx, 60, rowY, W - 120, 68, 14);
+      ctx.fillStyle = "rgba(30, 41, 59, 0.76)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      drawCardRoundedRect(ctx, 76, rowY + 16, 36, 36, 9);
+      ctx.fillStyle = badgeColor;
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#090f17";
+      ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(`${idx + 1}`, 94, rowY + 40);
+
+      const rawPlace = String(r.name || `Round ${idx + 1}`);
+      const placeName = rawPlace.length > 26 ? `${rawPlace.slice(0, 24)}…` : rawPlace;
+      const countyLabel = r.county ? `Co. ${r.county}` : "";
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(placeName, 126, rowY + 32);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(countyLabel, 126, rowY + 53);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#34d399";
+      ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(`${score.toLocaleString()} pts`, W - 78, rowY + 32);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(`${dist.toFixed(1)} km off`, W - 78, rowY + 53);
+    });
+
+    // 6. Footer Summary
+    const avgKm = rounds.length > 0 ? (totalKm / rounds.length).toFixed(1) : "0.0";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(`Total Error: ${totalKm.toFixed(1)} km  •  Avg: ${avgKm} km / round`, W / 2, 796);
+
+    ctx.fillStyle = "#34d399";
+    ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText("Play today's challenge at ÉirePin", W / 2, 826);
+
+    // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) return;
+
+    const fileName = `eirepin-daily-${dailyNum}.png`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile && navigator.canShare) {
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `ÉirePin Daily #${dailyNum}`,
+            text: `ÉirePin #${dailyNum} — ${Number(finalScore).toLocaleString()}/10,000`
+          });
+        } catch (err) {}
+        return;
+      }
+    }
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob })
+        ]);
+        if (btnEl) {
+          btnEl.textContent = "Image Copied! (Paste Anywhere)";
+          setTimeout(() => {
+            btnEl.textContent = prevLabel;
+          }, 2400);
+        }
+        return;
+      } catch (clipErr) {}
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    if (btnEl) {
+      btnEl.textContent = "Image Saved!";
+      setTimeout(() => {
+        btnEl.textContent = prevLabel;
+      }, 2000);
+    }
+  } finally {
+    if (btnEl && btnEl.textContent === "Generating...") {
+      btnEl.textContent = prevLabel;
+    }
+    setTimeout(() => {
+      isGeneratingEndCard = false;
+    }, 600);
+  }
+}

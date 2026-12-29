@@ -7,6 +7,8 @@ let currentLbPeriod = "daily";   // 'daily' | 'weekly' | 'monthly'
 let userGroups = [];
 let selectedGroupId = localStorage.getItem(`${STORAGE_PREFIX}selected_group`) || "";
 let isEditingCounty = false;
+let isEditingName = false;
+
 const COUNTY_THEMES = {
   Antrim:    { code: "ANT", p: "#facc15", s: "#ffffff", style: "split" },
   Armagh:    { code: "ARM", p: "#f97316", s: "#ffffff", style: "split" },
@@ -91,7 +93,6 @@ function renderCountyCrestSvg(county) {
   `;
 }
 
-
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Dublin",
@@ -159,6 +160,7 @@ function switchTab(tabName) {
   }
   if (tabName === "leaderboard") {
     isEditingCounty = false;
+    isEditingName = false;
     refreshLeaderboardView();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -243,12 +245,14 @@ function renderUserPill(container, user) {
 }
 
 // =========================================
-// LEADERBOARD & PROFILE UI LOGIC
+// LEADERBOARD, PROFILE & MODAL UI LOGIC
 // =========================================
 
 function setLeaderboardScope(scope) {
+function setLeaderboardScope(scope) {
   currentLbScope = scope;
   isEditingCounty = false;
+  isEditingName = false;
   document.querySelectorAll(".lb-scope-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.scope === scope);
   });
@@ -269,6 +273,35 @@ function onPrivateGroupSelectChange(groupId) {
   refreshLeaderboardView();
 }
 
+function toggleEditName(showInput) {
+  isEditingName = showInput;
+  renderLeaderboardContextBox();
+}
+
+function openLeagueModal(defaultTab = "create") {
+  const modal = document.getElementById("league-modal");
+  const statusEl = document.getElementById("league-modal-status");
+  if (!modal) return;
+  if (statusEl) statusEl.textContent = "";
+  switchLeagueModalTab(defaultTab);
+  modal.classList.remove("hidden");
+}
+
+function closeLeagueModal() {
+  const modal = document.getElementById("league-modal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function switchLeagueModalTab(tab) {
+  document.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mtab === tab);
+  });
+  const createPane = document.getElementById("league-modal-create");
+  const joinPane = document.getElementById("league-modal-join");
+  if (createPane) createPane.classList.toggle("hidden", tab !== "create");
+  if (joinPane) joinPane.classList.toggle("hidden", tab !== "join");
+}
+
 async function handleSaveDisplayName() {
   const input = document.getElementById("lb-display-name-input");
   const statusEl = document.getElementById("lb-context-status");
@@ -281,6 +314,7 @@ async function handleSaveDisplayName() {
     return;
   }
 
+  isEditingName = false;
   const authContainer = document.getElementById("auth-controls");
   if (authContainer && currentUser) {
     renderUserPill(authContainer, currentUser);
@@ -290,9 +324,10 @@ async function handleSaveDisplayName() {
 
 async function handleCreateGroup() {
   const input = document.getElementById("lb-new-group-name");
-  const statusEl = document.getElementById("lb-context-status");
+  const statusEl = document.getElementById("league-modal-status");
   if (!input || typeof createPrivateGroup !== "function") return;
 
+  if (statusEl) statusEl.textContent = "Creating league...";
   const { group, error } = await createPrivateGroup(input.value);
   if (error) {
     if (statusEl) statusEl.textContent = error;
@@ -302,14 +337,16 @@ async function handleCreateGroup() {
   input.value = "";
   selectedGroupId = group.id;
   localStorage.setItem(`${STORAGE_PREFIX}selected_group`, group.id);
+  closeLeagueModal();
   await refreshLeaderboardView();
 }
 
 async function handleJoinGroup() {
   const input = document.getElementById("lb-join-code-input");
-  const statusEl = document.getElementById("lb-context-status");
+  const statusEl = document.getElementById("league-modal-status");
   if (!input || typeof joinPrivateGroupByCode !== "function") return;
 
+  if (statusEl) statusEl.textContent = "Joining league...";
   const { group, error } = await joinPrivateGroupByCode(input.value);
   if (error) {
     if (statusEl) statusEl.textContent = error;
@@ -319,6 +356,7 @@ async function handleJoinGroup() {
   input.value = "";
   selectedGroupId = group.id;
   localStorage.setItem(`${STORAGE_PREFIX}selected_group`, group.id);
+  closeLeagueModal();
   await refreshLeaderboardView();
 }
 
@@ -379,10 +417,10 @@ async function renderLeaderboardContextBox() {
   if (!currentUser) {
     const msg =
       currentLbScope === "private"
-        ? "Sign in with Google to set your player name and create/join private leagues."
+        ? "Sign in with Google to create or join a private league."
         : currentLbScope === "county"
-        ? "Sign in with Google to pick your Home County team before competing."
-        : "Sign in with Google to choose your custom player name and appear on the leaderboard.";
+        ? "Sign in with Google to pick your Home County team."
+        : "Sign in with Google to set your player name and join the leaderboard.";
     box.innerHTML = `
       <div class="lb-context-row" style="justify-content: space-between;">
         <span style="font-size: 0.84rem; color: #cbd5e1;">${msg}</span>
@@ -393,17 +431,24 @@ async function renderLeaderboardContextBox() {
   }
 
   const currentName = getEffectivePlayerName(currentUser);
-  const nameEditorHtml = `
-    <div class="lb-context-row">
-      <span style="font-size: 0.82rem; font-weight: 700; color: #94a3b8; white-space: nowrap;">Player Name:</span>
-      <input id="lb-display-name-input" class="lb-input" type="text" maxlength="24" value="${escapeHtml(currentName)}" placeholder="Choose your leaderboard name" />
-      <button class="secondary-btn lb-small-btn" onclick="handleSaveDisplayName()">Save Name</button>
-    </div>
-  `;
+  const nameBarHtml = isEditingName
+    ? `
+      <div class="lb-context-row">
+        <input id="lb-display-name-input" class="lb-input" type="text" maxlength="24" value="${escapeHtml(currentName)}" placeholder="Enter player name" />
+        <button class="play-btn lb-small-btn" onclick="handleSaveDisplayName()">Save</button>
+        <button class="secondary-btn lb-small-btn" onclick="toggleEditName(false)">Cancel</button>
+      </div>
+    `
+    : `
+      <div class="lb-context-row" style="justify-content: space-between;">
+        <span style="font-size: 0.84rem; color: #cbd5e1;">Playing as <strong style="color: #ffffff;">${escapeHtml(currentName)}</strong></span>
+        <button class="secondary-btn lb-small-btn" onclick="toggleEditName(true)">Edit Name</button>
+      </div>
+    `;
 
   if (currentLbScope === "global") {
     box.innerHTML = `
-      ${nameEditorHtml}
+      ${nameBarHtml}
       <div id="lb-context-status" class="lb-status-msg"></div>
     `;
     return;
@@ -417,50 +462,44 @@ async function renderLeaderboardContextBox() {
     }
 
     const activeGroup = userGroups.find((g) => g.id === selectedGroupId) || null;
-    const selectorHtml =
-      userGroups.length > 0
-        ? `
-          <div class="lb-context-row">
-            <select class="lb-select" aria-label="Select Private League" onchange="onPrivateGroupSelectChange(this.value)">
-              ${userGroups
-                .map(
-                  (g) =>
-                    `<option value="${escapeHtml(g.id)}" ${g.id === selectedGroupId ? "selected" : ""}>${escapeHtml(g.name)}</option>`
-                )
-                .join("")}
-            </select>
-            ${
-              activeGroup
-                ? `<button class="secondary-btn lb-small-btn" onclick="handleLeaveGroup('${escapeHtml(activeGroup.id)}')">Leave</button>`
-                : ""
-            }
-          </div>
-        `
-        : "";
 
-    const inviteHtml = activeGroup
-      ? `
-        <div class="lb-invite-strip">
-          <span>Invite Code: <span class="lb-code-badge">${escapeHtml(activeGroup.invite_code)}</span></span>
+    if (!activeGroup) {
+      box.innerHTML = `
+        ${nameBarHtml}
+        <div class="lb-context-row" style="justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
+          <span style="font-size: 0.84rem; color: #cbd5e1;">No private league yet.</span>
+          <div style="display: flex; gap: 8px;">
+            <button class="play-btn lb-small-btn" onclick="openLeagueModal('create')">+ Create League</button>
+            <button class="secondary-btn lb-small-btn" onclick="openLeagueModal('join')">Join Code</button>
+          </div>
+        </div>
+        <div id="lb-context-status" class="lb-status-msg"></div>
+      `;
+      return;
+    }
+
+    box.innerHTML = `
+      ${nameBarHtml}
+      <div class="lb-context-row" style="padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <select class="lb-select" aria-label="Select Private League" onchange="onPrivateGroupSelectChange(this.value)">
+          ${userGroups
+            .map(
+              (g) =>
+                `<option value="${escapeHtml(g.id)}" ${g.id === selectedGroupId ? "selected" : ""}>${escapeHtml(g.name)}</option>`
+            )
+            .join("")}
+        </select>
+        <button class="play-btn lb-small-btn" onclick="openLeagueModal('create')">+ New / Join</button>
+      </div>
+      <div class="lb-invite-strip">
+        <span>Code: <span class="lb-code-badge">${escapeHtml(activeGroup.invite_code)}</span></span>
+        <div style="display: flex; gap: 8px;">
           <button class="secondary-btn lb-small-btn" onclick="copyGroupInvite('${escapeHtml(activeGroup.name)}', '${escapeHtml(activeGroup.invite_code)}', this)">
             Copy Invite
           </button>
+          <button class="secondary-btn lb-small-btn" onclick="handleLeaveGroup('${escapeHtml(activeGroup.id)}')">Leave</button>
         </div>
-      `
-      : "";
-
-    box.innerHTML = `
-      ${nameEditorHtml}
-      ${selectorHtml}
-      <div class="lb-context-row">
-        <input id="lb-new-group-name" class="lb-input" type="text" maxlength="32" placeholder="New group name (e.g. Murphy Family)" />
-        <button class="play-btn lb-small-btn" onclick="handleCreateGroup()">Create</button>
       </div>
-      <div class="lb-context-row">
-        <input id="lb-join-code-input" class="lb-input" type="text" maxlength="8" placeholder="Enter 6-char invite code" style="text-transform: uppercase;" />
-        <button class="secondary-btn lb-small-btn" onclick="handleJoinGroup()">Join</button>
-      </div>
-      ${inviteHtml}
       <div id="lb-context-status" class="lb-status-msg"></div>
     `;
     return;
@@ -474,7 +513,7 @@ async function renderLeaderboardContextBox() {
       box.innerHTML = `
         <div class="lb-context-row" style="justify-content: space-between;">
           <span style="font-size: 0.88rem; font-weight: 700; color: #34d399;">
-            🛡️ Representing Co. ${escapeHtml(myCounty)}
+            Representing Co. ${escapeHtml(myCounty)}
           </span>
           <button class="secondary-btn lb-small-btn" onclick="toggleEditCounty(true)">Change County</button>
         </div>
@@ -521,7 +560,6 @@ async function refreshLeaderboardView() {
         ? await fetchCountyLeaderboard(currentLbPeriod, todayStr)
         : [];
 
-    // Merge active county rows with all 32 counties so every county appears in the table
     const statsByCounty = {};
     (apiRows || []).forEach((r) => {
       statsByCounty[r.county] = r;
@@ -573,11 +611,10 @@ async function refreshLeaderboardView() {
     return;
   }
 
-  // Global or Private League
   if (currentLbScope === "private" && (!currentUser || !selectedGroupId)) {
     listEl.innerHTML = `
       <div class="empty-history">
-        <p>${currentUser ? "Create a private group or join with an invite code above." : "Sign in above to view your private groups."}</p>
+        <p>${currentUser ? "Click + Create League or Join Code above to get started." : "Sign in above to view your private leagues."}</p>
       </div>
     `;
     return;

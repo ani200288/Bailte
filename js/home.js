@@ -258,7 +258,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 3. Authentic Irish Road-Sign Badge with Gold Pin Logo
+        // 3. Authentic Irish Road-Sign Badge with Centered Gold Pin + ÉIREPIN Logo
     drawRoundedRect(ctx, 200, 60, 320, 68, 15);
     const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
     signGrad.addColorStop(0, "#059669");
@@ -269,8 +269,16 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Draw Gold Map-Pin Emblem inside the Road Sign (Left of ÉIREPIN)
-    const pinX = 258;
+    ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
+    const logoText = "ÉIREPIN";
+    const textW = ctx.measureText(logoText).width;
+    const pinW = 22;
+    const gap = 12;
+    const totalGroupW = pinW + gap + textW;
+    const groupStartX = (W - totalGroupW) / 2;
+
+    // Centered Gold Map-Pin Emblem
+    const pinX = groupStartX + pinW / 2;
     const pinY = 89;
     ctx.save();
     ctx.fillStyle = "#fbbf24";
@@ -289,11 +297,11 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.fill();
     ctx.restore();
 
-    // ÉIREPIN Logo Text
+    // Centered ÉIREPIN Text
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("ÉIREPIN", 282, 105);
+    ctx.fillText(logoText, groupStartX + pinW + gap, 105);
+
 
     // Daily Number & Date Subtitle
     ctx.textAlign = "center";

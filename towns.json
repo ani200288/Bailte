@@ -13,6 +13,266 @@
     ]
   },
   {
+    "city": "Virginia",
+    "irish": "Achadh an Iúir",
+    "lat": 53.8333,
+    "lng": -7.0833,
+    "admin_name": "Cavan",
+    "population": 3211,
+    "facts": [
+      "Founded during the Plantation of Ulster and named after Queen Elizabeth I, the 'Virgin Queen'.",
+      "Sits on the northern shore of Lough Ramor along the N3 route, located in Ulster.",
+      "Lies in the south-east of its county near the Meath border, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Killeshandra",
+    "irish": "Cill na Seanrátha",
+    "lat": 54.0117,
+    "lng": -7.5303,
+    "admin_name": "Cavan",
+    "population": 438,
+    "facts": [
+      "Surrounded by a maze of drumlin lakes and famous for its historic dairy creamery and coarse angling.",
+      "Sits within the Marble Arch Caves UNESCO Global Geopark lake district, located in Ulster.",
+      "Lies west of the county town near Lough Oughter, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Ballyconnell",
+    "irish": "Béal Átha Conaill",
+    "lat": 54.1167,
+    "lng": -7.5833,
+    "admin_name": "Cavan",
+    "population": 1445,
+    "facts": [
+      "Straddles the Woodford River along the Shannon-Erne Waterway at the foot of Slieve Rushen.",
+      "A border-region cruising and market town near Fermanagh, located in Ulster.",
+      "Lies west of Belturbet in the north-west of its county, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Mullagh",
+    "irish": "An Mullach",
+    "lat": 53.8128,
+    "lng": -6.9531,
+    "admin_name": "Cavan",
+    "population": 1599,
+    "facts": [
+      "Birthplace of Saint Kilian, the 7th-century missionary martyr revered as the Apostle of Franconia in Germany.",
+      "Home to Cuchulainns GAA club in the southern drumlin hills, located in Ulster.",
+      "Lies in the far south-east corner near the Meath border, located in Co. Cavan."
+    ]
+  },
+  {
+    "city": "Limavady",
+    "irish": "Léim an Mhadaidh",
+    "lat": 55.0511,
+    "lng": -6.9508,
+    "admin_name": "Derry",
+    "population": 12218,
+    "facts": [
+      "World-famous as the town where Jane Ross transcribed the melody for 'Danny Boy' (Londonderry Air) in 1851.",
+      "Sits in the Roe Valley at the foot of Binevenagh mountain, located in Ulster.",
+      "Lies between Derry city and Coleraine near Lough Foyle, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Magherafelt",
+    "irish": "Machaire Fíolta",
+    "lat": 54.7567,
+    "lng": -6.6094,
+    "admin_name": "Derry",
+    "population": 9665,
+    "facts": [
+      "Built around a grand 17th-century plantation square and home to O'Donovan Rossa GAC.",
+      "The largest market town in the southern half of its county just north-west of Lough Neagh, located in Ulster.",
+      "Lies near the Tyrone border along the Moyola River, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Dungiven",
+    "irish": "Dún Geimhin",
+    "lat": 54.9261,
+    "lng": -6.9219,
+    "admin_name": "Derry",
+    "population": 3510,
+    "facts": [
+      "Home to a 12th-century Augustinian priory containing the ornate medieval tomb of O'Cahan chieftain Cooey na Gall.",
+      "Sits at the foot of the Sperrin Mountains along the River Roe, located in Ulster.",
+      "Lies along the A6 route between Derry city and Maghera, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Maghera",
+    "irish": "Machaire Rátha",
+    "lat": 54.8444,
+    "lng": -6.6739,
+    "admin_name": "Derry",
+    "population": 4383,
+    "facts": [
+      "Home to Watty Graham's GAC, All-Ireland Senior Club Football champions, and an ancient ruined church with a carved crucifixion lintel.",
+      "Sits at the eastern foothills of the Sperrin Mountains, located in Ulster.",
+      "Lies north-west of Magherafelt along the A6 corridor, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Portstewart",
+    "irish": "Port Stíobhaird",
+    "lat": 55.1825,
+    "lng": -6.7167,
+    "admin_name": "Derry",
+    "population": 8003,
+    "facts": [
+      "Known for its sweeping crescent promenade, clifftop Dominican convent, and National Trust Strand beach.",
+      "A classic seaside resort on the north coast right beside the Antrim border, located in Ulster.",
+      "Sits just east of the River Bann estuary near Coleraine, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Kilrea",
+    "irish": "Cill Ria",
+    "lat": 54.9486,
+    "lng": -6.5564,
+    "admin_name": "Derry",
+    "population": 1732,
+    "facts": [
+      "Known as the 'Fairy Thorn' town and home to Pádraig Pearse's GAC on the western banks of the Lower Bann.",
+      "A historic plantation market town overlooking the Bann Valley, located in Ulster.",
+      "Lies south of Coleraine along the eastern county border, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Garvagh",
+    "irish": "Garbhachadh",
+    "lat": 54.9833,
+    "lng": -6.675,
+    "admin_name": "Derry",
+    "population": 1445,
+    "facts": [
+      "Bordered by Garvagh Forest and famous for its 19th-century Battle of Garvagh folk ballad.",
+      "Sits along the Agivey River in the central plains of its county, located in Ulster.",
+      "Lies halfway between Coleraine and Maghera, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Bellaghy",
+    "irish": "Baile Eachaidh",
+    "lat": 54.8058,
+    "lng": -6.5206,
+    "admin_name": "Derry",
+    "population": 1152,
+    "facts": [
+      "World-famous as the home of Nobel Prize-winning poet Seamus Heaney and the Seamus Heaney HomePlace centre.",
+      "Sits near the north-western shore of Lough Beg and the River Bann, located in Ulster.",
+      "Lies just north-east of Magherafelt, located in Co. Derry."
+    ]
+  },
+  {
+    "city": "Dungloe",
+    "irish": "An Clochán Liath",
+    "lat": 54.9511,
+    "lng": -8.3592,
+    "admin_name": "Donegal",
+    "population": 1244,
+    "facts": [
+      "Known as the 'Capital of the Rosses' and famous for hosting the annual Mary From Dungloe International Arts Festival.",
+      "A Gaeltacht coastal town surrounded by dozens of small granite lakes, located in Ulster.",
+      "Lies on the wild Atlantic west coast south of Gweedore, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Ardara",
+    "irish": "Ard an Rátha",
+    "lat": 54.7619,
+    "lng": -8.4094,
+    "admin_name": "Donegal",
+    "population": 782,
+    "facts": [
+      "World-famous for handwoven Donegal tweed, heritage festivals, and sitting near Assaranca Waterfall and Maghera Caves.",
+      "Nestles in a valley at the head of Loughros More Bay in the south-west, located in Ulster.",
+      "Lies between Glenties and Killybegs, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Moville",
+    "irish": "Bun an Phobail",
+    "lat": 55.1908,
+    "lng": -7.0431,
+    "admin_name": "Donegal",
+    "population": 1574,
+    "facts": [
+      "A Victorian seaside resort and former transatlantic liner tender port overlooking Lough Foyle.",
+      "Sits on the eastern shore of the Inishowen Peninsula near Greencastle, located in Ulster.",
+      "Lies north-east of Derry city along the coast road, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Falcarragh",
+    "irish": "An Fál Carrach",
+    "lat": 55.1419,
+    "lng": -8.0972,
+    "admin_name": "Donegal",
+    "population": 923,
+    "facts": [
+      "A vibrant Cloughaneely Gaeltacht town overlooked by Muckish Mountain and serving as a ferry gateway to Tory Island.",
+      "Sits along the rugged north-west Atlantic coast west of Dunfanaghy, located in Ulster.",
+      "Lies between Gortahork and Horn Head, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Milford",
+    "irish": "Baile na nGallóglach",
+    "lat": 55.0878,
+    "lng": -7.6989,
+    "admin_name": "Donegal",
+    "population": 1084,
+    "facts": [
+      "Its Irish name means 'Town of the Gallowglass', named after medieval Scottish-Norse mercenary warriors.",
+      "Sits at the southern neck of the Fanad Peninsula near Mulroy Bay, located in Ulster.",
+      "Lies north of Letterkenny between Ramelton and Carrigart, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Ramelton",
+    "irish": "Ráth Mealtain",
+    "lat": 55.0378,
+    "lng": -7.6486,
+    "admin_name": "Donegal",
+    "population": 1312,
+    "facts": [
+      "A Georgian heritage town on the River Lennon and birthplace of Dave Gallaher, captain of the 1905 'Original' All Blacks rugby team.",
+      "Sits on the western shore of Lough Swilly just south of Rathmullan, located in Ulster.",
+      "Lies 12 km north-east of Letterkenny, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Convoy",
+    "irish": "Conmhaigh",
+    "lat": 54.8597,
+    "lng": -7.6656,
+    "admin_name": "Donegal",
+    "population": 1702,
+    "facts": [
+      "Historically famous for its woollen mills along the Burn Dale river and home to St. Mary's GAA club.",
+      "A rural village nestled between Raphoe and Ballybofey, located in Ulster.",
+      "Lies in the fertile Laggan Valley in the east of its county, located in Co. Donegal."
+    ]
+  },
+  {
+    "city": "Raphoe",
+    "irish": "Ráth Bhoth",
+    "lat": 54.8739,
+    "lng": -7.5978,
+    "admin_name": "Donegal",
+    "population": 1244,
+    "facts": [
+      "Built around a triangular Diamond square with a historic 17th-century cathedral and ruined Bishop's Palace.",
+      "A historic market town in the Laggan Valley near the Tyrone border, located in Ulster.",
+      "Lies north-west of Lifford and south-east of Letterkenny, located in Co. Donegal."
+    ]
+  }
+  {
     "city": "Muine Bheag",
     "irish": "Muine Bheag",
     "lat": 52.7019,

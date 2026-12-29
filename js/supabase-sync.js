@@ -434,26 +434,29 @@ async function leavePrivateGroup(groupId) {
   const user = await getCurrentUser();
   if (!user || !groupId) return;
 
-  // Check if current user is the creator of this league
   const { data: group } = await sb
     .from("groups")
     .select("created_by")
     .eq("id", groupId)
     .maybeSingle();
 
-  if (group && group.created_by === user.id) {
-    // Creator leaving deletes the league and frees up their creation slot
-    await sb
-      .from("groups")
-      .delete()
-      .eq("id", groupId)
-      .eq("created_by", user.id);
-    return;
-  }
-
+  // Remove membership row first
   await sb
     .from("group_members")
     .delete()
     .eq("group_id", groupId)
     .eq("user_id", user.id);
+
+  // If current user created this league, delete the group row to free up their creation slot
+  if (group && group.created_by === user.id) {
+    const { error } = await sb
+      .from("groups")
+      .delete()
+      .eq("id", groupId)
+      .eq("created_by", user.id);
+
+    if (error) {
+      console.error("Failed to delete group:", error.message);
+    }
+  }
 }

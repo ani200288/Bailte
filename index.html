@@ -54,7 +54,7 @@
 
       <div class="action-panel">
         <button id="guess-btn" class="primary-btn" disabled onclick="submitGuess()">
-          Click map to drop a pin
+          Tap map to drop a pin
         </button>
         <button id="next-btn" class="primary-btn hidden" onclick="nextRound()">
           Next Town →
@@ -62,7 +62,7 @@
       </div>
     </footer>
 
-        <!-- Round Result Reveal Card -->
+    <!-- Round Result Reveal Card -->
     <div id="result-modal" class="result-modal hidden">
       <span id="result-round-label" class="result-round-label">ROUND 1 RESULT</span>
       <div class="tier-cascade-wrap">
@@ -91,7 +91,9 @@
       </div>
 
       <p id="result-details" class="result-details">Measuring distance...</p>
-      <span id="skip-hint" class="skip-hint">Tap anywhere or press Space to skip</span>
+      <span id="skip-hint" class="skip-hint">
+        Tap anywhere<span class="desktop-only-hint"> or press Space</span> to skip
+      </span>
     </div>
     
     <!-- Final Game Scorecard Modal -->

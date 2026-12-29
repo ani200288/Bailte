@@ -392,27 +392,46 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillText("Play today's challenge at ÉirePin", W / 2, 826);
 
-    // 7. Export PNG & Trigger Single Share or Download
+        // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
     const fileName = `eirepin-daily-${game.dailyNum}.png`;
-    const file = new File([blob], fileName, { type: "image/png" });
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: `ÉirePin Daily #${game.dailyNum}`,
-          text: `ÉirePin #${game.dailyNum} — ${Number(game.totalScore).toLocaleString()}/10,000`
-        });
-        return; // Done — never fall through to duplicate download
-      } catch (err) {
-        if (err && err.name === "AbortError") return; // User closed share sheet — do not download
+    if (isMobile && navigator.canShare) {
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `ÉirePin Daily #${game.dailyNum}`,
+            text: `ÉirePin #${game.dailyNum} — ${Number(game.totalScore).toLocaleString()}/10,000`
+          });
+        } catch (err) {}
+        return; // Always stop here on mobile so it never downloads duplicates
       }
     }
 
-    // Single Fallback Download for Desktop
+    // Desktop: Copy PNG directly to clipboard so user can just Cmd+V / Ctrl+V
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob })
+        ]);
+        if (btnEl) {
+          btnEl.textContent = "Image Copied! (Paste Anywhere)";
+          setTimeout(() => {
+            btnEl.textContent = prevLabel;
+          }, 2400);
+        }
+        return; // Stop here — no duplicate file downloads
+      } catch (clipErr) {
+        console.warn("Clipboard image write fallback:", clipErr);
+      }
+    }
+
+    // Only download PNG if browser blocks clipboard image writing
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

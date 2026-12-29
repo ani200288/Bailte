@@ -18,7 +18,7 @@
     </aside>
 
     <main class="home-shell">
-      <!-- Top Pill Navigation (All 4 Views Unified) -->
+      <!-- Top Pill Navigation (All 4 Views Unified + Google Auth) -->
       <header class="home-nav">
         <div class="nav-brand">
           <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">ÉIRE</span>
@@ -31,6 +31,8 @@
           <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
           <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
         </nav>
+
+        <div id="auth-controls" class="auth-controls"></div>
       </header>
 
       <!-- TAB 1: HOME -->
@@ -191,6 +193,10 @@
         <span class="ad-label">Ad Space</span>
         <!-- Paste Google AdSense Responsive Banner <ins> unit here -->
       </aside>
+
+      <footer class="home-footer">
+        <a href="privacy.html">Privacy Policy</a>
+      </footer>
     </main>
 
     <!-- Right Desktop AdSense Rail (160x600) -->
@@ -199,6 +205,10 @@
       <!-- Paste Google AdSense 160x600 <ins> unit here -->
     </aside>
   </div>
+
+  <!-- Supabase JS SDK + Sync Helper -->
+  <script src="https://jsdelivr.net"></script>
+  <script src="js/supabase-sync.js"></script>
 
   <script>
     const LAUNCH_DATE = "2026-12-29";
@@ -289,125 +299,52 @@
       });
     }
 
-    // Render Real 32-County Vector Map from ireland.geojson onto Background Canvas
-    (function renderIrelandBackdrop() {
-      const canvas = document.getElementById("bg-ireland-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let geoPolygons = [];
+    function renderGoogleSignInButton(container) {
+      container.innerHTML = `
+        <button class="google-signin-btn" onclick="signInWithGoogle()">
+          <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Sign in</span>
+        </button>
+      `;
+    }
 
-      function extractPolygons(geojson) {
-        const polys = [];
-        const features = geojson.features || [geojson];
-        features.forEach((f) => {
-          const geom = f.geometry || f;
-          if (!geom) return;
-          if (geom.type === "Polygon") {
-            polys.push(geom.coordinates);
-          } else if (geom.type === "MultiPolygon") {
-            geom.coordinates.forEach((p) => polys.push(p));
-          }
-        });
-        return polys;
+    function renderUserPill(container, user) {
+      const firstName = (user.user_metadata?.full_name || user.email || "Player").split(" ")[0];
+      const avatarUrl = user.user_metadata?.avatar_url || "";
+      container.innerHTML = "";
+
+      const pill = document.createElement("div");
+      pill.className = "user-pill";
+      pill.title = user.email || "";
+
+      if (avatarUrl) {
+        const img = document.createElement("img");
+        img.src = avatarUrl;
+        img.alt = "";
+        img.className = "user-avatar";
+        img.referrerPolicy = "no-referrer";
+        pill.appendChild(img);
       }
 
-      const ambientPins = [
-        [53.3498, -6.2603],
-        [51.8985, -8.4756],
-        [53.2707, -9.0568],
-        [54.5973, -5.9301],
-        [52.6638, -8.6267],
-        [54.2766, -8.4761],
-        [55.0068, -7.3183],
-        [52.2593, -7.1101],
-        [54.1139, -9.1561],
-        [52.0599, -9.5044]
-      ];
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = firstName;
+      pill.appendChild(nameSpan);
 
-      function draw() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
+      const signoutBtn = document.createElement("button");
+      signoutBtn.className = "signout-link";
+      signoutBtn.textContent = "Sign out";
+      signoutBtn.onclick = signOutUser;
+      pill.appendChild(signoutBtn);
 
-        if (geoPolygons.length === 0) return;
+      container.appendChild(pill);
+    }
 
-        const minLng = -10.75;
-        const maxLng = -5.25;
-        const minLat = 51.3;
-        const maxLat = 55.5;
-        const midLatRad = (53.4 * Math.PI) / 180;
-        const cosLat = Math.cos(midLatRad);
-
-        const mapWidthUnits = (maxLng - minLng) * cosLat;
-        const mapHeightUnits = maxLat - minLat;
-
-        const targetH = h * 0.92;
-        const targetW = w * 0.85;
-        const scale = Math.min(targetW / mapWidthUnits, targetH / mapHeightUnits);
-
-        const drawnW = mapWidthUnits * scale;
-        const drawnH = mapHeightUnits * scale;
-        const offsetX = (w - drawnW) / 2;
-        const offsetY = (h - drawnH) / 2;
-
-        function project(lng, lat) {
-          const x = offsetX + (lng - minLng) * cosLat * scale;
-          const y = offsetY + (maxLat - lat) * scale;
-          return [x, y];
-        }
-
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-
-        geoPolygons.forEach((poly) => {
-          ctx.beginPath();
-          poly.forEach((ring) => {
-            ring.forEach(([lng, lat], idx) => {
-              const [x, y] = project(lng, lat);
-              if (idx === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            });
-            ctx.closePath();
-          });
-
-          ctx.fillStyle = "rgba(16, 185, 129, 0.11)";
-          ctx.fill();
-
-          ctx.strokeStyle = "rgba(52, 211, 153, 0.32)";
-          ctx.lineWidth = 1.3;
-          ctx.stroke();
-        });
-
-        ambientPins.forEach(([lat, lng]) => {
-          const [x, y] = project(lng, lat);
-          ctx.beginPath();
-          ctx.arc(x, y, 7, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(251, 191, 36, 0.65)";
-          ctx.fill();
-        });
-      }
-
-      fetch("ireland.geojson")
-        .then((res) => res.json())
-        .then((data) => {
-          geoPolygons = extractPolygons(data);
-          draw();
-        })
-        .catch(() => {});
-
-      window.addEventListener("resize", draw);
-    })();
-
-    (function initHomePage() {
+    function refreshDashboardUI() {
       const todayStr = getDublinDateString();
       const dailyNum = getDailyNumber(todayStr);
 
@@ -560,8 +497,146 @@
           }
         }
       } catch (e) {}
+    }
 
-      // Live Midnight Countdown Clock (Europe/Dublin)
+    // Render Real 32-County Vector Map from ireland.geojson onto Background Canvas
+    (function renderIrelandBackdrop() {
+      const canvas = document.getElementById("bg-ireland-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let geoPolygons = [];
+
+      function extractPolygons(geojson) {
+        const polys = [];
+        const features = geojson.features || [geojson];
+        features.forEach((f) => {
+          const geom = f.geometry || f;
+          if (!geom) return;
+          if (geom.type === "Polygon") {
+            polys.push(geom.coordinates);
+          } else if (geom.type === "MultiPolygon") {
+            geom.coordinates.forEach((p) => polys.push(p));
+          }
+        });
+        return polys;
+      }
+
+      const ambientPins = [
+        [53.3498, -6.2603],
+        [51.8985, -8.4756],
+        [53.2707, -9.0568],
+        [54.5973, -5.9301],
+        [52.6638, -8.6267],
+        [54.2766, -8.4761],
+        [55.0068, -7.3183],
+        [52.2593, -7.1101],
+        [54.1139, -9.1561],
+        [52.0599, -9.5044]
+      ];
+
+      function draw() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        if (geoPolygons.length === 0) return;
+
+        const minLng = -10.75;
+        const maxLng = -5.25;
+        const minLat = 51.3;
+        const maxLat = 55.5;
+        const midLatRad = (53.4 * Math.PI) / 180;
+        const cosLat = Math.cos(midLatRad);
+
+        const mapWidthUnits = (maxLng - minLng) * cosLat;
+        const mapHeightUnits = maxLat - minLat;
+
+        const targetH = h * 0.92;
+        const targetW = w * 0.85;
+        const scale = Math.min(targetW / mapWidthUnits, targetH / mapHeightUnits);
+
+        const drawnW = mapWidthUnits * scale;
+        const drawnH = mapHeightUnits * scale;
+        const offsetX = (w - drawnW) / 2;
+        const offsetY = (h - drawnH) / 2;
+
+        function project(lng, lat) {
+          const x = offsetX + (lng - minLng) * cosLat * scale;
+          const y = offsetY + (maxLat - lat) * scale;
+          return [x, y];
+        }
+
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+
+        geoPolygons.forEach((poly) => {
+          ctx.beginPath();
+          poly.forEach((ring) => {
+            ring.forEach(([lng, lat], idx) => {
+              const [x, y] = project(lng, lat);
+              if (idx === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+          });
+
+          ctx.fillStyle = "rgba(16, 185, 129, 0.11)";
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(52, 211, 153, 0.32)";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        });
+
+        ambientPins.forEach(([lat, lng]) => {
+          const [x, y] = project(lng, lat);
+          ctx.beginPath();
+          ctx.arc(x, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.65)";
+          ctx.fill();
+        });
+      }
+
+      fetch("ireland.geojson")
+        .then((res) => res.json())
+        .then((data) => {
+          geoPolygons = extractPolygons(data);
+          draw();
+        })
+        .catch(() => {});
+
+      window.addEventListener("resize", draw);
+    })();
+
+    (async function initHomePage() {
+      // 1. Render immediately from localStorage so UI feels instant
+      refreshDashboardUI();
+
+      // 2. Check Supabase session, sync cloud <-> local scores, and re-render
+      const authContainer = document.getElementById("auth-controls");
+      if (authContainer && typeof syncAllDailyScores === "function") {
+        renderGoogleSignInButton(authContainer);
+        try {
+          const user = await syncAllDailyScores(STORAGE_PREFIX);
+          if (user) {
+            renderUserPill(authContainer, user);
+            refreshDashboardUI();
+          }
+        } catch (err) {
+          console.warn("Supabase sync skipped:", err);
+        }
+      }
+
+      // 3. Live Midnight Countdown Clock (Europe/Dublin)
       function updateHomeClock() {
         const el = document.getElementById("home-midnight-clock");
         if (!el) return;
@@ -578,7 +653,7 @@
       updateHomeClock();
       setInterval(updateHomeClock, 1000);
 
-      // Open #howto, #stats, or #history directly if present in URL hash
+      // 4. Open #howto, #stats, or #history directly if present in URL hash
       const initialHash = window.location.hash.replace("#", "");
       if (["howto", "stats", "history"].includes(initialHash)) {
         switchTab(initialHash);

@@ -13,6 +13,254 @@
     ]
   },
   {
+    "city": "Ashbourne",
+    "irish": "Cill Dhéagláin",
+    "lat": 53.5117,
+    "lng": -6.3983,
+    "admin_name": "Meath",
+    "population": 15680,
+    "facts": [
+      "Site of a famous 1916 Easter Rising victory led by Thomas Ashe and home to the Tayto Park / Emerald Park theme park nearby.",
+      "A major commuter town along the M2 motorway corridor north-west of Dublin, located in Leinster.",
+      "Lies east of Ratoath near the Dublin border, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Kells",
+    "irish": "Ceanannas",
+    "lat": 53.7264,
+    "lng": -6.8792,
+    "admin_name": "Meath",
+    "population": 6608,
+    "facts": [
+      "World-famous for the 9th-century illuminated Book of Kells manuscript, crafted at its monastery founded by Saint Colmcille.",
+      "Features a complete 10th-century round tower, five high crosses, and St. Colmcille's House along the River Blackwater, located in Leinster.",
+      "Lies north-west of Navan along the M3 motorway corridor, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Laytown",
+    "irish": "An Inse",
+    "lat": 53.6819,
+    "lng": -6.2414,
+    "admin_name": "Meath",
+    "population": 5597,
+    "facts": [
+      "World-famous for hosting Europe's only officially recognised horse-racing event run directly on a sandy beach.",
+      "Sits at the mouth of the River Nanny along the northern commuter rail line, located in Leinster.",
+      "Forms a coastal trio with Bettystown and Mornington on the east coast, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Enfield",
+    "irish": "An Bóthar Buí",
+    "lat": 53.4139,
+    "lng": -6.8328,
+    "admin_name": "Meath",
+    "population": 3663,
+    "facts": [
+      "Grew as an important coaching inn and Royal Canal harbour town along the western Dublin-to-Galway route.",
+      "Home to Na Fianna GAA club along the River Blackwater and M4 motorway, located in Leinster.",
+      "Lies in the far south of its county right beside the Kildare border, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Dunboyne",
+    "irish": "Dún Búinne",
+    "lat": 53.4194,
+    "lng": -6.4731,
+    "admin_name": "Meath",
+    "population": 7155,
+    "facts": [
+      "Home to St. Peter's GAA club, once led by Meath football legend Seán Boylan, and a busy commuter rail terminus.",
+      "Sits along the River Tolka right on the western suburban fringe of the capital, located in Leinster.",
+      "Lies in the far south-east corner of its county near Clonee, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Oldcastle",
+    "irish": "An Seanchaisleán",
+    "lat": 53.7667,
+    "lng": -7.1625,
+    "admin_name": "Meath",
+    "population": 1463,
+    "facts": [
+      "Sits right beside the Neolithic passage tombs of Loughcrew (Sliabh na Caillí), older than Newgrange.",
+      "Home to Oldcastle GAA club near Lough Sheelin in the north-west uplands, located in Leinster.",
+      "Anchors the far north-western corner of its county near Cavan and Westmeath, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Summerhill",
+    "irish": "Cnoc an Línsigh",
+    "lat": 53.4819,
+    "lng": -6.7364,
+    "admin_name": "Meath",
+    "population": 1089,
+    "facts": [
+      "Famous for its wide village green, historic Lynch family connections, and Summerhill GAA club.",
+      "A picturesque estate village south-east of Trim near the Kildare border, located in Leinster.",
+      "Lies between Kilcock and Trim in the south of its county, located in Co. Meath."
+    ]
+  },
+  {
+    "city": "Ballybay",
+    "irish": "Béal Átha Beithe",
+    "lat": 54.1289,
+    "lng": -6.9014,
+    "admin_name": "Monaghan",
+    "population": 1572,
+    "facts": [
+      "Known as the 'Town of the Two Lakes', sitting between Lough Major and Lough Minor in drumlin country.",
+      "Home to Ballybay Pearse Brothers GAA club in the heart of its county, located in Ulster.",
+      "Lies halfway between Monaghan town and Carrickmacross, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Emyvale",
+    "irish": "Scairbh na gCaorach",
+    "lat": 54.3419,
+    "lng": -6.9608,
+    "admin_name": "Monaghan",
+    "population": 798,
+    "facts": [
+      "Home to Donagh GAA club and sits along the Mountain Water river at the foot of Slieve Beagh.",
+      "A border village along the N2 route between Monaghan town and Aughnacloy, located in Ulster.",
+      "Anchors the northern tip of its county near the Tyrone border, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Scotstown",
+    "irish": "Baile an Scotaigh",
+    "lat": 54.2736,
+    "lng": -7.0689,
+    "admin_name": "Monaghan",
+    "population": 527,
+    "facts": [
+      "Home to Scotstown GAA ('An Bhoth'), one of Ulster's most decorated senior club football teams.",
+      "Nestled in the drumlin hills along the Scotstown River west of the county town, located in Ulster.",
+      "Lies in the north-west of its county near the Fermanagh border, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Inniskeen",
+    "irish": "Inis Caoin",
+    "lat": 53.9989,
+    "lng": -6.5831,
+    "admin_name": "Monaghan",
+    "population": 456,
+    "facts": [
+      "World-famous as the birthplace and home of poet Patrick Kavanagh, featuring a round tower stump and Kavanagh Centre.",
+      "Sits along the River Fane right beside the Louth border, located in Ulster.",
+      "Lies east of Carrickmacross in the far south-east corner of its county, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Rockcorry",
+    "irish": "Carraig Mhic Eochagáin",
+    "lat": 54.1139,
+    "lng": -7.0189,
+    "admin_name": "Monaghan",
+    "population": 348,
+    "facts": [
+      "Surrounded by drumlin lakes and Dartrey Forest along the Dromore River system.",
+      "Home to Rockcorry GAA club between Cootehill and Ballybay, located in Ulster.",
+      "Lies in the south-west of its county near the Cavan border, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Newbliss",
+    "irish": "Cúil Darach",
+    "lat": 54.1619,
+    "lng": -7.1314,
+    "admin_name": "Monaghan",
+    "population": 356,
+    "facts": [
+      "A historic 18th-century market village built around a diamond square in drumlin lake country.",
+      "Home to Killeevan Sarsfields GAA club between Clones and Ballybay, located in Ulster.",
+      "Lies in the west of its county near the Fermanagh border, located in Co. Monaghan."
+    ]
+  },
+  {
+    "city": "Birr",
+    "irish": "Biorra",
+    "lat": 53.0958,
+    "lng": -7.9133,
+    "admin_name": "Offaly",
+    "population": 4726,
+    "facts": [
+      "Famous for Birr Castle's 19th-century 'Leviathan' telescope—once the largest in the world—and its Georgian streetscapes.",
+      "Sits where the Camcor and Little Brosna rivers meet in the south-west midlands, located in Leinster.",
+      "A heritage town near the Tipperary border, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Clara",
+    "irish": "Clóirtheach",
+    "lat": 53.3419,
+    "lng": -7.6139,
+    "admin_name": "Offaly",
+    "population": 3403,
+    "facts": [
+      "Home to Clara Bog—one of Europe's best-preserved raised bogs—and golf major champion Shane Lowry.",
+      "Straddles the River Brosna along the Dublin-to-Galway railway line, located in Leinster.",
+      "Lies north-west of Tullamore near the Westmeath border, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Ferbane",
+    "irish": "An Féar Bán",
+    "lat": 53.2719,
+    "lng": -7.8289,
+    "admin_name": "Offaly",
+    "population": 1324,
+    "facts": [
+      "Historically a major peat-fired electricity hub sitting along the River Brosna and Grand Canal.",
+      "Home to Ferbane GAA club and Belmont GAA club in the western boglands, located in Leinster.",
+      "Lies between Tullamore and Banagher in the west of its county, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Daingean",
+    "irish": "An Daingean",
+    "lat": 53.2969,
+    "lng": -7.2894,
+    "admin_name": "Offaly",
+    "population": 1152,
+    "facts": [
+      "Historically known as Philipstown when it served as the original county town under Tudor rule.",
+      "Sits along the Grand Canal in the heart of the Bog of Allen, located in Leinster.",
+      "Lies between Tullamore and Edenderry in the north-east of its county, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Kilcormac",
+    "irish": "Cill Chormaic",
+    "lat": 53.1769,
+    "lng": -7.7289,
+    "admin_name": "Offaly",
+    "population": 1003,
+    "facts": [
+      "Home to Kilcormac-Killoughey hurling club and sits along the Silver River at the foot of the Slieve Bloom Mountains.",
+      "Historically known as Frankford, lying along the N52 route, located in Leinster.",
+      "Lies halfway between Tullamore and Birr in the south-central midlands, located in Co. Offaly."
+    ]
+  },
+  {
+    "city": "Shinrone",
+    "irish": "Suí an Róin",
+    "lat": 52.9819,
+    "lng": -7.9089,
+    "admin_name": "Offaly",
+    "population": 674,
+    "facts": [
+      "Home to Shinrone hurling club and Cangort Park estate along the Little Brosna river valley.",
+      "A historic village in the far south-west midlands between Birr and Roscrea, located in Leinster.",
+      "Lies near the Tipperary border in the southern panhandle of its county, located in Co. Offaly."
+    ]
+  }
+
+  {
     "city": "Lanesborough",
     "irish": "Béal Átha Liag",
     "lat": 53.6714,

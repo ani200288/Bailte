@@ -1026,9 +1026,14 @@ function refreshDashboardUI() {
 (async function initHomePage() {
   refreshDashboardUI();
 
-  const authContainer = document.getElementById("auth-controls");
+    const authContainer = document.getElementById("auth-controls");
   if (authContainer && typeof syncAllDailyScores === "function") {
-    renderGoogleSignInButton(authContainer);
+    if (hasCachedSupabaseSession()) {
+      renderAuthLoadingPill(authContainer);
+    } else {
+      renderGoogleSignInButton(authContainer);
+    }
+
     try {
       const user = await syncAllDailyScores(STORAGE_PREFIX);
       if (user) {
@@ -1038,11 +1043,15 @@ function refreshDashboardUI() {
         if (currentLbScope !== "global") {
           refreshLeaderboardView();
         }
+      } else {
+        renderGoogleSignInButton(authContainer);
       }
     } catch (err) {
       console.warn("Supabase sync skipped:", err);
+      renderGoogleSignInButton(authContainer);
     }
   }
+
 
   function updateHomeClock() {
     const el = document.getElementById("home-midnight-clock");

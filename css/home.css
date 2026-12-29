@@ -1004,3 +1004,7 @@ body {
     grid-template-columns: 135px 1fr;
   }
 }
+.county-crest {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}

@@ -218,8 +218,13 @@ function loadRound() {
   hintDisplay.classList.add("hidden");
   hintDisplay.innerHTML = "";
 
-  // Re-enable Fact 2 & Fact 3 buttons
-  document.querySelectorAll(".hint-btn").forEach((btn) => (btn.disabled = false));
+  // Re-enable Bailte hint buttons & restore point-cost badges
+  const btn2 = document.getElementById("hint-fact2");
+  const btn3 = document.getElementById("hint-fact3");
+  btn2.disabled = false;
+  btn2.querySelector(".hint-cost").textContent = "-200";
+  btn3.disabled = false;
+  btn3.querySelector(".hint-cost").textContent = "-500";
 
   // Clear previous map markers, lines, and tooltip layers
   if (userPin) map.removeLayer(userPin);

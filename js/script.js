@@ -296,7 +296,7 @@ function calculateRoundScore(distanceKm, hintPenalty) {
   const rawScore = Math.round(2000 * Math.exp(-adjustedKm / 75));
   return Math.max(0, rawScore - hintPenalty);
 }
-// 6. Submit Guess & Run Animated Bailte Line-Draw Sequence
+// 6. Submit Guess & Run Smooth Frame -> Bailte Line-Draw Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
@@ -338,15 +338,22 @@ function submitGuess() {
   let completed = false;
   let readyForNext = false;
   let pointerDownPos = null;
+  let lineTipMarker = null;
 
-  // Smoothly fly to frame the route while the line draws across
-  map.flyToBounds(pinBounds, {
+  // 1. Quickly & smoothly frame both pins first so the map is steady while the line draws
+  map.fitBounds(pinBounds, {
     paddingTopLeft: pad.topLeft,
     paddingBottomRight: pad.bottomRight,
-    maxZoom: 9.5,
-    duration: 2.0,
-    easeLinearity: 0.35
+    maxZoom: endZoom,
+    animate: true,
+    duration: 0.65
   });
+
+  // Reveal target county & destination pin immediately so the line draws toward a clear target
+  highlightCountyOnMap(town.county, "#f59e0b");
+  targetPin = L.marker(targetLatLng, { icon: targetIcon })
+    .addTo(map)
+    .bindPopup(`<b>${town.name}</b> (${town.county})`);
 
   // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
@@ -388,14 +395,14 @@ function submitGuess() {
   signDistance.textContent = "0.0 km";
   detailsEl.innerHTML = `Measuring route to ${town.name}...`;
 
-  // Use dedicated SVG renderer for the animated route lines so they draw smoothly at 60fps during map flight
+  // Bailte-themed SVG route lines (emerald road-sign glow + warm gold dashed path)
   const lineRenderer = L.svg();
 
   distanceLineGlow = L.polyline([guessCoords, guessCoords], {
     renderer: lineRenderer,
     color: "#10b981",
     weight: 8,
-    opacity: 0.38,
+    opacity: 0.4,
     lineCap: "round",
     interactive: false
   }).addTo(map);
@@ -403,15 +410,27 @@ function submitGuess() {
   distanceLine = L.polyline([guessCoords, guessCoords], {
     renderer: lineRenderer,
     color: "#fbbf24",
-    weight: 3.2,
-    opacity: 0.95,
+    weight: 3.4,
+    opacity: 0.98,
     dashArray: "7, 7",
     lineCap: "round",
     interactive: false
   }).addTo(map);
 
-  const DURATION = 3200;
-  const startTime = performance.now();
+  // Glowing leading dot that travels along the tip of the line
+  lineTipMarker = L.circleMarker(guessCoords, {
+    renderer: lineRenderer,
+    radius: 5,
+    color: "#ffffff",
+    weight: 2,
+    fillColor: "#fbbf24",
+    fillOpacity: 1,
+    interactive: false
+  }).addTo(map);
+
+  const CAMERA_SETTLE_MS = 450; // Let camera finish positioning before drawing line
+  const DRAW_DURATION = 2200;   // Crisp 2.2s line draw across steady map
+  const startTime = performance.now() + CAMERA_SETTLE_MS;
 
   function updateScoreColor(currentPts) {
     if (currentPts >= 1400) {
@@ -443,7 +462,7 @@ function submitGuess() {
       if (activeTierIdx < targetIdx) {
         advanceTierCascade(targetIdx);
       }
-    }, 260);
+    }, 220);
   }
 
   function finishReveal() {
@@ -453,7 +472,11 @@ function submitGuess() {
 
     map.stop();
 
-    // Complete the Bailte emerald + gold line all the way to the target pin
+    // Remove leading tip dot and lock full Bailte emerald + gold line
+    if (lineTipMarker) {
+      map.removeLayer(lineTipMarker);
+      lineTipMarker = null;
+    }
     distanceLineGlow.setLatLngs([guessCoords, targetLatLng]);
     distanceLine.setLatLngs([guessCoords, targetLatLng]);
 
@@ -477,14 +500,6 @@ function submitGuess() {
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
-    // Highlight target county in warm gold
-    highlightCountyOnMap(town.county, "#f59e0b");
-
-    // Drop target pin
-    targetPin = L.marker(targetLatLng, { icon: targetIcon })
-      .addTo(map)
-      .bindPopup(`<b>${town.name}</b> (${town.county})`);
-
     // Place themed distance pill offset ABOVE the midpoint so short pins stay clear
     const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
     const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
@@ -507,14 +522,13 @@ function submitGuess() {
 
     document.body.classList.add("result-complete");
 
-    // Lock final bounds cleanly above the bottom-docked scorecard
+    // Ensure final bounds match cleanly
     const finalPad = getResultViewportPadding();
     map.fitBounds(pinBounds, {
       paddingTopLeft: finalPad.topLeft,
       paddingBottomRight: finalPad.bottomRight,
       maxZoom: endZoom,
-      animate: true,
-      duration: 0.3
+      animate: false
     });
 
     // Brief 250ms debounce so a skip-tap doesn't immediately jump to the next round
@@ -532,7 +546,6 @@ function submitGuess() {
     const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
     pointerDownPos = null;
 
-    // Ignore drags/pans so players can still inspect the map freely
     if (moved > 10) return;
 
     if (!completed) {
@@ -571,23 +584,34 @@ function submitGuess() {
     document.addEventListener("pointerup", onPointerUp, true);
   }, 120);
 
-  // 60fps Animation Loop (Bailte Line Draw + Score/Distance Roll Up)
+  // 60fps Animation Loop (Steady Map Line Draw + Score/Distance Roll Up)
   function animateRoute(now) {
     if (completed) return;
 
-    const elapsed = now - startTime;
-    const linearProgress = Math.min(elapsed / DURATION, 1);
-    const easedProgress = 1 - Math.pow(1 - linearProgress, 2.2);
+    // Wait briefly until camera settles so the line draws cleanly without sliding
+    if (now < startTime) {
+      animFrameId = requestAnimationFrame(animateRoute);
+      return;
+    }
 
-    // 1. Interpolate the line endpoint smoothly from guessCoords -> targetLatLng
+    const elapsed = now - startTime;
+    const linearProgress = Math.min(elapsed / DRAW_DURATION, 1);
+    // Smooth ease-in-out cubic curve so the line accelerates and lands right on the target pin
+    const easedProgress =
+      linearProgress < 0.5
+        ? 4 * Math.pow(linearProgress, 3)
+        : 1 - Math.pow(-2 * linearProgress + 2, 3) / 2;
+
+    // 1. Interpolate the line endpoint & glowing tip from guessCoords -> targetLatLng
     const currentLat = guessCoords.lat + (targetLatLng.lat - guessCoords.lat) * easedProgress;
     const currentLng = guessCoords.lng + (targetLatLng.lng - guessCoords.lng) * easedProgress;
     const currentPoint = new L.LatLng(currentLat, currentLng);
 
     distanceLineGlow.setLatLngs([guessCoords, currentPoint]);
     distanceLine.setLatLngs([guessCoords, currentPoint]);
+    if (lineTipMarker) lineTipMarker.setLatLng(currentPoint);
 
-    // 2. Roll up live score & live fingerpost distance (clamped >= 0)
+    // 2. Roll up live score & live fingerpost distance
     const liveScore = Math.max(0, Math.round(finalRoundScore * easedProgress));
     const liveKm = Math.max(0, distanceKm * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();

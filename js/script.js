@@ -243,19 +243,32 @@ function useHint(tier) {
   const hintDisplay = document.getElementById("hint-display");
   hintDisplay.classList.remove("hidden");
 
-  let text = "";
   if (tier === 2) {
     hintPenalty += 200;
-    text = `<strong>Fact 2:</strong> ${town.facts[1]}`;
-    document.getElementById("hint-fact2").disabled = true;
+    const btn2 = document.getElementById("hint-fact2");
+    btn2.disabled = true;
+    btn2.querySelector(".hint-cost").textContent = "✓";
+
+    hintDisplay.innerHTML += `
+      <div class="hint-pill-item">
+        <span class="hint-pill-tag">Clue 2</span>
+        <span>${town.facts[1]}</span>
+      </div>
+    `;
   } else if (tier === 3) {
     hintPenalty += 500;
-    text = `<strong>Fact 3:</strong> ${town.facts[2]}`;
-    document.getElementById("hint-fact3").disabled = true;
+    const btn3 = document.getElementById("hint-fact3");
+    btn3.disabled = true;
+    btn3.querySelector(".hint-cost").textContent = "✓";
     highlightCountyOnMap(town.county, "#f59e0b");
-  }
 
-  hintDisplay.innerHTML += `<div>${text}</div>`;
+    hintDisplay.innerHTML += `
+      <div class="hint-pill-item">
+        <span class="hint-pill-tag">County</span>
+        <span>${town.facts[2]}</span>
+      </div>
+    `;
+  }
 }
 
 // Bilingual Rank Tiers (Ordered Highest -> Lowest)

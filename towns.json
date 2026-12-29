@@ -13,6 +13,280 @@
     ]
   },
   {
+    "city": "Newtownards",
+    "irish": "Baile Nua na hArda",
+    "lat": 54.5914,
+    "lng": -5.6908,
+    "admin_name": "Down",
+    "population": 29677,
+    "facts": [
+      "Overlooked by the hilltop Scrabo Tower and sits at the northern tip of Strangford Lough.",
+      "A historic market town at the head of the Ards Peninsula, located in Ulster.",
+      "Lies east of Belfast and south of Bangor, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Banbridge",
+    "irish": "Droichead na Banna",
+    "lat": 54.3489,
+    "lng": -6.2675,
+    "admin_name": "Down",
+    "population": 17403,
+    "facts": [
+      "Famous for its unusual sunken 'Cut' road engineering and statue of Arctic explorer Captain Francis Crozier.",
+      "Straddles the River Bann along the main A1 Belfast-to-Dublin corridor, located in Ulster.",
+      "Lies between Lisburn and Newry in the west of its county, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Holywood",
+    "irish": "Ard Mhic Nasca",
+    "lat": 54.64,
+    "lng": -5.8386,
+    "admin_name": "Down",
+    "population": 11257,
+    "facts": [
+      "World-famous as the hometown of four-time golf major champion Rory McIlroy and its unique Maypole.",
+      "A coastal commuter town on the southern shore of Belfast Lough, located in Ulster.",
+      "Lies between Belfast and Bangor along the coast road, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Newcastle",
+    "irish": "An Caisleán Nua",
+    "lat": 54.2147,
+    "lng": -5.8897,
+    "admin_name": "Down",
+    "population": 8298,
+    "facts": [
+      "Famous for Royal County Down Golf Club and sitting where the Mountains of Mourne sweep down to the sea.",
+      "A popular seaside resort at the foot of Slieve Donard along Dundrum Bay, located in Ulster.",
+      "Lies south-west of Downpatrick on the Irish Sea coast, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Warrenpoint",
+    "irish": "An Pointe",
+    "lat": 54.1014,
+    "lng": -6.2539,
+    "admin_name": "Down",
+    "population": 8732,
+    "facts": [
+      "Sits on the northern shore of Carlingford Lough facing Omeath across the water, famed for its Victorian seafront.",
+      "A port and resort town at the western edge of the Mourne Mountains, located in Ulster.",
+      "Lies 10 km south-east of Newry near the Louth border, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Kilkeel",
+    "irish": "Cill Chaoil",
+    "lat": 54.0619,
+    "lng": -6.0056,
+    "admin_name": "Down",
+    "population": 6887,
+    "facts": [
+      "Home to Northern Ireland's largest fishing fleet and known as the 'Capital of the Kingdom of Mourne'.",
+      "Sits between the Mourne Mountains and the Irish Sea near Silent Valley, located in Ulster.",
+      "Anchors the southernmost coast of its county near Carlingford Lough, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Comber",
+    "irish": "An Comar",
+    "lat": 54.5489,
+    "lng": -5.7444,
+    "admin_name": "Down",
+    "population": 9518,
+    "facts": [
+      "World-famous for its protected PGI 'Comber Earlies' new potatoes and birthplace of Titanic designer Thomas Andrews.",
+      "Sits near the north-western corner of Strangford Lough, located in Ulster.",
+      "Lies south-west of Newtownards and south-east of Belfast, located in Co. Down."
+    ]
+  },
+  {
+    "city": "Lisnaskea",
+    "irish": "Lios na Scéithe",
+    "lat": 54.2528,
+    "lng": -7.4461,
+    "admin_name": "Fermanagh",
+    "population": 3083,
+    "facts": [
+      "Historically the inauguration site of the Maguire chieftains and home to the 17th-century Castle Balfour ruins.",
+      "The second-largest town in its lakeland county, sitting just east of Upper Lough Erne, located in Ulster.",
+      "Lies south-east of Enniskillen along the A34 route, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Irvinestown",
+    "irish": "Baile an Irbhinigh",
+    "lat": 54.4719,
+    "lng": -7.6383,
+    "admin_name": "Fermanagh",
+    "population": 2368,
+    "facts": [
+      "Famous for its annual Lady of the Lake Festival and sitting beside Castle Archdale Country Park.",
+      "A market town just east of Lower Lough Erne near the Tyrone border, located in Ulster.",
+      "Lies north of Enniskillen along the A32 route, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Belleek",
+    "irish": "Béal Leice",
+    "lat": 54.4806,
+    "lng": -8.0897,
+    "admin_name": "Fermanagh",
+    "population": 1004,
+    "facts": [
+      "World-famous since 1857 for its delicate Parian fine china pottery factory overlooking the River Erne.",
+      "Sits at the western outlet of Lower Lough Erne right on the Donegal border, located in Ulster.",
+      "Anchors the far western tip of its county near Ballyshannon, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Kesh",
+    "irish": "Ceis",
+    "lat": 54.5289,
+    "lng": -7.7167,
+    "admin_name": "Fermanagh",
+    "population": 1152,
+    "facts": [
+      "A popular boating and angling village along the Kesh River near Boa Island's ancient Janus stone statues.",
+      "Sits near the northern shore of Lower Lough Erne close to the Donegal border, located in Ulster.",
+      "Lies north-west of Irvinestown in the north of its county, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Derrygonnelly",
+    "irish": "Doire Ó gConaíle",
+    "lat": 54.4219,
+    "lng": -7.8139,
+    "admin_name": "Fermanagh",
+    "population": 718,
+    "facts": [
+      "Sits near the dramatic Cliffs of Magho viewpoint overlooking Lower Lough Erne and Knockmore escarpment.",
+      "Home to Derrygonnelly Harps GAA club in the western lakelands, located in Ulster.",
+      "Lies north-west of Enniskillen along the B81 route, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Belcoo",
+    "irish": "Béal Cú",
+    "lat": 54.2947,
+    "lng": -7.8689,
+    "admin_name": "Fermanagh",
+    "population": 527,
+    "facts": [
+      "Sits on a narrow land bridge between Upper and Lower Lough Macnean, linked directly to Blacklion across the Cavan border.",
+      "Close to the Marble Arch Caves and Cuilcagh Boardwalk ('Stairway to Heaven'), located in Ulster.",
+      "Lies south-west of Enniskillen along the A4 route, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Newtownbutler",
+    "irish": "An Baile Nua",
+    "lat": 54.1858,
+    "lng": -7.3592,
+    "admin_name": "Fermanagh",
+    "population": 1038,
+    "facts": [
+      "Site of a decisive 1689 Williamite War battle and home to First Fermanaghs GAA club.",
+      "Sits near Upper Lough Erne and Crom Estate right beside the Monaghan border, located in Ulster.",
+      "Anchors the south-eastern corner of its county, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Roslea",
+    "irish": "Ros Liath",
+    "lat": 54.2561,
+    "lng": -7.2028,
+    "admin_name": "Fermanagh",
+    "population": 584,
+    "facts": [
+      "Home to Roslea Shamrocks GAA club and surrounded by drumlin hills and Loughs Eshcleagh and Inver.",
+      "A border village protruding into Monaghan near Slieve Beagh, located in Ulster.",
+      "Lies east of Lisnaskea in the far east of its county, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Tempo",
+    "irish": "An tIompú Deiseal",
+    "lat": 54.3711,
+    "lng": -7.475,
+    "admin_name": "Fermanagh",
+    "population": 589,
+    "facts": [
+      "Its Irish name translates as 'The Right-Hand Turn' and it is home to Tempo Maguires GAA club.",
+      "Nestled in the foothills of Brougher Mountain along the Tempo River, located in Ulster.",
+      "Lies north-east of Enniskillen near the Tyrone border, located in Co. Fermanagh."
+    ]
+  },
+  {
+    "city": "Moycullen",
+    "irish": "Maigh Cuilinn",
+    "lat": 53.3378,
+    "lng": -9.1806,
+    "admin_name": "Galway",
+    "population": 2279,
+    "facts": [
+      "Home to Maigh Cuilinn GAA and Super League basketball, sitting near the western shore of Lough Corrib.",
+      "A fast-growing Gaeltacht commuter village along the N59 road to Connemara, located in Connacht.",
+      "Lies 11 km north-west of the county city, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Headford",
+    "irish": "Áth Cinn",
+    "lat": 53.4686,
+    "lng": -9.1061,
+    "admin_name": "Galway",
+    "population": 1228,
+    "facts": [
+      "Close to the atmospheric 14th-century ruins of Ross Errilly Franciscan Friary and Lough Corrib angling.",
+      "A market town along the N84 route near the Mayo border, located in Connacht.",
+      "Lies north of the county city between Corrandulla and Shrule, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Mountbellew",
+    "irish": "An Creagán",
+    "lat": 53.4792,
+    "lng": -8.4978,
+    "admin_name": "Galway",
+    "population": 925,
+    "facts": [
+      "Home to Ireland's oldest agricultural college (founded by Franciscan brothers in 1904) and Mountbellew-Moylough GAA.",
+      "A planned estate town straddling the Castlegar River in the east of its county, located in Connacht.",
+      "Lies along the N63 route between Roscommon and Galway city, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Dunmore",
+    "irish": "Dún Mór",
+    "lat": 53.6214,
+    "lng": -8.7417,
+    "admin_name": "Galway",
+    "population": 672,
+    "facts": [
+      "Dominated by the medieval ruins of Dunmore Castle and an Augustinian friary along the Sinking River.",
+      "Home to Dunmore MacHales GAA club in the north of its county, located in Connacht.",
+      "Lies north-east of Tuam near the Mayo and Roscommon borders, located in Co. Galway."
+    ]
+  },
+  {
+    "city": "Roundstone",
+    "irish": "Cloch na Rón",
+    "lat": 53.3969,
+    "lng": -9.9169,
+    "admin_name": "Galway",
+    "population": 239,
+    "facts": [
+      "Famous for traditional bodhrán drum-making, Dog's Bay shell-sand beach, and Errisbeg Hill.",
+      "A picturesque Connemara fishing village overlooking Bertraghboy Bay, located in Connacht.",
+      "Lies south-east of Clifden on the far western coast, located in Co. Galway."
+    ]
+  }
+
+  {
     "city": "Virginia",
     "irish": "Achadh an Iúir",
     "lat": 53.8333,

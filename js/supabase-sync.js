@@ -144,3 +144,14 @@ async function syncAllDailyScores(storagePrefix = "eire_daily_") {
 
   return user;
 }
+
+sb.auth.onAuthStateChange(async (event, session) => {
+  if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user) {
+    await syncAllDailyScores("eire_daily_");
+    if (typeof renderUserPill === "function" && typeof refreshDashboardUI === "function") {
+      const authContainer = document.getElementById("auth-controls");
+      if (authContainer) renderUserPill(authContainer, session.user);
+      refreshDashboardUI();
+    }
+  }
+});

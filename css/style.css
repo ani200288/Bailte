@@ -250,39 +250,33 @@ body, html {
    ANIMATION & POST-SCORECARD STATE CONTROL
    ========================================= */
 
-/* Hide target sign, clues, hints & guess button while radar/scorecard animate */
+/* Hide target sign, clues, hints & bottom dock while scorecard is active */
 body.is-animating-result .target-box,
 body.is-animating-result .hints-panel,
 body.is-animating-result .hint-display,
-body.is-animating-result #guess-btn {
+body.is-animating-result .controls-bar {
   display: none !important;
 }
 
-/* Hide entire bottom dock during radar/score tally until Next Town unlocks */
-body.is-animating-result:not(.result-complete) .controls-bar {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 14px);
-}
-
-/* Keep Next Town button hidden until scoring animation completes */
-#next-btn {
-  display: none;
-}
-
-body.result-complete .controls-bar {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, 0);
-}
-
-body.result-complete #next-btn {
+/* Bottom prompt inside scorecard: subtle during tally, emerald pulse when ready */
+.skip-hint {
   display: block;
-  animation: fadeSlide 0.25s ease-out forwards;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.3px;
+  transition: color 0.2s ease;
 }
 
 body.result-complete .skip-hint {
-  display: none;
+  color: #34d399;
+  animation: pulsePrompt 1.8s ease-in-out infinite;
+}
+
+@keyframes pulsePrompt {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 1; }
 }
 
 /* Hide desktop keyboard instructions on touch screens */
@@ -309,7 +303,7 @@ body.result-complete .skip-hint {
   text-align: center;
   z-index: 1001;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-  transition: bottom 0.22s ease;
+  cursor: pointer;
 }
 
 .result-round-label {
@@ -534,14 +528,6 @@ body.result-complete .skip-hint {
   font-weight: 800;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-}
-
-.skip-hint {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.68rem;
-  color: #64748b;
-  letter-spacing: 0.3px;
 }
 
 /* Final Game Scorecard Overlay */
@@ -771,21 +757,17 @@ body.result-complete .skip-hint {
     display: none;
   }
 
-  /* Compact borderless-feel scorecard on mobile */
+  /* Compact borderless-feel scorecard docked cleanly at bottom */
   .result-modal {
     top: auto;
     right: auto;
     left: 50%;
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: max(14px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
     width: calc(100% - 20px);
     max-width: 420px;
-    padding: 10px 12px;
+    padding: 12px 14px;
     border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  body.result-complete .result-modal {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
   }
 
   .reveal-grid {

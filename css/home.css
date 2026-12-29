@@ -1115,3 +1115,39 @@ body {
   text-align: center;
   font-size: 1.05rem;
 }
+/* Custom Dark-Glass Themed Select Dropdowns */
+.lb-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-weight: 700;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 10px;
+  padding: 10px 38px 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px 15px;
+}
+
+.lb-select:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  background-color: rgba(15, 23, 42, 1);
+}
+
+.lb-select:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.lb-select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  padding: 10px;
+}

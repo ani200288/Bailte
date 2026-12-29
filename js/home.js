@@ -6,6 +6,7 @@ let currentLbScope = "global";   // 'global' | 'private' | 'county'
 let currentLbPeriod = "daily";   // 'daily' | 'weekly' | 'monthly'
 let userGroups = [];
 let selectedGroupId = localStorage.getItem(`${STORAGE_PREFIX}selected_group`) || "";
+let isEditingCounty = false;
 
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -51,6 +52,13 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+function getEffectivePlayerName(user) {
+  const custom = localStorage.getItem(`${STORAGE_PREFIX}display_name`);
+  if (custom && custom.trim()) return custom.trim();
+  if (!user) return "Player";
+  return (user.user_metadata?.full_name || user.email || "Player").split(" ")[0];
+}
+
 function switchTab(tabName) {
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -66,6 +74,7 @@ function switchTab(tabName) {
     history.replaceState(null, "", `#${tabName}`);
   }
   if (tabName === "leaderboard") {
+    isEditingCounty = false;
     refreshLeaderboardView();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -119,7 +128,7 @@ function renderGoogleSignInButton(container) {
 }
 
 function renderUserPill(container, user) {
-  const firstName = (user.user_metadata?.full_name || user.email || "Player").split(" ")[0];
+  const displayName = getEffectivePlayerName(user);
   const avatarUrl = user.user_metadata?.avatar_url || "";
   container.innerHTML = "";
 
@@ -137,7 +146,7 @@ function renderUserPill(container, user) {
   }
 
   const nameSpan = document.createElement("span");
-  nameSpan.textContent = firstName;
+  nameSpan.textContent = displayName;
   pill.appendChild(nameSpan);
 
   const signoutBtn = document.createElement("button");
@@ -150,11 +159,12 @@ function renderUserPill(container, user) {
 }
 
 // =========================================
-// LEADERBOARD UI LOGIC
+// LEADERBOARD & PROFILE UI LOGIC
 // =========================================
 
 function setLeaderboardScope(scope) {
   currentLbScope = scope;
+  isEditingCounty = false;
   document.querySelectorAll(".lb-scope-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.scope === scope);
   });
@@ -173,6 +183,25 @@ function onPrivateGroupSelectChange(groupId) {
   selectedGroupId = groupId;
   localStorage.setItem(`${STORAGE_PREFIX}selected_group`, groupId);
   refreshLeaderboardView();
+}
+
+async function handleSaveDisplayName() {
+  const input = document.getElementById("lb-display-name-input");
+  const statusEl = document.getElementById("lb-context-status");
+  if (!input || typeof updateUserDisplayName !== "function") return;
+
+  if (statusEl) statusEl.textContent = "Saving name...";
+  const { error } = await updateUserDisplayName(input.value);
+  if (error) {
+    if (statusEl) statusEl.textContent = error;
+    return;
+  }
+
+  const authContainer = document.getElementById("auth-controls");
+  if (authContainer && currentUser) {
+    renderUserPill(authContainer, currentUser);
+  }
+  await refreshLeaderboardView();
 }
 
 async function handleCreateGroup() {
@@ -231,16 +260,29 @@ function copyGroupInvite(groupName, inviteCode, btnEl) {
   });
 }
 
-async function handleCountySelectChange(county) {
-  const statusEl = document.getElementById("lb-context-status");
-  if (typeof updateUserCounty !== "function") return;
+function toggleEditCounty(showSelect) {
+  isEditingCounty = showSelect;
+  renderLeaderboardContextBox();
+}
 
-  if (statusEl) statusEl.textContent = "Saving county...";
-  const { error } = await updateUserCounty(county);
+async function handleSaveCounty() {
+  const select = document.getElementById("lb-county-select");
+  const statusEl = document.getElementById("lb-context-status");
+  if (!select || typeof updateUserCounty !== "function") return;
+
+  if (!select.value) {
+    if (statusEl) statusEl.textContent = "Please select one of the 32 counties first.";
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "Saving county team...";
+  const { error } = await updateUserCounty(select.value);
   if (error) {
     if (statusEl) statusEl.textContent = error;
     return;
   }
+
+  isEditingCounty = false;
   await refreshLeaderboardView();
 }
 
@@ -248,24 +290,37 @@ async function renderLeaderboardContextBox() {
   const box = document.getElementById("lb-context-box");
   if (!box) return;
 
-  if (currentLbScope === "global") {
-    box.classList.add("hidden");
-    box.innerHTML = "";
-    return;
-  }
-
   box.classList.remove("hidden");
 
   if (!currentUser) {
     const msg =
       currentLbScope === "private"
-        ? "Sign in with Google to create or join a private family & friends leaderboard."
-        : "Sign in with Google to pick your Home County and represent your county team.";
+        ? "Sign in with Google to set your player name and create/join private leagues."
+        : currentLbScope === "county"
+        ? "Sign in with Google to pick your Home County team before competing."
+        : "Sign in with Google to choose your custom player name and appear on the leaderboard.";
     box.innerHTML = `
       <div class="lb-context-row" style="justify-content: space-between;">
         <span style="font-size: 0.84rem; color: #cbd5e1;">${msg}</span>
         <button class="google-signin-btn" onclick="signInWithGoogle()">Sign in</button>
       </div>
+    `;
+    return;
+  }
+
+  const currentName = getEffectivePlayerName(currentUser);
+  const nameEditorHtml = `
+    <div class="lb-context-row">
+      <span style="font-size: 0.82rem; font-weight: 700; color: #94a3b8; white-space: nowrap;">Player Name:</span>
+      <input id="lb-display-name-input" class="lb-input" type="text" maxlength="24" value="${escapeHtml(currentName)}" placeholder="Choose your leaderboard name" />
+      <button class="secondary-btn lb-small-btn" onclick="handleSaveDisplayName()">Save Name</button>
+    </div>
+  `;
+
+  if (currentLbScope === "global") {
+    box.innerHTML = `
+      ${nameEditorHtml}
+      <div id="lb-context-status" class="lb-status-msg"></div>
     `;
     return;
   }
@@ -311,6 +366,7 @@ async function renderLeaderboardContextBox() {
       : "";
 
     box.innerHTML = `
+      ${nameEditorHtml}
       ${selectorHtml}
       <div class="lb-context-row">
         <input id="lb-new-group-name" class="lb-input" type="text" maxlength="32" placeholder="New group name (e.g. Murphy Family)" />
@@ -329,27 +385,39 @@ async function renderLeaderboardContextBox() {
   if (currentLbScope === "county") {
     const myCounty = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
     const countiesList = typeof IRISH_COUNTIES !== "undefined" ? IRISH_COUNTIES : [];
-    box.innerHTML = `
-      <div class="lb-context-row">
-        <span style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0;">Your County Team:</span>
-        <select class="lb-select" aria-label="Choose Your Home County" onchange="handleCountySelectChange(this.value)">
-          <option value="">-- Select your county (32) --</option>
-          ${countiesList
-            .map(
-              (c) =>
-                `<option value="${escapeHtml(c)}" ${c === myCounty ? "selected" : ""}>Co. ${escapeHtml(c)}</option>`
-            )
-            .join("")}
-        </select>
-      </div>
-      <div id="lb-context-status" class="lb-status-msg">
-        ${
-          myCounty
-            ? `Representing Co. ${escapeHtml(myCounty)} — ranked by county average score.`
-            : "Pick a county above so your scores count toward your county's average."
-        }
-      </div>
-    `;
+
+    if (myCounty && !isEditingCounty) {
+      box.innerHTML = `
+        <div class="lb-context-row" style="justify-content: space-between;">
+          <span style="font-size: 0.88rem; font-weight: 700; color: #34d399;">
+            🛡️ Representing Co. ${escapeHtml(myCounty)}
+          </span>
+          <button class="secondary-btn lb-small-btn" onclick="toggleEditCounty(true)">Change County</button>
+        </div>
+        <div id="lb-context-status" class="lb-status-msg">
+          All 32 counties ranked by average score per game.
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="lb-context-row">
+          <span style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0;">Join County Team:</span>
+          <select id="lb-county-select" class="lb-select" aria-label="Choose Your Home County">
+            <option value="">-- Choose 1 of 32 counties --</option>
+            ${countiesList
+              .map(
+                (c) =>
+                  `<option value="${escapeHtml(c)}" ${c === myCounty ? "selected" : ""}>Co. ${escapeHtml(c)}</option>`
+              )
+              .join("")}
+          </select>
+          <button class="play-btn lb-small-btn" onclick="handleSaveCounty()">Save Team</button>
+        </div>
+        <div id="lb-context-status" class="lb-status-msg">
+          Pick your county beforehand to join the team—your scores count toward your county's average.
+        </div>
+      `;
+    }
   }
 }
 
@@ -364,39 +432,54 @@ async function refreshLeaderboardView() {
 
   if (currentLbScope === "county") {
     const myCounty = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
-    const rows =
+    const apiRows =
       typeof fetchCountyLeaderboard === "function"
         ? await fetchCountyLeaderboard(currentLbPeriod, todayStr)
         : [];
 
-    if (!rows || rows.length === 0) {
-      listEl.innerHTML = `
-        <div class="empty-history">
-          <p>No county scores recorded for this timeframe yet.</p>
-          <p style="font-size: 0.82rem; margin-top: 6px;">Select your county above and play today's daily challenge to put your county on top!</p>
-        </div>
-      `;
-      return;
-    }
+    // Merge active county rows with all 32 counties so every county appears in the table
+    const statsByCounty = {};
+    (apiRows || []).forEach((r) => {
+      statsByCounty[r.county] = r;
+    });
 
-    listEl.innerHTML = rows
+    const all32Counties = (typeof IRISH_COUNTIES !== "undefined" ? IRISH_COUNTIES : []).map((c) => {
+      const match = statsByCounty[c];
+      return {
+        county: c,
+        avg_score: match ? Number(match.avg_score || 0) : -1,
+        games_played: match ? Number(match.games_played || 0) : 0,
+        players_count: match ? Number(match.players_count || 0) : 0
+      };
+    });
+
+    all32Counties.sort((a, b) => {
+      if (b.avg_score !== a.avg_score) return b.avg_score - a.avg_score;
+      if (b.games_played !== a.games_played) return b.games_played - a.games_played;
+      return a.county.localeCompare(b.county);
+    });
+
+    listEl.innerHTML = all32Counties
       .map((row, idx) => {
         const isMyCounty = myCounty && row.county === myCounty;
-        const avg = Number(row.avg_score || 0).toLocaleString();
-        const games = Number(row.games_played || 0);
-        const players = Number(row.players_count || 0);
+        const hasGames = row.games_played > 0 && row.avg_score >= 0;
+        const avgDisplay = hasGames ? row.avg_score.toLocaleString() : "—";
+        const subText = hasGames
+          ? `${row.players_count} ${row.players_count === 1 ? "player" : "players"} • ${row.games_played} ${row.games_played === 1 ? "game" : "games"}`
+          : "No games played yet";
+
         return `
-          <div class="lb-row ${isMyCounty ? "is-me" : ""}">
-            <div class="lb-rank">${idx + 1}</div>
+          <div class="lb-row ${isMyCounty ? "is-me" : ""}" style="${hasGames ? "" : "opacity: 0.62;"}">
+            <div class="lb-rank">${hasGames ? idx + 1 : "—"}</div>
             <div class="lb-player">
               <div class="lb-avatar-fallback">${escapeHtml(row.county.slice(0, 2).toUpperCase())}</div>
               <div class="lb-info">
                 <div class="lb-name">Co. ${escapeHtml(row.county)} ${isMyCounty ? "(Your Team)" : ""}</div>
-                <div class="lb-sub">${players} ${players === 1 ? "player" : "players"} • ${games} ${games === 1 ? "game" : "games"}</div>
+                <div class="lb-sub">${subText}</div>
               </div>
             </div>
             <div class="lb-score-col">
-              <div class="lb-points">${avg}</div>
+              <div class="lb-points">${avgDisplay}</div>
               <div class="lb-points-sub">AVG PTS</div>
             </div>
           </div>

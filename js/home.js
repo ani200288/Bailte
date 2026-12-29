@@ -559,7 +559,7 @@ async function refreshLeaderboardView() {
           <div class="lb-row ${isMyCounty ? "is-me" : ""}" style="${hasGames ? "" : "opacity: 0.62;"}">
             <div class="lb-rank">${hasGames ? idx + 1 : "—"}</div>
             <div class="lb-player">
-              <div class="lb-avatar-fallback">${escapeHtml(row.county.slice(0, 2).toUpperCase())}</div>
+              ${renderCountyCrestSvg(row.county)}
               <div class="lb-info">
                 <div class="lb-name">Co. ${escapeHtml(row.county)} ${isMyCounty ? "(Your Team)" : ""}</div>
                 <div class="lb-sub">${subText}</div>

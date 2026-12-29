@@ -12,7 +12,59 @@
       "Straddles the mouth of the River Liffey where it meets the Irish Sea, located in Co. Dublin."
     ]
   },
-    {
+  {
+    "city": "Howth",
+    "irish": "Binn Éadair",
+    "lat": 53.3879,
+    "lng": -6.0653,
+    "admin_name": "Dublin",
+    "population": 8698,
+    "facts": [
+      "Famous for its dramatic cliff walk, bustling fishing harbour, Ireland's Eye offshore island, and the Baily Lighthouse.",
+      "Forms a rocky peninsula enclosing the northern side of a major east-coast bay, located in Leinster.",
+      "Serves as the north-eastern coastal terminus of the DART rail line, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Balbriggan",
+    "irish": "Baile Brigín",
+    "lat": 53.6108,
+    "lng": -6.1819,
+    "admin_name": "Dublin",
+    "population": 24322,
+    "facts": [
+      "Historically world-famous for its fine knitted 'Balbriggan' hosiery and featured in Bram Stoker's 'Dracula'.",
+      "A coastal port and railway town along the River Bracken near the Meath border, located in Leinster.",
+      "The northernmost town in Fingal along the Irish Sea, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Dalkey",
+    "irish": "Deilginis",
+    "lat": 53.2778,
+    "lng": -6.1003,
+    "admin_name": "Dublin",
+    "population": 8154,
+    "facts": [
+      "Its name derives from the Old Norse for 'Thorn Island', home to two medieval fortified town castles and Sorrento Terrace.",
+      "Known for its annual book festival and celebrity residents overlooking the Irish Sea, located in Leinster.",
+      "Sits on the coast between Dún Laoghaire and Killiney, located in Co. Dublin."
+    ]
+  },
+  {
+    "city": "Blanchardstown",
+    "irish": "Baile Bhlainséir",
+    "lat": 53.3881,
+    "lng": -6.3756,
+    "admin_name": "Dublin",
+    "population": 72500,
+    "facts": [
+      "Home to one of Ireland's largest shopping centres, the National Sports Campus, and St. Brigid's GAA nearby.",
+      "A major north-west suburban hub along the River Tolka and M50/N3 interchange, located in Leinster.",
+      "Anchors the western side of Fingal, located in Co. Dublin."
+    ]
+  },
+  {
     "city": "Kanturk",
     "irish": "Ceann Toirc",
     "lat": 52.1767,

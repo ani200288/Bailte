@@ -131,12 +131,12 @@ body {
   }
 }
 
-/* Floating Glass Navbar */
+/* Floating Glass Navbar — 2-Row Balanced Layout */
 .home-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px;
+  padding: 12px 16px;
   background: var(--panel-glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -148,6 +148,7 @@ body {
 }
 
 .nav-brand {
+  order: 1;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -172,19 +173,33 @@ body {
   white-space: nowrap;
 }
 
-/* Top Navigation Tabs */
-.nav-tabs {
+/* Google Auth Controls (Top-Right) */
+.auth-controls {
+  order: 2;
   display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Full-Width Navigation Tabs Row Underneath */
+.nav-tabs {
+  order: 3;
+  flex-basis: 100%;
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .tab-btn {
+  flex: 1;
+  text-align: center;
   background: rgba(30, 41, 59, 0.75);
   color: #cbd5e1;
   border: 1px solid var(--panel-border);
   border-radius: 10px;
-  padding: 7px 11px;
+  padding: 8px 6px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -202,12 +217,6 @@ body {
   border-color: transparent;
   color: #ffffff;
   box-shadow: 0 4px 12px var(--emerald-glow);
-}
-
-/* Google Auth Controls */
-.auth-controls {
-  display: flex;
-  align-items: center;
 }
 
 .google-signin-btn {
@@ -497,6 +506,8 @@ body {
   margin-bottom: 22px;
 }
 
+.step-item {
+  background: rgba(30, 41, 59, 0.5);
 .step-item {
   background: rgba(30, 41, 59, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -975,17 +986,9 @@ body {
 }
 
 @media (max-width: 680px) {
-  .nav-tabs {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .nav-tabs .tab-btn {
-    flex: 1;
-    text-align: center;
-    padding: 6px 6px;
-    font-size: 0.76rem;
+    padding: 6px 4px;
+    font-size: 0.75rem;
   }
 }
 
@@ -1004,10 +1007,12 @@ body {
     grid-template-columns: 135px 1fr;
   }
 }
+
 .county-crest {
   flex-shrink: 0;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
 }
+
 /* Private League Popup Modal */
 .modal-backdrop {
   position: fixed;
@@ -1104,6 +1109,7 @@ body {
   margin-bottom: 6px;
   text-align: center;
 }
+
 .modal-body .lb-input {
   width: 100%;
   box-sizing: border-box;
@@ -1116,7 +1122,7 @@ body {
   font-size: 1.05rem;
 }
 
-/* Custom HTML Dropdown (Bypasses macOS/iOS native <select> popup) */
+/* Custom HTML Dropdown (Bypasses macOS/iOS native select popup) */
 .custom-dd {
   position: relative;
   flex: 1;
@@ -1212,6 +1218,7 @@ body {
   color: #fbbf24;
   font-size: 0.85rem;
 }
+
 /* Auth Loading Pill (Prevents Sign-In Button Flash on Reload) */
 .auth-loading-pill {
   display: inline-flex;

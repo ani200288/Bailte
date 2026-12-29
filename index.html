@@ -12,134 +12,397 @@
     <header class="home-nav">
       <div class="nav-brand">
         <span class="badge">ÉIRE</span>
-        <span class="nav-sub" id="daily-badge-label">Daily #1 • 32 Counties</span>
+        <span class="nav-sub" id="daily-badge-label">Daily #1</span>
       </div>
-      <a href="#how-to-play" class="nav-link" style="white-space: nowrap;">How to Play</a>
+
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+        <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
+        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
+      </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero-card">
-      <span class="hero-kicker">DAILY IRISH GEOGRAPHY & TRIVIA</span>
+    <!-- TAB 1: HOME & HOW TO PLAY -->
+    <div id="tab-home" class="tab-panel active">
+      <section class="hero-card">
+        <span class="hero-kicker">DAILY IRISH GEOGRAPHY & TRIVIA</span>
 
-      <div class="road-sign hero-sign">
-        <span class="sign-irish">Cá bhfuil sé?</span>
-        <h1 class="sign-title">FIND THE PLACE</h1>
-      </div>
-
-      <p class="hero-desc">
-        One 5-round challenge every day across Ireland's cities, towns, and villages.
-        Everyone gets the same 5 places—read the clues, drop your pin, and compare scores.
-      </p>
-
-      <div class="hero-actions">
-        <a href="play.html" class="play-btn" id="hero-play-btn">Play Daily #1</a>
-        <a href="#how-to-play" class="secondary-btn">How to Play</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-pill">
-          <span class="stat-num" id="home-streak-num">0🔥</span>
-          <span class="stat-label">Day Streak</span>
+        <div class="road-sign hero-sign">
+          <span class="sign-irish">Cá bhfuil sé?</span>
+          <h1 class="sign-title">FIND THE PLACE</h1>
         </div>
-        <div class="stat-pill">
-          <span class="stat-num" id="home-played-num">0</span>
-          <span class="stat-label">Played</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-num" id="home-best-num">—</span>
-          <span class="stat-label">Best Score</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- How to Play Section -->
-    <section id="how-to-play" class="howto-card">
-      <div class="section-header">
-        <span class="section-kicker">GAME RULES</span>
-        <h2>How to Play</h2>
-      </div>
+        <p class="hero-desc">
+          One 5-round challenge every day across Ireland's cities, towns, and villages.
+          Everyone gets the same 5 places—read the clues, drop your pin, and compare scores.
+        </p>
 
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <h3>Read the Road Sign & Free Clue</h3>
-            <p>Each round shows a place name on an Irish road sign alongside a free general-knowledge clue covering GAA, history, music, or landmarks.</p>
+        <div class="hero-actions">
+          <a href="play.html" class="play-btn" id="hero-play-btn">Play Daily #1</a>
+          <a href="#how-to-play" class="secondary-btn">How to Play</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
+            <span class="stat-num" id="home-streak-num">0🔥</span>
+            <span class="stat-label">Day Streak</span>
+          </div>
+          <div class="stat-pill" onclick="switchTab('history')" style="cursor: pointer;">
+            <span class="stat-num" id="home-played-num">0</span>
+            <span class="stat-label">Played</span>
+          </div>
+          <div class="stat-pill" onclick="switchTab('stats')" style="cursor: pointer;">
+            <span class="stat-num" id="home-best-num">—</span>
+            <span class="stat-label">Best Score</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-to-play" class="howto-card">
+        <div class="section-header">
+          <span class="section-kicker">GAME RULES</span>
+          <h2>How to Play</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Read the Road Sign & Free Clue</h3>
+              <p>Each round shows a place name on an Irish road sign alongside a free general-knowledge clue covering GAA, history, music, or landmarks.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Use Hints If You're Stuck</h3>
+              <p>Need help narrowing it down? Unlock the <strong>Province Clue (-200 pts)</strong> or highlight the exact county with the <strong>County Clue (-500 pts)</strong>.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Drop Your Pin & Lock It In</h3>
+              <p>Tap or click anywhere on the island of Ireland to drop your pin, drag or tap again to adjust, then hit <strong>Lock In Guess</strong>.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>One Challenge Every Day</h3>
+              <p>Everyone plays the same 5 places each day for up to <strong>10,000 points</strong>. Share your score grid and come back at midnight for the next puzzle.</p>
+            </div>
           </div>
         </div>
 
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <h3>Use Hints If You're Stuck</h3>
-            <p>Need help narrowing it down? Unlock the <strong>Province Clue (-200 pts)</strong> or highlight the exact county with the <strong>County Clue (-500 pts)</strong>.</p>
+        <div class="howto-cta">
+          <a href="play.html" class="play-btn" id="footer-play-btn">Play Daily #1</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: STATISTICS -->
+    <div id="tab-stats" class="tab-panel hidden">
+      <section class="stats-card">
+        <div class="section-header">
+          <span class="section-kicker">YOUR PERFORMANCE</span>
+          <h2>Statistics</h2>
+        </div>
+
+        <div class="stats-grid-4">
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-played">0</span>
+            <span class="stat-label">Played</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-streak">0🔥</span>
+            <span class="stat-label">Current Streak</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-max-streak">0</span>
+            <span class="stat-label">Max Streak</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-avg-score">—</span>
+            <span class="stat-label">Avg Score</span>
           </div>
         </div>
 
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <h3>Drop Your Pin & Lock It In</h3>
-            <p>Tap or click anywhere on the island of Ireland to drop your pin, drag or tap again to adjust, then hit <strong>Lock In Guess</strong>.</p>
-          </div>
+        <div class="dist-section">
+          <h3 class="sub-heading">Rank Distribution</h3>
+          <div id="rank-distribution" class="dist-list"></div>
         </div>
 
-        <div class="step-item">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <h3>One Challenge Every Day</h3>
-            <p>Everyone plays the same 5 places each day for up to <strong>10,000 points</strong>. Share your score grid and come back at midnight for the next puzzle.</p>
+        <div class="round-acc-section">
+          <h3 class="sub-heading">Round Accuracy</h3>
+          <div class="stats-grid-3">
+            <div class="stat-pill">
+              <span class="stat-num" id="stat-best">—</span>
+              <span class="stat-label">Best Game</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num" id="stat-avg-dist">—</span>
+              <span class="stat-label">Avg Distance</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num" id="stat-bullseyes">0</span>
+              <span class="stat-label">Spot Ons (&le;2km)</span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="howto-cta">
-        <a href="play.html" class="play-btn" id="footer-play-btn">Play Daily #1</a>
-      </div>
-    </section>
+    <!-- TAB 3: GAME HISTORY -->
+    <div id="tab-history" class="tab-panel hidden">
+      <section class="history-card">
+        <div class="section-header">
+          <span class="section-kicker">COMPLETED DAILIES</span>
+          <h2>Game History</h2>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </div>
   </main>
 
   <script>
-    (function () {
-      const LAUNCH_DATE = "2026-12-29";
-      const STORAGE_PREFIX = "eire_daily_";
+    const LAUNCH_DATE = "2026-12-29";
+    const STORAGE_PREFIX = "eire_daily_";
 
-      const todayStr = new Intl.DateTimeFormat("en-CA", {
+    function getDublinDateString() {
+      return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Europe/Dublin",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
       }).format(new Date());
+    }
 
+    function getDailyNumber(dateStr) {
       const start = new Date(`${LAUNCH_DATE}T00:00:00Z`);
-      const current = new Date(`${todayStr}T00:00:00Z`);
-      const dailyNum = Math.max(1, Math.floor((current - start) / 86400000) + 1);
+      const current = new Date(`${dateStr}T00:00:00Z`);
+      return Math.max(1, Math.floor((current - start) / 86400000) + 1);
+    }
+
+    function getRankForScore(score) {
+      if (score >= 9200) return "Taoiseach of Townlands";
+      if (score >= 7500) return "True Gael Navigator";
+      if (score >= 5500) return "Cross-Country Regular";
+      if (score >= 3000) return "Sunday Driver";
+      return "Lost in the Bog";
+    }
+
+    function getEmojisForRounds(rounds) {
+      if (!Array.isArray(rounds)) return "";
+      return rounds
+        .map((r) => {
+          if (r.score >= 1750) return "🟩";
+          if (r.score >= 1200) return "🟨";
+          if (r.score >= 600) return "🟧";
+          return "🟥";
+        })
+        .join("");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        const isMatch = panel.id === `tab-${tabName}`;
+        panel.classList.toggle("hidden", !isMatch);
+        panel.classList.toggle("active", isMatch);
+      });
+      if (tabName === "home") {
+        history.replaceState(null, "", window.location.pathname);
+      } else {
+        history.replaceState(null, "", `#${tabName}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getAllCompletedGames() {
+      const games = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(`${STORAGE_PREFIX}state_`)) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key));
+            if (parsed && parsed.completed) {
+              const dateStr = parsed.date || key.replace(`${STORAGE_PREFIX}state_`, "");
+              games.push({
+                ...parsed,
+                date: dateStr,
+                dailyNum: parsed.dailyNum || getDailyNumber(dateStr)
+              });
+            }
+          } catch (e) {}
+        }
+      }
+      return games.sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function copyHistoryShare(dailyNum, score, emojis, btnEl) {
+      const homeUrl = window.location.href.split("#")[0];
+      const text = `Éire Daily #${dailyNum} — ${score.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => {
+          btnEl.textContent = prev;
+        }, 1800);
+      });
+    }
+
+    (function initHomePage() {
+      const todayStr = getDublinDateString();
+      const dailyNum = getDailyNumber(todayStr);
 
       const badgeLabel = document.getElementById("daily-badge-label");
       const heroBtn = document.getElementById("hero-play-btn");
       const footerBtn = document.getElementById("footer-play-btn");
-      const streakEl = document.getElementById("home-streak-num");
-      const playedEl = document.getElementById("home-played-num");
-      const bestEl = document.getElementById("home-best-num");
 
-      if (badgeLabel) badgeLabel.textContent = `Daily #${dailyNum} • 32 Counties`;
+      if (badgeLabel) badgeLabel.textContent = `Daily #${dailyNum}`;
       if (heroBtn) heroBtn.textContent = `Play Daily #${dailyNum}`;
       if (footerBtn) footerBtn.textContent = `Play Daily #${dailyNum}`;
 
+      const completedGames = getAllCompletedGames();
+      let stats = { played: 0, streak: 0, maxStreak: 0 };
       try {
-        const stats = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}stats`) || "null");
+        const storedStats = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}stats`) || "null");
+        if (storedStats) stats = { ...stats, ...storedStats };
+      } catch (e) {}
+
+      const totalGames = Math.max(stats.played || 0, completedGames.length);
+      const streak = stats.streak || 0;
+      const maxStreak = Math.max(stats.maxStreak || 0, streak);
+
+      let bestScore = 0;
+      let totalPointsAll = 0;
+      let totalDistanceAll = 0;
+      let totalRoundsAll = 0;
+      let bullseyes = 0;
+
+      const rankCounts = {
+        "Taoiseach of Townlands": 0,
+        "True Gael Navigator": 0,
+        "Cross-Country Regular": 0,
+        "Sunday Driver": 0,
+        "Lost in the Bog": 0
+      };
+
+      completedGames.forEach((g) => {
+        const sc = Number(g.totalScore) || 0;
+        if (sc > bestScore) bestScore = sc;
+        totalPointsAll += sc;
+        const rName = getRankForScore(sc);
+        if (rankCounts[rName] !== undefined) rankCounts[rName]++;
+
+        if (Array.isArray(g.roundHistory)) {
+          g.roundHistory.forEach((r) => {
+            totalRoundsAll++;
+            totalDistanceAll += Number(r.distance) || 0;
+            if ((Number(r.distance) || 999) <= 2.0) bullseyes++;
+          });
+        }
+      });
+
+      const avgScore = completedGames.length > 0 ? Math.round(totalPointsAll / completedGames.length) : 0;
+      const avgDist = totalRoundsAll > 0 ? (totalDistanceAll / totalRoundsAll).toFixed(1) : null;
+
+      // Update Home Hero Pills
+      document.getElementById("home-streak-num").textContent = `${streak}🔥`;
+      document.getElementById("home-played-num").textContent = totalGames.toLocaleString();
+      document.getElementById("home-best-num").textContent = bestScore > 0 ? bestScore.toLocaleString() : "—";
+
+      // Update Stats Tab
+      document.getElementById("stat-played").textContent = totalGames.toLocaleString();
+      document.getElementById("stat-streak").textContent = `${streak}🔥`;
+      document.getElementById("stat-max-streak").textContent = maxStreak.toLocaleString();
+      document.getElementById("stat-avg-score").textContent = avgScore > 0 ? avgScore.toLocaleString() : "—";
+      document.getElementById("stat-best").textContent = bestScore > 0 ? bestScore.toLocaleString() : "—";
+      document.getElementById("stat-avg-dist").textContent = avgDist !== null ? `${avgDist} km` : "—";
+      document.getElementById("stat-bullseyes").textContent = bullseyes.toLocaleString();
+
+      // Render Rank Distribution Bars
+      const distEl = document.getElementById("rank-distribution");
+      const maxCount = Math.max(1, ...Object.values(rankCounts));
+      distEl.innerHTML = Object.entries(rankCounts)
+        .map(([label, count]) => {
+          const pct = count > 0 ? Math.max(10, Math.round((count / maxCount) * 100)) : 0;
+          return `
+            <div class="dist-row">
+              <span class="dist-label">${label}</span>
+              <div class="dist-bar-track">
+                <div class="dist-bar-fill ${count > 0 ? "has-val" : ""}" style="width: ${pct}%">
+                  <span>${count}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Render Game History List
+      const historyEl = document.getElementById("history-list");
+      if (completedGames.length === 0) {
+        historyEl.innerHTML = `
+          <div class="empty-history">
+            <p>No completed daily challenges yet.</p>
+            <a href="play.html" class="play-btn" style="max-width: 240px; margin-top: 12px;">Play Daily #${dailyNum}</a>
+          </div>
+        `;
+      } else {
+        historyEl.innerHTML = completedGames
+          .map((g) => {
+            const emojis = getEmojisForRounds(g.roundHistory);
+            const rank = getRankForScore(g.totalScore);
+            const roundsHtml = Array.isArray(g.roundHistory)
+              ? g.roundHistory
+                  .map(
+                    (r, idx) => `
+                    <div class="hist-round-row">
+                      <span>${idx + 1}. <strong>${r.name}</strong> (${r.county})</span>
+                      <span>${Number(r.distance).toFixed(1)} km • <strong>${Number(r.score).toLocaleString()}</strong></span>
+                    </div>
+                  `
+                  )
+                  .join("")
+              : "";
+
+            return `
+              <details class="history-item">
+                <summary class="history-summary">
+                  <div class="history-left">
+                    <div class="history-title">Daily #${g.dailyNum} <span class="history-date">${g.date}</span></div>
+                    <div class="history-rank">${rank}</div>
+                    <div class="history-emojis">${emojis}</div>
+                  </div>
+                  <div class="history-right">
+                    <span class="history-score">${g.totalScore.toLocaleString()}</span>
+                    <span class="history-max">/ 10,000</span>
+                    <span class="history-chevron">Details ▾</span>
+                  </div>
+                </summary>
+                <div class="history-details">
+                  ${roundsHtml}
+                  <button class="secondary-btn history-copy-btn" onclick="copyHistoryShare(${g.dailyNum}, ${g.totalScore}, '${emojis}', this)">
+                    Copy Score for WhatsApp
+                  </button>
+                </div>
+              </details>
+            `;
+          })
+          .join("");
+      }
+
+      // Sync Play Button with Today's State
+      try {
         const savedToday = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}state_${todayStr}`) || "null");
-
-        const streak = stats ? (stats.streak || 0) : 0;
-        const played = stats ? (stats.played || 0) : 0;
-        const storedBest = stats ? (stats.bestScore || 0) : 0;
-        const todayScore = (savedToday && savedToday.completed) ? (savedToday.totalScore || 0) : 0;
-        const bestScore = Math.max(storedBest, todayScore);
-
-        if (streakEl) streakEl.textContent = `${streak}🔥`;
-        if (playedEl) playedEl.textContent = played.toLocaleString();
-        if (bestEl) bestEl.textContent = bestScore > 0 ? bestScore.toLocaleString() : "—";
-
         if (savedToday) {
           if (savedToday.completed) {
             const label = `View Today's Score (${savedToday.totalScore.toLocaleString()}) ✓`;
@@ -152,6 +415,12 @@
           }
         }
       } catch (e) {}
+
+      // Open #stats or #history directly if present in URL hash
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash === "stats" || initialHash === "history") {
+        switchTab(initialHash);
+      }
     })();
   </script>
 </body>

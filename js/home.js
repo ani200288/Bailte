@@ -213,6 +213,25 @@ function renderGoogleSignInButton(container) {
     </button>
   `;
 }
+function renderAuthLoadingPill(container) {
+  container.innerHTML = `
+    <div class="auth-loading-pill" aria-label="Checking sign-in status">
+      <span class="auth-spinner"></span>
+      <span>Loading...</span>
+    </div>
+  `;
+}
+
+function hasCachedSupabaseSession() {
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
+      const val = localStorage.getItem(k);
+      if (val && val.includes("access_token")) return true;
+    }
+  }
+  return false;
+}
 
 function renderUserPill(container, user) {
   const displayName = getEffectivePlayerName(user);
@@ -351,12 +370,32 @@ async function handleSaveDisplayName() {
   }
 
   isEditingName = false;
-  const authContainer = document.getElementById("auth-controls");
-  if (authContainer && currentUser) {
-    renderUserPill(authContainer, currentUser);
+    const authContainer = document.getElementById("auth-controls");
+  if (authContainer && typeof syncAllDailyScores === "function") {
+    if (hasCachedSupabaseSession()) {
+      renderAuthLoadingPill(authContainer);
+    } else {
+      renderGoogleSignInButton(authContainer);
+    }
+
+    try {
+      const user = await syncAllDailyScores(STORAGE_PREFIX);
+      if (user) {
+        currentUser = user;
+        renderUserPill(authContainer, user);
+        refreshDashboardUI();
+        if (currentLbScope !== "global") {
+          refreshLeaderboardView();
+        }
+      } else {
+        renderGoogleSignInButton(authContainer);
+      }
+    } catch (err) {
+      console.warn("Supabase sync skipped:", err);
+      renderGoogleSignInButton(authContainer);
+    }
   }
-  await refreshLeaderboardView();
-}
+
 
 async function handleCreateGroup() {
   const input = document.getElementById("lb-new-group-name");

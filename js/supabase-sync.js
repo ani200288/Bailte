@@ -1,5 +1,5 @@
 // Replace these two values from Supabase Dashboard -> Project Settings -> API
-const SUPABASE_URL = "https://pywuywhhwoybldmnofab.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Z4XL4J1qzNTDQwjlCaUVbw_12nfhowW";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);

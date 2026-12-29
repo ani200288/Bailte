@@ -190,7 +190,7 @@ function getAllCompletedGames() {
 
 function copyHistoryShare(dailyNum, score, emojis, btnEl) {
   const homeUrl = window.location.href.split("#")[0];
-  const text = `Éire Daily #${dailyNum} — ${score.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+  const text = `ÉirePin #${dailyNum} — ${score.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
   navigator.clipboard.writeText(text).then(() => {
     const prev = btnEl.textContent;
     btnEl.textContent = "Copied!";

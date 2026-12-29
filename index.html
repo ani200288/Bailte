@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
+  <!-- Full-Screen 32-County Ireland Vector Map Backdrop -->
+  <canvas id="bg-ireland-canvas" aria-hidden="true"></canvas>
+
   <div class="page-frame">
     <!-- Left Desktop AdSense Rail (160x600) -->
     <aside class="ad-rail" aria-label="Advertisement">
@@ -286,6 +289,124 @@
       });
     }
 
+    // Render Real 32-County Vector Map from ireland.geojson onto Background Canvas
+    (function renderIrelandBackdrop() {
+      const canvas = document.getElementById("bg-ireland-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let geoPolygons = [];
+
+      function extractPolygons(geojson) {
+        const polys = [];
+        const features = geojson.features || [geojson];
+        features.forEach((f) => {
+          const geom = f.geometry || f;
+          if (!geom) return;
+          if (geom.type === "Polygon") {
+            polys.push(geom.coordinates);
+          } else if (geom.type === "MultiPolygon") {
+            geom.coordinates.forEach((p) => polys.push(p));
+          }
+        });
+        return polys;
+      }
+
+      const ambientPins = [
+        [53.3498, -6.2603],
+        [51.8985, -8.4756],
+        [53.2707, -9.0568],
+        [54.5973, -5.9301],
+        [52.6638, -8.6267],
+        [54.2766, -8.4761],
+        [55.0068, -7.3183],
+        [52.2593, -7.1101],
+        [54.1139, -9.1561],
+        [52.0599, -9.5044]
+      ];
+
+      function draw() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        if (geoPolygons.length === 0) return;
+
+        const minLng = -10.75;
+        const maxLng = -5.25;
+        const minLat = 51.3;
+        const maxLat = 55.5;
+        const midLatRad = (53.4 * Math.PI) / 180;
+        const cosLat = Math.cos(midLatRad);
+
+        const mapWidthUnits = (maxLng - minLng) * cosLat;
+        const mapHeightUnits = maxLat - minLat;
+
+        const targetH = h * 0.92;
+        const targetW = w * 0.85;
+        const scale = Math.min(targetW / mapWidthUnits, targetH / mapHeightUnits);
+
+        const drawnW = mapWidthUnits * scale;
+        const drawnH = mapHeightUnits * scale;
+        const offsetX = (w - drawnW) / 2;
+        const offsetY = (h - drawnH) / 2;
+
+        function project(lng, lat) {
+          const x = offsetX + (lng - minLng) * cosLat * scale;
+          const y = offsetY + (maxLat - lat) * scale;
+          return [x, y];
+        }
+
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+
+        geoPolygons.forEach((poly) => {
+          ctx.beginPath();
+          poly.forEach((ring) => {
+            ring.forEach(([lng, lat], idx) => {
+              const [x, y] = project(lng, lat);
+              if (idx === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+          });
+
+          ctx.fillStyle = "rgba(16, 185, 129, 0.11)";
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(52, 211, 153, 0.32)";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        });
+
+        ambientPins.forEach(([lat, lng]) => {
+          const [x, y] = project(lng, lat);
+          ctx.beginPath();
+          ctx.arc(x, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.16)";
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.65)";
+          ctx.fill();
+        });
+      }
+
+      fetch("ireland.geojson")
+        .then((res) => res.json())
+        .then((data) => {
+          geoPolygons = extractPolygons(data);
+          draw();
+        })
+        .catch(() => {});
+
+      window.addEventListener("resize", draw);
+    })();
+
     (function initHomePage() {
       const todayStr = getDublinDateString();
       const dailyNum = getDailyNumber(todayStr);
@@ -342,12 +463,10 @@
       const avgScore = completedGames.length > 0 ? Math.round(totalPointsAll / completedGames.length) : 0;
       const avgDist = totalRoundsAll > 0 ? (totalDistanceAll / totalRoundsAll).toFixed(1) : null;
 
-      // Update Home Hero Pills
       document.getElementById("home-streak-num").textContent = `${streak}🔥`;
       document.getElementById("home-played-num").textContent = totalGames.toLocaleString();
       document.getElementById("home-best-num").textContent = bestScore > 0 ? bestScore.toLocaleString() : "—";
 
-      // Update Stats Tab
       document.getElementById("stat-played").textContent = totalGames.toLocaleString();
       document.getElementById("stat-streak").textContent = `${streak}🔥`;
       document.getElementById("stat-max-streak").textContent = maxStreak.toLocaleString();
@@ -356,7 +475,6 @@
       document.getElementById("stat-avg-dist").textContent = avgDist !== null ? `${avgDist} km` : "—";
       document.getElementById("stat-bullseyes").textContent = bullseyes.toLocaleString();
 
-      // Render Rank Distribution Bars
       const distEl = document.getElementById("rank-distribution");
       const maxCount = Math.max(1, ...Object.values(rankCounts));
       distEl.innerHTML = Object.entries(rankCounts)
@@ -375,7 +493,6 @@
         })
         .join("");
 
-      // Render Game History List
       const historyEl = document.getElementById("history-list");
       if (completedGames.length === 0) {
         historyEl.innerHTML = `

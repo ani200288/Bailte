@@ -370,31 +370,12 @@ async function handleSaveDisplayName() {
   }
 
   isEditingName = false;
-    const authContainer = document.getElementById("auth-controls");
-  if (authContainer && typeof syncAllDailyScores === "function") {
-    if (hasCachedSupabaseSession()) {
-      renderAuthLoadingPill(authContainer);
-    } else {
-      renderGoogleSignInButton(authContainer);
-    }
-
-    try {
-      const user = await syncAllDailyScores(STORAGE_PREFIX);
-      if (user) {
-        currentUser = user;
-        renderUserPill(authContainer, user);
-        refreshDashboardUI();
-        if (currentLbScope !== "global") {
-          refreshLeaderboardView();
-        }
-      } else {
-        renderGoogleSignInButton(authContainer);
-      }
-    } catch (err) {
-      console.warn("Supabase sync skipped:", err);
-      renderGoogleSignInButton(authContainer);
-    }
+  const authContainer = document.getElementById("auth-controls");
+  if (authContainer && currentUser) {
+    renderUserPill(authContainer, currentUser);
   }
+  await refreshLeaderboardView();
+}
 
 
 async function handleCreateGroup() {

@@ -1319,3 +1319,32 @@ body {
   border-radius: 6px;
   flex-shrink: 0;
 }
+@media (max-width: 520px) {
+  /* Wrap long rank names like "Taoiseach of Townlands" cleanly */
+  .dist-row {
+    grid-template-columns: 140px 1fr;
+    gap: 10px;
+  }
+
+  .dist-label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25;
+    font-size: 0.76rem;
+  }
+
+  /* Keep "56.9 km" on one single line in Round Accuracy */
+  .stats-grid-3 {
+    gap: 8px;
+  }
+
+  .stats-grid-3 .stat-pill {
+    padding: 10px 4px;
+  }
+
+  .stats-grid-3 .stat-num {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+}

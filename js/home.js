@@ -82,18 +82,15 @@ function renderCountyCrestSvg(county) {
       </defs>
       <g clip-path="url(#${clipId})">
         ${patternSvg}
-        <rect x="0" y="0" width="36" height="40" fill="rgba(9, 15, 23, 0.22)" />
+        <polygon points="0,0 36,0 0,24" fill="rgba(255, 255, 255, 0.14)" />
+        <rect x="0" y="0" width="36" height="40" fill="rgba(9, 15, 23, 0.14)" />
       </g>
       <path d="M4 3 H32 V19 C32 29 18 37 18 37 C18 37 4 29 4 19 Z"
             fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
-      <text x="18" y="22.5" text-anchor="middle"
-            font-size="9.2" font-weight="900" letter-spacing="0.4"
-            fill="#ffffff" stroke="#090f17" stroke-width="2.6" paint-order="stroke">
-        ${theme.code}
-      </text>
     </svg>
   `;
 }
+
 
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {

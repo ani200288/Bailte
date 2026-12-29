@@ -13,6 +13,188 @@
     ]
   },
   {
+    "city": "Waterville",
+    "irish": "An Coireán",
+    "lat": 51.8256,
+    "lng": -10.1725,
+    "admin_name": "Kerry",
+    "population": 546,
+    "facts": [
+      "Famous as the favourite summer holiday retreat of silent-film star Charlie Chaplin and home to two renowned links golf courses.",
+      "Sits on a narrow isthmus separating Ballinskelligs Bay from freshwater Lough Currane, located in Munster.",
+      "Lies along the Ring of Kerry on the western coast of the Iveragh Peninsula, located in Co. Kerry."
+    ]
+  },
+  {
+    "city": "Straffan",
+    "irish": "Teach Srafáin",
+    "lat": 53.3108,
+    "lng": -6.6056,
+    "admin_name": "Kildare",
+    "population": 1030,
+    "facts": [
+      "Home to the K Club luxury golf resort, which hosted the 2006 Ryder Cup, and the Steam Museum.",
+      "Sits along the River Liffey between Celbridge and Clane, located in Leinster.",
+      "Lies north-east of Naas in the north-east of its county, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Prosperous",
+    "irish": "An Chorrchoill",
+    "lat": 53.2889,
+    "lng": -6.7539,
+    "admin_name": "Kildare",
+    "population": 2333,
+    "facts": [
+      "Founded in 1780 as an industrial cotton-manufacturing town and site of a major 1798 United Irishmen victory.",
+      "Home to Caragh and Prosperous GAA clubs near the edge of the Bog of Allen, located in Leinster.",
+      "Lies west of Clane and north-west of Naas, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Rathangan",
+    "irish": "Ráth Iomgháin",
+    "lat": 53.2219,
+    "lng": -6.9936,
+    "admin_name": "Kildare",
+    "population": 3263,
+    "facts": [
+      "Straddles the Grand Canal and Slate River on the edge of the Bog of Allen.",
+      "Site of a 1798 Rebellion skirmish and home to Rathangan GAA club, located in Leinster.",
+      "Lies north-west of Kildare town near the Offaly border, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Kilcullen",
+    "irish": "Cill Chuilinn",
+    "lat": 53.1303,
+    "lng": -6.7436,
+    "admin_name": "Kildare",
+    "population": 3873,
+    "facts": [
+      "Close to the ancient Iron Age royal hillfort of Dún Ailinne and Old Kilcullen's monastic round tower stump.",
+      "Straddles the River Liffey along the M9 motorway south of Newbridge, located in Leinster.",
+      "Lies south-west of Naas near the Wicklow border, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Kill",
+    "irish": "An Chill",
+    "lat": 53.2503,
+    "lng": -6.5928,
+    "admin_name": "Kildare",
+    "population": 3818,
+    "facts": [
+      "Famous for its equestrian auction complex (Goffs) and historic hilltop church ruins.",
+      "Sits right beside the N7 dual carriageway between Rathcoole and Naas, located in Leinster.",
+      "Lies near the eastern county border with Dublin, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Allenwood",
+    "irish": "Fiodh Alúine",
+    "lat": 53.2856,
+    "lng": -6.8669,
+    "admin_name": "Kildare",
+    "population": 1929,
+    "facts": [
+      "Historically home to a famous peat-fired electricity generating station powered by surrounding bogs.",
+      "Sits along the Grand Canal near the Hill of Allen, mythical seat of Fionn mac Cumhaill, located in Leinster.",
+      "Lies between Prosperous and Edenderry in the north-west of its county, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Derrinturn",
+    "irish": "Doire an tSoirn",
+    "lat": 53.3397,
+    "lng": -6.9394,
+    "admin_name": "Kildare",
+    "population": 1938,
+    "facts": [
+      "The main village in the Carbury parish, close to Trinity Well—the source of the River Boyne.",
+      "Sits on the edge of the Bog of Allen near Carbury Castle ruins, located in Leinster.",
+      "Lies in the far north-west corner of its county near Edenderry, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Ballymore Eustace",
+    "irish": "Baile Mór na nIústásach",
+    "lat": 53.1289,
+    "lng": -6.6131,
+    "admin_name": "Kildare",
+    "population": 1037,
+    "facts": [
+      "Features a historic six-arch stone bridge over the River Liffey just downstream from Poulaphouca Reservoir.",
+      "Home to Russborough House nearby and Ballymore Eustace GAA club, located in Leinster.",
+      "Lies on the eastern edge of its county right beside the Wicklow border, located in Co. Kildare."
+    ]
+  },
+  {
+    "city": "Callan",
+    "irish": "Callainn",
+    "lat": 52.5447,
+    "lng": -7.3908,
+    "admin_name": "Kilkenny",
+    "population": 2678,
+    "facts": [
+      "Hometown of Christian Brothers founder Edmund Ignatius Rice and diarist Amhlaoibh Ó Súilleabháin.",
+      "Home to John Lockes GAA club along the King's River, located in Leinster.",
+      "Lies south-west of the county city near the Tipperary border, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Ballyragget",
+    "irish": "Béal Átha Ragad",
+    "lat": 52.7889,
+    "lng": -7.3333,
+    "admin_name": "Kilkenny",
+    "population": 1166,
+    "facts": [
+      "Dominated by a 15th-century Butler tower house and famous for its major Glanbia dairy processing plant.",
+      "Home to St. Patrick's hurling club along the River Nore, located in Leinster.",
+      "Lies north of the county city between Freshford and Durrow, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Urlingford",
+    "irish": "Áth na nUrlainn",
+    "lat": 52.7219,
+    "lng": -7.5808,
+    "admin_name": "Kilkenny",
+    "population": 1170,
+    "facts": [
+      "Anchored by a medieval ruined castle and Augustinian priory along the old Dublin-to-Cork coach route.",
+      "Home to Emeralds hurling club near the Tipperary border, located in Leinster.",
+      "Lies in the north-west corner of its county beside the M8 motorway, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Freshford",
+    "irish": "Achadh Úr",
+    "lat": 52.7333,
+    "lng": -7.3992,
+    "admin_name": "Kilkenny",
+    "population": 785,
+    "facts": [
+      "Famous for St. Lachtain's Church, which boasts one of Ireland's finest carved Romanesque sandstone doorways.",
+      "Home to St. Lachtain's hurling club along the Nuenna River, located in Leinster.",
+      "Lies north-west of the county city along the R693, located in Co. Kilkenny."
+    ]
+  },
+  {
+    "city": "Bennettsbridge",
+    "irish": "Droichead Binéid",
+    "lat": 52.5919,
+    "lng": -7.1819,
+    "admin_name": "Kilkenny",
+    "population": 931,
+    "facts": [
+      "World-famous for Nicholas Mosse handmade pottery housed in a restored 18th-century stone mill.",
+      "Home to Bennettsbridge hurling club straddling the River Nore, located in Leinster.",
+      "Lies 9 km south-east of the county city between Kilkenny and Thomastown, located in Co. Kilkenny."
+    ]
+  }
+  {
     "city": "Newtownards",
     "irish": "Baile Nua na hArda",
     "lat": 54.5914,

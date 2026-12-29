@@ -1,4 +1,61 @@
+// Daily Challenge Config (Irish Time)
+const LAUNCH_DATE = "2026-12-29"; // Puzzle #1 launch date
+const STORAGE_PREFIX = "eire_daily_";
+
+function getDublinDateString() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Dublin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function getDailyNumber(dateStr) {
+  const start = new Date(`${LAUNCH_DATE}T00:00:00Z`);
+  const current = new Date(`${dateStr}T00:00:00Z`);
+  const diffDays = Math.floor((current - start) / 86400000);
+  return Math.max(1, diffDays + 1);
+}
+
+// Deterministic seeded PRNG (Mulberry32)
+function createSeededRandom(seedStr) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return function () {
+    h += 0x6d2b79f5;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pickDailyTowns(townList, dateStr, count = 5) {
+  const rng = createSeededRandom(`daily-ireland-${dateStr}`);
+  const pool = [...townList];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const selected = [];
+  const usedCounties = new Set();
+  for (const item of pool) {
+    if (!usedCounties.has(item.county)) {
+      selected.push(item);
+      usedCounties.add(item.county);
+      if (selected.length === count) break;
+    }
+  }
+  return selected.length === count ? selected : pool.slice(0, count);
+}
+
 // Game State
+const TODAY_STR = getDublinDateString();
+const TODAY_NUM = getDailyNumber(TODAY_STR);
+
 let allTowns = [];
 let gameTowns = [];
 let roundHistory = [];
@@ -13,6 +70,7 @@ let distanceTooltip = null;
 let roundSubmitted = false;
 let ignoreMapClicksUntil = 0;
 let irelandLayer = null;
+let countdownInterval = null;
 
 // 1. Initialize Custom Vector Map
 const map = L.map("map", {
@@ -31,9 +89,9 @@ const map = L.map("map", {
 });
 
 const defaultMapStyle = {
-  fillColor: "#15803d", // Rich emerald green
+  fillColor: "#15803d",
   fillOpacity: 0.92,
-  color: "#052e16",     // Crisp deep forest county borders
+  color: "#052e16",
   weight: 1.2
 };
 
@@ -136,17 +194,38 @@ Promise.all([
       })
       .filter((t) => t.name && !isNaN(t.lat) && !isNaN(t.lng));
 
-    startNewGame();
+    initDailyGame();
   })
   .catch((err) => {
     console.error("Error loading map or town files:", err);
     document.getElementById("town-name").textContent = "Error loading files";
   });
 
-// Start a 5-Round Game
-function startNewGame() {
-  const shuffled = [...allTowns].sort(() => 0.5 - Math.random());
-  gameTowns = shuffled.slice(0, 5);
+// Initialize Today's Daily Challenge (Resumes in-progress or locks if completed)
+function initDailyGame() {
+  gameTowns = pickDailyTowns(allTowns, TODAY_STR, 5);
+
+  const savedRaw = localStorage.getItem(`${STORAGE_PREFIX}state_${TODAY_STR}`);
+  if (savedRaw) {
+    try {
+      const saved = JSON.parse(savedRaw);
+      roundHistory = Array.isArray(saved.roundHistory) ? saved.roundHistory : [];
+      totalScore = Number(saved.totalScore) || 0;
+      currentRound = roundHistory.length;
+      document.getElementById("total-score").textContent = totalScore.toLocaleString();
+
+      if (saved.completed || currentRound >= gameTowns.length) {
+        showFinalScorecard(true);
+        return;
+      }
+
+      loadRound();
+      return;
+    } catch (e) {
+      console.warn("Could not parse saved daily state:", e);
+    }
+  }
+
   roundHistory = [];
   currentRound = 0;
   totalScore = 0;
@@ -156,7 +235,54 @@ function startNewGame() {
   loadRound();
 }
 
-// Listen for Map Clicks (ignoring ghost taps from "Tap anywhere to continue")
+function saveDailyProgress(isCompleted) {
+  const payload = {
+    date: TODAY_STR,
+    dailyNum: TODAY_NUM,
+    totalScore: totalScore,
+    roundHistory: roundHistory,
+    completed: isCompleted
+  };
+  localStorage.setItem(`${STORAGE_PREFIX}state_${TODAY_STR}`, JSON.stringify(payload));
+
+  if (isCompleted) {
+    updateStreakStats();
+  }
+}
+
+function updateStreakStats() {
+  const statsRaw = localStorage.getItem(`${STORAGE_PREFIX}stats`);
+  let stats = { played: 0, streak: 0, maxStreak: 0, lastCompletedDate: null };
+  if (statsRaw) {
+    try {
+      stats = { ...stats, ...JSON.parse(statsRaw) };
+    } catch (e) {}
+  }
+
+  if (stats.lastCompletedDate === TODAY_STR) return stats;
+
+  const yesterday = new Date(`${TODAY_STR}T12:00:00Z`);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  const yesterdayStr = yesterday.toISOString().slice(0, 10);
+
+  stats.played += 1;
+  stats.streak = stats.lastCompletedDate === yesterdayStr ? stats.streak + 1 : 1;
+  stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+  stats.lastCompletedDate = TODAY_STR;
+
+  localStorage.setItem(`${STORAGE_PREFIX}stats`, JSON.stringify(stats));
+  return stats;
+}
+
+function getStreakStats() {
+  try {
+    return JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}stats`)) || { played: 0, streak: 0, maxStreak: 0 };
+  } catch (e) {
+    return { played: 0, streak: 0, maxStreak: 0 };
+  }
+}
+
+// Listen for Map Clicks
 map.on("click", (e) => {
   if (roundSubmitted || gameTowns.length === 0) return;
   if (performance.now() < ignoreMapClicksUntil) return;
@@ -178,19 +304,14 @@ function loadRound() {
   roundSubmitted = false;
   hintPenalty = 0;
 
-  // Swallow the trailing synthetic click event from tapping to advance
   ignoreMapClicksUntil = performance.now() + 350;
-
-  // Restore full gameplay UI (top sign, clues, hints, guess button)
   document.body.classList.remove("is-animating-result", "result-complete");
 
-  // Reset County Highlight Styles
   if (irelandLayer) {
     irelandLayer.eachLayer((layer) => layer.setStyle(defaultMapStyle));
   }
 
-  // Reset UI & Update Bilingual Road Sign + Free Fact 1
-  document.getElementById("round-indicator").textContent = `Round ${currentRound + 1} / ${gameTowns.length}`;
+  document.getElementById("round-indicator").textContent = `#${TODAY_NUM} • Round ${currentRound + 1} / ${gameTowns.length}`;
 
   const irishEl = document.getElementById("town-irish");
   const englishEl = document.getElementById("town-name");
@@ -218,7 +339,6 @@ function loadRound() {
   hintDisplay.classList.add("hidden");
   hintDisplay.innerHTML = "";
 
-  // Re-enable Bailte hint buttons & restore point-cost badges
   const btn2 = document.getElementById("hint-fact2");
   const btn3 = document.getElementById("hint-fact3");
   btn2.disabled = false;
@@ -226,7 +346,6 @@ function loadRound() {
   btn3.disabled = false;
   btn3.querySelector(".hint-cost").textContent = "-500";
 
-  // Clear previous map markers, lines, and tooltip layers
   if (userPin) map.removeLayer(userPin);
   if (targetPin) map.removeLayer(targetPin);
   if (distanceLine) map.removeLayer(distanceLine);
@@ -241,7 +360,7 @@ function loadRound() {
   map.setView([53.4, -7.9], 7);
 }
 
-// 4. Progressive 3-Fact Hints (Fact 1 = Free, Fact 2 = -200, Fact 3 = -500)
+// 4. Progressive 3-Fact Hints
 function useHint(tier) {
   if (roundSubmitted) return;
   const town = gameTowns[currentRound];
@@ -276,9 +395,9 @@ function useHint(tier) {
   }
 }
 
-// Bilingual Rank Tiers (Ordered Highest -> Lowest)
+// Bilingual Rank Tiers
 const REVEAL_TIERS = [
-  { maxKm: 2, label: "BAILTE — Ar Fheabhas!" },
+  { maxKm: 2, label: "SPOT ON — Ar Fheabhas!" },
   { maxKm: 15, label: "Same Parish — Go Hiontach!" },
   { maxKm: 40, label: "Down the Road — Ceart Go Leor" },
   { maxKm: 100, label: "Wrong County — Ó Mo Dhia!" },
@@ -289,7 +408,6 @@ function getTierIndexForDistance(km) {
   return REVEAL_TIERS.findIndex((t) => km <= t.maxKm);
 }
 
-// Responsive viewport padding so pins & line stay clear of the result card
 function getResultViewportPadding() {
   const isMobile = window.innerWidth <= 640;
   if (isMobile) {
@@ -304,7 +422,6 @@ function getResultViewportPadding() {
   };
 }
 
-// Scoring helper: <= 2.0 km = full 2,000 pts (minus hints)
 function calculateRoundScore(distanceKm, hintPenalty) {
   const BULLSEYE_KM = 2.0;
   if (distanceKm <= BULLSEYE_KM) {
@@ -314,12 +431,12 @@ function calculateRoundScore(distanceKm, hintPenalty) {
   const rawScore = Math.round(2000 * Math.exp(-adjustedKm / 75));
   return Math.max(0, rawScore - hintPenalty);
 }
-// 6. Submit Guess & Run Smooth Frame -> Bailte Line-Draw Sequence
+
+// 6. Submit Guess & Run Smooth Frame -> Line-Draw Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
 
-  // Hide target sign, clues, hints, and bottom bar while scorecard is active
   document.body.classList.add("is-animating-result");
   document.body.classList.remove("result-complete");
 
@@ -327,23 +444,23 @@ function submitGuess() {
   const guessCoords = userPin.getLatLng();
   const targetLatLng = new L.LatLng(town.lat, town.lng);
 
-  // Exact geodesic distance in meters & kilometers
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
-  // High-Score Formula: <= 2.0 km = 2,000 pts, minus distance decay & hint penalties
   const finalRoundScore = calculateRoundScore(distanceKm, hintPenalty);
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
 
-  // Record round for final scorecard
+  // Record & persist immediately so refreshing mid-game can't replay this round
   roundHistory.push({
     name: town.name,
     county: town.county,
     distance: distanceKm,
     score: finalRoundScore
   });
+  totalScore += finalRoundScore;
+  const isFinalRound = roundHistory.length >= gameTowns.length;
+  saveDailyProgress(isFinalRound);
 
-  // Ensure at least a 25 km view window so bullseye guesses still show county/coast context
   const pad = getResultViewportPadding();
   const minContextBounds = guessCoords.toBounds(25000);
   const pinBounds = L.latLngBounds([guessCoords, targetLatLng]).extend(minContextBounds);
@@ -358,7 +475,6 @@ function submitGuess() {
   let pointerDownPos = null;
   let lineTipMarker = null;
 
-  // 1. Quickly & smoothly frame both pins first so the map is steady while the line draws
   map.fitBounds(pinBounds, {
     paddingTopLeft: pad.topLeft,
     paddingBottomRight: pad.bottomRight,
@@ -367,13 +483,11 @@ function submitGuess() {
     duration: 0.65
   });
 
-  // Reveal target county & destination pin immediately so the line draws toward a clear target
   highlightCountyOnMap(town.county, "#f59e0b");
   targetPin = L.marker(targetLatLng, { icon: targetIcon })
     .addTo(map)
     .bindPopup(`<b>${town.name}</b> (${town.county})`);
 
-  // Prepare UI Reveal Card
   const modal = document.getElementById("result-modal");
   const roundLabel = document.getElementById("result-round-label");
   const tierBadge = document.getElementById("tier-badge");
@@ -390,7 +504,6 @@ function submitGuess() {
   skipHintEl.innerHTML = `Tap anywhere<span class="desktop-only-hint"> or press Space</span> to skip`;
   skipHintEl.classList.remove("hidden");
 
-  // Populate Round Header & Fingerpost Town Names
   roundLabel.textContent = `ROUND ${currentRound + 1} RESULT`;
   signEnglish.textContent = town.name.toUpperCase();
   if (town.irish && town.irish.toLowerCase() !== town.name.toLowerCase()) {
@@ -400,7 +513,6 @@ function submitGuess() {
     signIrish.style.display = "none";
   }
 
-  // Reset classes for fresh round (start cleanly at 0)
   let activeTierIdx = 0;
   let isSlashing = false;
   tierBadge.className = "tier-badge";
@@ -413,7 +525,6 @@ function submitGuess() {
   signDistance.textContent = "0.0 km";
   detailsEl.innerHTML = `Measuring route to ${town.name}...`;
 
-  // Bailte-themed SVG route lines (emerald road-sign glow + warm gold dashed path)
   const lineRenderer = L.svg();
 
   distanceLineGlow = L.polyline([guessCoords, guessCoords], {
@@ -435,7 +546,6 @@ function submitGuess() {
     interactive: false
   }).addTo(map);
 
-  // Glowing leading dot that travels along the tip of the line
   lineTipMarker = L.circleMarker(guessCoords, {
     renderer: lineRenderer,
     radius: 5,
@@ -446,17 +556,17 @@ function submitGuess() {
     interactive: false
   }).addTo(map);
 
-  const CAMERA_SETTLE_MS = 450; // Let camera finish positioning before drawing line
-  const DRAW_DURATION = 2200;   // Crisp 2.2s line draw across steady map
+  const CAMERA_SETTLE_MS = 450;
+  const DRAW_DURATION = 2200;
   const startTime = performance.now() + CAMERA_SETTLE_MS;
 
   function updateScoreColor(currentPts) {
     if (currentPts >= 1400) {
-      scoreNum.style.color = "#34d399"; // Emerald green
+      scoreNum.style.color = "#34d399";
     } else if (currentPts >= 600) {
-      scoreNum.style.color = "#fbbf24"; // Warm gold
+      scoreNum.style.color = "#fbbf24";
     } else {
-      scoreNum.style.color = "#f87171"; // Coral red
+      scoreNum.style.color = "#f87171";
     }
   }
 
@@ -490,7 +600,6 @@ function submitGuess() {
 
     map.stop();
 
-    // Remove leading tip dot and lock full Bailte emerald + gold line
     if (lineTipMarker) {
       map.removeLayer(lineTipMarker);
       lineTipMarker = null;
@@ -508,17 +617,14 @@ function submitGuess() {
     signDistance.textContent =
       distanceKm < 1 ? `${distanceMeters.toFixed(0)} m` : `${distanceKm.toFixed(1)} km`;
 
-    // Swap prompt inside scorecard to "Tap anywhere to continue"
     const isLastRound = currentRound === gameTowns.length - 1;
     skipHintEl.innerHTML = isLastRound
       ? `Tap anywhere<span class="desktop-only-hint"> or press Space</span> to see final score`
-      : `Tap anywhere<span class="desktop-only-hint"> or press Space</span> for next town →`;
+      : `Tap anywhere<span class="desktop-only-hint"> or press Space</span> for next place →`;
     skipHintEl.classList.remove("hidden");
 
-    totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
 
-    // Place themed distance pill offset ABOVE the midpoint so short pins stay clear
     const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
     const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
     distanceTooltip = L.marker([midLat, midLng], {
@@ -540,7 +646,6 @@ function submitGuess() {
 
     document.body.classList.add("result-complete");
 
-    // Ensure final bounds match cleanly
     const finalPad = getResultViewportPadding();
     map.fitBounds(pinBounds, {
       paddingTopLeft: finalPad.topLeft,
@@ -549,7 +654,6 @@ function submitGuess() {
       animate: false
     });
 
-    // Brief 250ms debounce so a skip-tap doesn't immediately jump to the next round
     setTimeout(() => {
       readyForNext = true;
     }, 250);
@@ -602,11 +706,9 @@ function submitGuess() {
     document.addEventListener("pointerup", onPointerUp, true);
   }, 120);
 
-  // 60fps Animation Loop (Steady Map Line Draw + Score/Distance Roll Up)
   function animateRoute(now) {
     if (completed) return;
 
-    // Wait briefly until camera settles so the line draws cleanly without sliding
     if (now < startTime) {
       animFrameId = requestAnimationFrame(animateRoute);
       return;
@@ -614,13 +716,11 @@ function submitGuess() {
 
     const elapsed = now - startTime;
     const linearProgress = Math.min(elapsed / DRAW_DURATION, 1);
-    // Smooth ease-in-out cubic curve so the line accelerates and lands right on the target pin
     const easedProgress =
       linearProgress < 0.5
         ? 4 * Math.pow(linearProgress, 3)
         : 1 - Math.pow(-2 * linearProgress + 2, 3) / 2;
 
-    // 1. Interpolate the line endpoint & glowing tip from guessCoords -> targetLatLng
     const currentLat = guessCoords.lat + (targetLatLng.lat - guessCoords.lat) * easedProgress;
     const currentLng = guessCoords.lng + (targetLatLng.lng - guessCoords.lng) * easedProgress;
     const currentPoint = new L.LatLng(currentLat, currentLng);
@@ -629,14 +729,12 @@ function submitGuess() {
     distanceLine.setLatLngs([guessCoords, currentPoint]);
     if (lineTipMarker) lineTipMarker.setLatLng(currentPoint);
 
-    // 2. Roll up live score & live fingerpost distance
     const liveScore = Math.max(0, Math.round(finalRoundScore * easedProgress));
     const liveKm = Math.max(0, distanceKm * easedProgress);
     scoreNum.textContent = liveScore.toLocaleString();
     updateScoreColor(liveScore);
     signDistance.textContent = `${liveKm.toFixed(1)} km`;
 
-    // 3. Trigger red strikethrough cascade as distance rolls up
     const waveTierIdx = Math.min(getTierIndexForDistance(liveKm), earnedTierIdx);
     if (waveTierIdx > activeTierIdx) {
       advanceTierCascade(waveTierIdx);
@@ -652,28 +750,53 @@ function submitGuess() {
   animFrameId = requestAnimationFrame(animateRoute);
 }
 
-// 7. Advance Round or Show Final Scorecard (Up to 10,000 pts)
+// 7. Advance Round or Show Daily Final Scorecard
 function nextRound() {
   currentRound++;
   if (currentRound < gameTowns.length) {
     loadRound();
   } else {
-    showFinalScorecard();
+    showFinalScorecard(false);
   }
 }
 
-function showFinalScorecard() {
+function startMidnightCountdown() {
+  const timerEl = document.getElementById("midnight-countdown");
+  if (!timerEl) return;
+
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  function updateClock() {
+    const now = new Date();
+    const dublinNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Dublin" }));
+    const tomorrow = new Date(dublinNow);
+    tomorrow.setHours(24, 0, 0, 0);
+    const diff = Math.max(0, tomorrow - dublinNow);
+
+    const hrs = String(Math.floor(diff / 3600000)).padStart(2, "0");
+    const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    timerEl.textContent = `${hrs}:${mins}:${secs}`;
+  }
+
+  updateClock();
+  countdownInterval = setInterval(updateClock, 1000);
+}
+
+function showFinalScorecard(alreadyCompletedToday = false) {
   document.body.classList.remove("is-animating-result", "result-complete");
   document.getElementById("result-modal").classList.add("hidden");
   document.getElementById("final-score-display").textContent = `${totalScore.toLocaleString()} / 10,000`;
 
+  const stats = getStreakStats();
   let rank = "Lost in the Bog";
   if (totalScore >= 9200) rank = "Taoiseach of Townlands";
   else if (totalScore >= 7500) rank = "True Gael Navigator";
   else if (totalScore >= 5500) rank = "Cross-Country Regular";
   else if (totalScore >= 3000) rank = "Sunday Driver";
 
-  document.getElementById("final-rank-text").textContent = rank;
+  document.getElementById("final-rank-text").textContent =
+    `Daily #${TODAY_NUM} • ${rank} • Streak: ${stats.streak}🔥`;
 
   const breakdownEl = document.getElementById("round-breakdown");
   breakdownEl.innerHTML = roundHistory
@@ -690,8 +813,23 @@ function showFinalScorecard() {
     )
     .join("");
 
-  const shareBtn = document.getElementById("share-btn");
-  shareBtn.textContent = "Copy Score for WhatsApp";
+  const actionsEl = document.querySelector(".gameover-actions");
+  if (actionsEl) {
+    actionsEl.innerHTML = `
+      <div style="text-align:center; padding:8px 12px; border-radius:12px; background:rgba(30,41,59,0.75); border:1px solid rgba(255,255,255,0.1); margin-bottom:4px;">
+        <span style="display:block; font-size:0.65rem; font-weight:800; letter-spacing:1.5px; color:#94a3b8;">NEXT DAILY CHALLENGE IN</span>
+        <span id="midnight-countdown" style="font-size:1.25rem; font-weight:800; color:#34d399; font-variant-numeric:tabular-nums;">--:--:--</span>
+      </div>
+      <button id="share-btn" class="primary-btn" onclick="shareResults()">
+        Copy Score for WhatsApp
+      </button>
+      <a href="index.html" class="secondary-btn" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+        Back to Home
+      </a>
+    `;
+    startMidnightCountdown();
+  }
+
   document.getElementById("gameover-modal").classList.remove("hidden");
 }
 
@@ -705,7 +843,8 @@ function shareResults() {
     })
     .join("");
 
-  const shareText = `Bailte — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay at: ${window.location.href}`;
+  const homeUrl = window.location.href.replace(/play\.html.*$/i, "index.html");
+  const shareText = `Éire Daily #${TODAY_NUM} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";

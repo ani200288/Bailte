@@ -285,8 +285,8 @@ function getResultViewportPadding() {
   const isMobile = window.innerWidth <= 640;
   if (isMobile) {
     return {
-      topLeft: L.point(36, 96),
-      bottomRight: L.point(36, 330)
+      topLeft: L.point(36, 92),
+      bottomRight: L.point(36, 215)
     };
   }
   return {
@@ -295,12 +295,23 @@ function getResultViewportPadding() {
   };
 }
 
+// Scoring helper: <= 2.0 km = full 2,000 pts (minus hints)
+function calculateRoundScore(distanceKm, hintPenalty) {
+  const BULLSEYE_KM = 2.0;
+  if (distanceKm <= BULLSEYE_KM) {
+    return Math.max(0, 2000 - hintPenalty);
+  }
+  const adjustedKm = distanceKm - BULLSEYE_KM;
+  const rawScore = Math.round(2000 * Math.exp(-adjustedKm / 75));
+  return Math.max(0, rawScore - hintPenalty);
+}
+
 // 6. Submit Guess & Run 5s Zoom-In + Circle Fade-In Sequence
 function submitGuess() {
   if (!userPin || roundSubmitted) return;
   roundSubmitted = true;
 
-  // Hide target sign, clues, hints, and guess button while animation runs
+  // Hide target sign, clues, hints, and bottom bar while scorecard is active
   document.body.classList.add("is-animating-result");
   document.body.classList.remove("result-complete");
 
@@ -312,9 +323,8 @@ function submitGuess() {
   const distanceMeters = guessCoords.distanceTo(targetLatLng);
   const distanceKm = distanceMeters / 1000;
 
-  // High-Score Formula: 2,000 = Bullseye, minus distance decay & hint penalties
-  const rawScore = Math.round(2000 * Math.exp(-distanceKm / 75));
-  const finalRoundScore = Math.max(0, rawScore - hintPenalty);
+  // High-Score Formula: <= 2.0 km = 2,000 pts, minus distance decay & hint penalties
+  const finalRoundScore = calculateRoundScore(distanceKm, hintPenalty);
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
 
   // Record round for final scorecard
@@ -324,10 +334,6 @@ function submitGuess() {
     distance: distanceKm,
     score: finalRoundScore
   });
-
-  // Hide Guess & Next buttons during animation
-  document.getElementById("guess-btn").classList.add("hidden");
-  document.getElementById("next-btn").classList.add("hidden");
 
   // Pre-calculate target bounds & zoom accounting for bottom scorecard on mobile
   const pad = getResultViewportPadding();
@@ -341,6 +347,8 @@ function submitGuess() {
 
   let animFrameId = null;
   let completed = false;
+  let readyForNext = false;
+  let pointerDownPos = null;
 
   // Start zoomed OUT showing all of Ireland + player's pin, then smoothly zoom IN
   map.setView([53.4, -7.9], startZoom, { animate: false });
@@ -364,6 +372,7 @@ function submitGuess() {
   const skipHintEl = document.getElementById("skip-hint");
 
   modal.classList.remove("hidden");
+  skipHintEl.innerHTML = `Tap anywhere<span class="desktop-only-hint"> or press Space</span> to skip`;
   skipHintEl.classList.remove("hidden");
 
   // Populate Round Header & Fingerpost Town Names
@@ -441,7 +450,6 @@ function submitGuess() {
     if (completed) return;
     completed = true;
     if (animFrameId) cancelAnimationFrame(animFrameId);
-    cleanupSkipListeners();
 
     map.stop();
 
@@ -464,7 +472,13 @@ function submitGuess() {
     updateScoreColor(finalRoundScore);
     signDistance.textContent =
       distanceKm < 1 ? `${distanceMeters.toFixed(0)} m` : `${distanceKm.toFixed(1)} km`;
-    skipHintEl.classList.add("hidden");
+
+    // Swap prompt inside scorecard to "Tap anywhere to continue"
+    const isLastRound = currentRound === gameTowns.length - 1;
+    skipHintEl.innerHTML = isLastRound
+      ? `Tap anywhere<span class="desktop-only-hint"> or press Space</span> to see final score`
+      : `Tap anywhere<span class="desktop-only-hint"> or press Space</span> for next town →`;
+    skipHintEl.classList.remove("hidden");
 
     totalScore += finalRoundScore;
     document.getElementById("total-score").textContent = totalScore.toLocaleString();
@@ -485,7 +499,7 @@ function submitGuess() {
       dashArray: "6, 8"
     }).addTo(map);
 
-    // Place themed distance pill offset ABOVE the midpoint
+    // Place themed distance pill offset ABOVE the midpoint so short pins stay clear
     const midLat = (guessCoords.lat + targetLatLng.lat) / 2;
     const midLng = (guessCoords.lng + targetLatLng.lng) / 2;
     distanceTooltip = L.marker([midLat, midLng], {
@@ -496,7 +510,7 @@ function submitGuess() {
           distanceKm < 1 ? distanceMeters.toFixed(0) + " m" : distanceKm.toFixed(1) + " km"
         }</div>`,
         iconSize: new L.Point(80, 24),
-        iconAnchor: new L.Point(40, 34)
+        iconAnchor: new L.Point(40, 42)
       })
     }).addTo(map);
 
@@ -505,14 +519,9 @@ function submitGuess() {
       ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
     `;
 
-    // Reveal Next Town button now that scorecard & animation are finished
-    const nextBtn = document.getElementById("next-btn");
-    nextBtn.classList.remove("hidden");
-    nextBtn.textContent =
-      currentRound === gameTowns.length - 1 ? "See Final Score" : "Next Town →";
     document.body.classList.add("result-complete");
 
-    // Frame both pins cleanly above the result card & Next Town button
+    // Frame both pins cleanly above the bottom-docked scorecard
     const finalPad = getResultViewportPadding();
     map.fitBounds(combinedBounds, {
       paddingTopLeft: finalPad.topLeft,
@@ -521,29 +530,55 @@ function submitGuess() {
       animate: true,
       duration: 0.35
     });
+
+    // Brief 250ms debounce so a skip-tap doesn't immediately jump to the next round
+    setTimeout(() => {
+      readyForNext = true;
+    }, 250);
   }
 
-  function onSkipKey(e) {
-    if (e.code === "Space") {
-      e.preventDefault();
+  function onPointerDown(e) {
+    pointerDownPos = { x: e.clientX, y: e.clientY };
+  }
+
+  function onPointerUp(e) {
+    if (!pointerDownPos) return;
+    const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+    pointerDownPos = null;
+
+    // Ignore drags/pans so players can still inspect the map freely
+    if (moved > 10) return;
+
+    if (!completed) {
       finishReveal();
+    } else if (readyForNext) {
+      cleanupAdvanceListeners();
+      nextRound();
     }
   }
-  function onSkipClick(e) {
-    // Avoid swallowing clicks once Next Town is active
-    if (e.target.closest("#next-btn")) return;
-    finishReveal();
+
+  function onAdvanceKey(e) {
+    if (e.code !== "Space" && e.code !== "Enter") return;
+    e.preventDefault();
+
+    if (!completed) {
+      finishReveal();
+    } else if (readyForNext) {
+      cleanupAdvanceListeners();
+      nextRound();
+    }
   }
-  function cleanupSkipListeners() {
-    document.removeEventListener("keydown", onSkipKey);
-    document.removeEventListener("pointerdown", onSkipClick);
+
+  function cleanupAdvanceListeners() {
+    document.removeEventListener("keydown", onAdvanceKey);
+    document.removeEventListener("pointerdown", onPointerDown);
+    document.removeEventListener("pointerup", onPointerUp);
   }
 
   setTimeout(() => {
-    if (!completed) {
-      document.addEventListener("keydown", onSkipKey);
-      document.addEventListener("pointerdown", onSkipClick);
-    }
+    document.addEventListener("keydown", onAdvanceKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerup", onPointerUp);
   }, 120);
 
   // 60fps Animation Loop (Fade-In Circle + Score/Distance Roll Up)

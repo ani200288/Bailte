@@ -258,15 +258,15 @@ body.is-animating-result #guess-btn {
   display: none !important;
 }
 
-/* Hide entire bottom dock during radar/score tally until Next Round unlocks */
+/* Hide entire bottom dock during radar/score tally until Next Town unlocks */
 body.is-animating-result:not(.result-complete) .controls-bar {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 14px);
 }
 
-/* Keep Next Round button hidden until scoring animation completes */
-#next-round-btn {
+/* Keep Next Town button hidden until scoring animation completes */
+#next-btn {
   display: none;
 }
 
@@ -276,7 +276,7 @@ body.result-complete .controls-bar {
   transform: translate(-50%, 0);
 }
 
-body.result-complete #next-round-btn {
+body.result-complete #next-btn {
   display: block;
   animation: fadeSlide 0.25s ease-out forwards;
 }
@@ -292,29 +292,29 @@ body.result-complete .skip-hint {
   }
 }
 
-/* Desktop: Dock Reveal Card in Top-Right Corner so Map Center stays 100% open */
+/* Desktop: Dock Reveal Card in Top-Right Corner with subtle hairline edge */
 .result-modal {
   position: fixed;
   top: 124px;
   right: 20px;
   left: auto;
   transform: none;
-  width: 390px;
-  background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid #34d399;
-  padding: 16px 18px;
+  width: 380px;
+  background: rgba(11, 18, 32, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 16px;
   border-radius: 20px;
   text-align: center;
   z-index: 1001;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
   transition: bottom 0.22s ease;
 }
 
 .result-round-label {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 1.8px;
   color: #94a3b8;
@@ -322,9 +322,9 @@ body.result-complete .skip-hint {
 }
 
 #result-details {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 /* =========================================
@@ -334,13 +334,13 @@ body.result-complete .skip-hint {
 .tier-cascade-wrap {
   position: relative;
   display: inline-block;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   padding: 2px 10px;
 }
 
 .tier-badge {
   display: inline-block;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 800;
   letter-spacing: 0.2px;
   color: #fde68a;
@@ -355,7 +355,7 @@ body.result-complete .skip-hint {
 
 .tier-badge.landed {
   color: #34d399;
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 /* Animated Red Strikethrough Slash */
@@ -387,25 +387,25 @@ body.result-complete .skip-hint {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 12px 0 14px;
+  margin: 10px 0 10px;
 }
 
 .score-tile {
   flex: 1;
-  min-width: 96px;
-  height: 104px;
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  min-width: 92px;
+  height: 88px;
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 6px;
+  padding: 6px;
 }
 
 .tile-score-num {
-  font-size: 2.05rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: #f87171;
   line-height: 1.05;
@@ -414,11 +414,11 @@ body.result-complete .skip-hint {
 }
 
 .tile-score-label {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 1.4px;
   color: #cbd5e1;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .score-tile.pop-land {
@@ -434,12 +434,12 @@ body.result-complete .skip-hint {
 /* Authentic Irish Fingerpost Sign + Pole */
 .fingerpost-wrap {
   position: relative;
-  flex: 1.75;
+  flex: 1.8;
   min-width: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: 112px;
+  height: 92px;
 }
 
 .fingerpost-sign {
@@ -452,9 +452,9 @@ body.result-complete .skip-hint {
   border: 2px solid #ffffff;
   border-right: none;
   border-radius: 14px 4px 4px 14px;
-  padding: 8px 9px;
+  padding: 7px 9px;
   margin-right: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   width: calc(100% - 12px);
   min-width: 0;
 }
@@ -538,8 +538,8 @@ body.result-complete .skip-hint {
 
 .skip-hint {
   display: block;
-  margin-top: 8px;
-  font-size: 0.7rem;
+  margin-top: 6px;
+  font-size: 0.68rem;
   color: #64748b;
   letter-spacing: 0.3px;
 }
@@ -563,7 +563,7 @@ body.result-complete .skip-hint {
   width: 100%;
   max-width: 420px;
   background: rgba(15, 23, 42, 0.96);
-  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
   padding: 22px 18px;
   text-align: center;
@@ -771,45 +771,47 @@ body.result-complete .skip-hint {
     display: none;
   }
 
-  /* During animation, sit low; once Next Round appears, shift up cleanly above the button */
+  /* Compact borderless-feel scorecard on mobile */
   .result-modal {
     top: auto;
     right: auto;
     left: 50%;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: max(12px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
-    width: calc(100% - 24px);
+    width: calc(100% - 20px);
     max-width: 420px;
-    padding: 12px 14px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   body.result-complete .result-modal {
-    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 82px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
   }
 
   .reveal-grid {
-    margin: 8px 0 10px;
+    margin: 6px 0 8px;
     gap: 8px;
   }
 
   .score-tile {
-    height: 82px;
-    min-width: 86px;
+    height: 64px;
+    min-width: 82px;
+    border-color: rgba(255, 255, 255, 0.07);
   }
 
   .tile-score-num {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
   }
 
   .fingerpost-wrap {
     flex: 1.85;
-    height: 88px;
+    height: 68px;
   }
 
   .fingerpost-sign {
     width: calc(100% - 12px);
     min-width: 0;
-    padding: 6px 8px;
+    padding: 5px 8px;
     gap: 4px;
   }
 
@@ -826,6 +828,6 @@ body.result-complete .skip-hint {
   }
 
   #result-details {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 }

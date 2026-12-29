@@ -521,9 +521,9 @@ async function renderLeaderboardContextBox() {
     if (!activeGroup) {
       box.innerHTML = `
         ${nameBarHtml}
-        <div class="lb-context-row" style="justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
-          <span style="font-size: 0.84rem; color: #cbd5e1;">No private league yet.</span>
-          <div style="display: flex; gap: 8px;">
+        <div style="padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 0.82rem; color: #94a3b8; text-align: center;">No private league yet — start one or enter a friend's code:</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <button class="play-btn lb-small-btn" onclick="openLeagueModal('create')">+ Create League</button>
             <button class="secondary-btn lb-small-btn" onclick="openLeagueModal('join')">Join Code</button>
           </div>
@@ -532,6 +532,7 @@ async function renderLeaderboardContextBox() {
       `;
       return;
     }
+
 
     box.innerHTML = `
       ${nameBarHtml}

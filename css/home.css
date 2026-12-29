@@ -1103,3 +1103,13 @@ body {
   color: #94a3b8;
   margin-bottom: 6px;
 }
+.modal-body .lb-input {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+#lb-join-code-input {
+  text-align: center;
+  font-size: 1.05rem;
+}

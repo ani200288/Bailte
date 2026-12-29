@@ -12,6 +12,176 @@
       "Straddles the mouth of the River Liffey where it meets the Irish Sea, located in Co. Dublin."
     ]
   },
+    {
+    "city": "Boyle",
+    "irish": "Mainistir na Búille",
+    "lat": 53.9728,
+    "lng": -8.2994,
+    "admin_name": "Roscommon",
+    "population": 2915,
+    "facts": [
+      "Dominated by the massive 12th-century Cistercian Boyle Abbey, King House, and hometown of actor Chris O'Dowd.",
+      "Sits at the foot of the Curlew Mountains near Lough Key Forest Park, located in Connacht.",
+      "Lies in the north of its county near the Sligo border, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Strokestown",
+    "irish": "Béal na mBuillí",
+    "lat": 53.7769,
+    "lng": -8.1014,
+    "admin_name": "Roscommon",
+    "population": 844,
+    "facts": [
+      "Famous for its extraordinarily wide boulevard main street and Strokestown Park House, home of the National Famine Museum.",
+      "Sits in the northern midlands along the N5 route west of the Shannon, located in Connacht.",
+      "Lies north-east of the county town between Longford and Tulsk, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Elphin",
+    "irish": "Ail Finn",
+    "lat": 53.8444,
+    "lng": -8.1919,
+    "admin_name": "Roscommon",
+    "population": 584,
+    "facts": [
+      "Features a rare restored 18th-century stone windmill and served for centuries as an important episcopal cathedral town.",
+      "Home to Elphin GAA club in the fertile plains south of Boyle, located in Connacht.",
+      "Lies north of Strokestown in the north-central part of its county, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Monksland",
+    "irish": "Fearann na Manach",
+    "lat": 53.4219,
+    "lng": -7.9714,
+    "admin_name": "Roscommon",
+    "population": 5466,
+    "facts": [
+      "Forms the bustling western suburb across the River Shannon from Athlone, home to Clann na nGael GAA.",
+      "Sits along the M6 motorway in the southern tip of its county, located in Connacht.",
+      "Anchors the far south-eastern corner of its county near the Westmeath border, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Frenchpark",
+    "irish": "Dún Gar",
+    "lat": 53.8736,
+    "lng": -8.4044,
+    "admin_name": "Roscommon",
+    "population": 454,
+    "facts": [
+      "Historically home to Douglas Hyde, the scholar and Gaelic League co-founder who became the first President of Ireland.",
+      "A crossroads village along the N5 route between Boyle and Ballaghaderreen, located in Connacht.",
+      "Lies in the north-west of its county, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Roosky",
+    "irish": "Rúscaigh",
+    "lat": 53.8269,
+    "lng": -7.9167,
+    "admin_name": "Roscommon",
+    "population": 564,
+    "facts": [
+      "A popular river-cruising village straddling a historic stone bridge over the River Shannon.",
+      "Sits where three counties meet along the N4 corridor, located in Connacht.",
+      "Lies on the eastern river border with Leitrim and Longford, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Keadue",
+    "irish": "Céideadh",
+    "lat": 54.0589,
+    "lng": -8.1444,
+    "admin_name": "Roscommon",
+    "population": 258,
+    "facts": [
+      "Famous for hosting the annual O'Carolan Harp Festival in honour of blind harper Turlough O'Carolan, who is buried nearby at Kilronan.",
+      "Nestled in the Arigna mountains just west of Lough Allen, located in Connacht.",
+      "Anchors the far northern tip of its county near Leitrim and Sligo, located in Co. Roscommon."
+    ]
+  },
+  {
+    "city": "Enniscrone",
+    "irish": "Inis Crabhann",
+    "lat": 54.2139,
+    "lng": -9.0919,
+    "admin_name": "Sligo",
+    "population": 1419,
+    "facts": [
+      "Famous for its 5 km golden sandy beach, championship links golf course, and traditional Edwardian seawater baths.",
+      "Overlooks the eastern shore of Killala Bay right beside the Mayo border, located in Connacht.",
+      "Anchors the far western coastal tip of its county, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Ballymote",
+    "irish": "Baile an Mhóta",
+    "lat": 54.0889,
+    "lng": -8.5189,
+    "admin_name": "Sligo",
+    "population": 1711,
+    "facts": [
+      "Dominated by a massive 14th-century de Burgo square castle and famous for the medieval 'Book of Ballymote' manuscript.",
+      "A market town along the main Dublin-to-Sligo railway line south of Collooney, located in Connacht.",
+      "Lies in the southern plains of its county between Tubbercurry and Boyle, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Rosses Point",
+    "irish": "An Ros",
+    "lat": 54.3061,
+    "lng": -8.5667,
+    "admin_name": "Sligo",
+    "population": 891,
+    "facts": [
+      "Famous for its championship links golf course, the 'Metal Man' navigation beacon, and childhood summers of poet W.B. Yeats.",
+      "Sits on a scenic peninsula guarding the maritime entrance to the county town's harbour, located in Connacht.",
+      "Lies 8 km north-west of the county town, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Grange",
+    "irish": "An Gráinseach",
+    "lat": 54.4019,
+    "lng": -8.5236,
+    "admin_name": "Sligo",
+    "population": 689,
+    "facts": [
+      "Overlooked by flat-topped Benbulben mountain and sits right beside Streedagh Strand, where three Spanish Armada ships wrecked in 1588.",
+      "A coastal village along the N15 route north of the county town, located in Connacht.",
+      "Lies between Drumcliff and Mullaghmore in the north of its county, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Easky",
+    "irish": "Iascaigh",
+    "lat": 54.2889,
+    "lng": -8.9536,
+    "admin_name": "Sligo",
+    "population": 258,
+    "facts": [
+      "World-renowned among surfers for its powerful Atlantic reef breaks and topped by the 13th-century Roslee Castle ruins.",
+      "Its Irish name means 'Abounding in Fish', sitting on the rugged north-west coast, located in Connacht.",
+      "Lies along the Wild Atlantic Way between Enniscrone and Dromore West, located in Co. Sligo."
+    ]
+  },
+  {
+    "city": "Fethard",
+    "irish": "Fiodh Ard",
+    "lat": 52.4667,
+    "lng": -7.6931,
+    "admin_name": "Tipperary",
+    "population": 1734,
+    "facts": [
+      "One of Ireland's best-preserved medieval walled towns and home to Coolmore Stud, the world's largest thoroughbred breeding operation.",
+      "Sits along the Clashawley River at the foot of Slievenamon mountain, located in Munster.",
+      "Lies east of Cashel and north of Clonmel in the south-east of its county, located in Co. Tipperary."
+    ]
+  }
+
   {
     "city": "Ashbourne",
     "irish": "Cill Dhéagláin",

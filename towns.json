@@ -13,6 +13,110 @@
     ]
   },
   {
+    "city": "Muine Bheag",
+    "irish": "Muine Bheag",
+    "lat": 52.7019,
+    "lng": -6.9578,
+    "admin_name": "Carlow",
+    "population": 2945,
+    "facts": [
+      "Also widely known as Bagenalstown, famous for its grand Classical Greek-style courthouse and riverside swimming pool.",
+      "Sits along the River Barrow south of the county town, located in Leinster.",
+      "Lies between Leighlinbridge and Borris in the west of its county, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Leighlinbridge",
+    "irish": "Leithghlinn an Droichid",
+    "lat": 52.7358,
+    "lng": -6.9767,
+    "admin_name": "Carlow",
+    "population": 1006,
+    "facts": [
+      "Guarded by the 14th-century Black Castle beside one of Europe's oldest surviving medieval stone bridges (built in 1320).",
+      "Straddles the River Barrow along the Barrow Way walking trail, located in Leinster.",
+      "Lies 12 km south of the county town, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Borris",
+    "irish": "An Bhuiríos",
+    "lat": 52.5997,
+    "lng": -6.9247,
+    "admin_name": "Carlow",
+    "population": 674,
+    "facts": [
+      "Dominated by a towering 16-arch granite railway viaduct and Borris House, ancestral seat of the MacMurrough Kavanagh kings.",
+      "Sits at the western foot of Mount Leinster near the River Barrow, located in Leinster.",
+      "Lies south of Muine Bheag near the Kilkenny border, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Rathvilly",
+    "irish": "Ráth Bhile",
+    "lat": 52.8789,
+    "lng": -6.6808,
+    "admin_name": "Carlow",
+    "population": 1054,
+    "facts": [
+      "Multiple-time national Tidy Towns winner and home to a large Rathvilly GAA club along the River Slaney.",
+      "A picturesque village along the N81 route near the Wicklow border, located in Leinster.",
+      "Lies north-east of Tullow in the north of its county, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Hacketstown",
+    "irish": "Baile Haicéid",
+    "lat": 52.8633,
+    "lng": -6.5494,
+    "admin_name": "Carlow",
+    "population": 635,
+    "facts": [
+      "Site of two fierce battles during the 1798 United Irishmen Rebellion along the River Derreen.",
+      "Sits in the foothills of the Wicklow Mountains near the eastern county border, located in Leinster.",
+      "Lies east of Rathvilly and north-east of Tullow, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Balloon",
+    "irish": "Balún",
+    "lat": 52.7397,
+    "lng": -6.7744,
+    "admin_name": "Carlow",
+    "population": 713,
+    "facts": [
+      "Overlooked by Ballon Hill, a renowned Bronze Age archaeological burial site, and sits along the N80 road.",
+      "A rural village between Tullow and Bunclody, located in Leinster.",
+      "Lies in the central eastern plains of its county, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Myshall",
+    "irish": "Míseal",
+    "lat": 52.6858,
+    "lng": -6.7836,
+    "admin_name": "Carlow",
+    "population": 359,
+    "facts": [
+      "Famous for the Adelaide Memorial Church—a miniature replica of Salisbury Cathedral built in 1913—and the Nine Stones viewing point.",
+      "Nestled at the northern foot of Mount Leinster in the Blackstairs Mountains, located in Leinster.",
+      "Lies south-west of Ballon near the Wexford border, located in Co. Carlow."
+    ]
+  },
+  {
+    "city": "Clonegal",
+    "irish": "Cluain na nGall",
+    "lat": 52.6914,
+    "lng": -6.6472,
+    "admin_name": "Carlow",
+    "population": 318,
+    "facts": [
+      "Home to the 17th-century Huntington Castle and marks the southern terminus of the Wicklow Way.",
+      "Sits where the River Derry meets the River Slaney right on the Wexford and Wicklow borders, located in Leinster.",
+      "Lies just north of Bunclody on the eastern edge of its county, located in Co. Carlow."
+    ]
+  },
+  {
     "city": "Craigavon",
     "irish": "Creag Abhann",
     "lat": 54.4472,

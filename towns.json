@@ -13,6 +13,124 @@
     ]
   },
   {
+    "city": "Craigavon",
+    "irish": "Creag Abhann",
+    "lat": 54.4472,
+    "lng": -6.3872,
+    "admin_name": "Armagh",
+    "population": 72301,
+    "facts": [
+      "A planned 1960s 'new city' linking Lurgan and Portadown, named after Northern Ireland's first Prime Minister James Craig.",
+      "Built around artificial balancing lakes just south of Lough Neagh, located in Ulster.",
+      "Forms the main urban hub in the north of its county, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Lurgan",
+    "irish": "An Lorgain",
+    "lat": 54.4642,
+    "lng": -6.3333,
+    "admin_name": "Armagh",
+    "population": 25469,
+    "facts": [
+      "Famous for its historic linen-weaving heritage, Brownlow House, and Clan na Gael GAA club.",
+      "Sits near the south-eastern shore of Lough Neagh along the M1 motorway, located in Ulster.",
+      "Lies east of Portadown near the Down border, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Portadown",
+    "irish": "Port an Dúnáin",
+    "lat": 54.4239,
+    "lng": -6.4453,
+    "admin_name": "Armagh",
+    "population": 22241,
+    "facts": [
+      "Known as the 'Hub of the North' for its railway junction and home to Shamrock Park football club.",
+      "Straddles the River Bann just south of Lough Neagh, located in Ulster.",
+      "Lies west of Lurgan along the M1 motorway, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Crossmaglen",
+    "irish": "Crois Mhic Lionnáin",
+    "lat": 54.0789,
+    "lng": -6.6094,
+    "admin_name": "Armagh",
+    "population": 1608,
+    "facts": [
+      "World-famous in Gaelic games for Crossmaglen Rangers, winners of six All-Ireland Senior Club Football titles.",
+      "Built around a massive central square near the Monaghan and Louth borders, located in Ulster.",
+      "Anchors the south-western corner of its county, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Keady",
+    "irish": "An Céide",
+    "lat": 54.2475,
+    "lng": -6.7064,
+    "admin_name": "Armagh",
+    "population": 3439,
+    "facts": [
+      "Historically a major linen-spinning centre crossed by a towering 19th-century stone railway viaduct.",
+      "Sits along the Clea River near the Monaghan border, located in Ulster.",
+      "Lies 12 km south of the county city, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Bessbrook",
+    "irish": "An Sruthán",
+    "lat": 54.1972,
+    "lng": -6.3958,
+    "admin_name": "Armagh",
+    "population": 2911,
+    "facts": [
+      "Founded in 1845 by Quaker linen merchants as a model industrial village famously built without any pubs or pawnshops.",
+      "Served as the northern terminus of Ireland's first hydro-electric tramway, located in Ulster.",
+      "Lies just north-west of Newry in the south-east of its county, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Tandragee",
+    "irish": "Tóin re Gaoith",
+    "lat": 54.3536,
+    "lng": -6.4139,
+    "admin_name": "Armagh",
+    "population": 3592,
+    "facts": [
+      "Home to the Tayto Castle crisp factory and a 19th-century castle overlooking the Cusher River.",
+      "Its Irish name translates humorously as 'Backside to the Wind', located in Ulster.",
+      "Lies between Portadown and Newry in the east of its county, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Richhill",
+    "irish": "Cnoc Risteaird",
+    "lat": 54.3711,
+    "lng": -6.5494,
+    "admin_name": "Armagh",
+    "population": 3180,
+    "facts": [
+      "Famous for its 17th-century plantation manor house and surrounding Bramley apple orchards.",
+      "A historic conservation village halfway between Armagh city and Portadown, located in Ulster.",
+      "Sits in the heart of its county's apple-growing belt, located in Co. Armagh."
+    ]
+  },
+  {
+    "city": "Markethill",
+    "irish": "Margadh an Chnoic",
+    "lat": 54.2914,
+    "lng": -6.5297,
+    "admin_name": "Armagh",
+    "population": 1918,
+    "facts": [
+      "Sits beside Gosford Forest Park's mock-Norman castle and was once visited regularly by satirist Jonathan Swift.",
+      "A historic market town along the A28 route between Armagh and Newry, located in Ulster.",
+      "Lies south-east of the county city, located in Co. Armagh."
+    ]
+  },
+
+  {
     "city": "Carrickfergus",
     "irish": "Carraig Fhearghais",
     "lat": 54.7158,

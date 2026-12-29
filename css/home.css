@@ -203,6 +203,76 @@ body {
   box-shadow: 0 4px 12px var(--emerald-glow);
 }
 
+/* Google Auth Controls */
+.auth-controls {
+  display: flex;
+  align-items: center;
+}
+
+.google-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.google-signin-btn:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.google-signin-btn:active {
+  transform: scale(0.98);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.signout-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  transition: color 0.15s ease;
+}
+
+.signout-link:hover {
+  color: #f87171;
+}
+
 .tab-panel {
   display: flex;
   flex-direction: column;
@@ -523,6 +593,7 @@ body {
   color: #cbd5e1;
   border-radius: 6px;
 }
+
 .dist-bar-fill.has-val {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
@@ -638,6 +709,37 @@ body {
   font-size: 0.86rem;
 }
 
+/* Footer */
+.home-footer {
+  text-align: center;
+  padding: 4px 0 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.home-footer a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.home-footer a:hover {
+  color: #34d399;
+}
+
+@media (max-width: 640px) {
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-tabs .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
 @media (max-width: 600px) {
   .steps-grid {
     grid-template-columns: 1fr;
@@ -654,8 +756,7 @@ body {
   }
 
   .tab-btn {
-    padding: 6px 10px;
-    font-size: 0.8rem;
+    padding: 6px 8px;
+    font-size: 0.78rem;
   }
 }
-

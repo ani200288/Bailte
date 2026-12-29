@@ -249,7 +249,6 @@ function renderUserPill(container, user) {
 // =========================================
 
 function setLeaderboardScope(scope) {
-function setLeaderboardScope(scope) {
   currentLbScope = scope;
   isEditingCounty = false;
   isEditingName = false;

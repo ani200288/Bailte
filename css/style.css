@@ -248,9 +248,6 @@ body, html {
   transition: transform 0.14s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
 
-.hint-btn-major {
-  border-color: #fbbf24;
-}
 
 .hint-btn:hover:not(:disabled) {
   transform: translateY(-1px);

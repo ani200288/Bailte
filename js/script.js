@@ -325,11 +325,12 @@ function submitGuess() {
     score: finalRoundScore
   });
 
-  // Frame both the guess pin and target pin cleanly above the scorecard
+  // Ensure at least a 25 km view window so bullseye guesses still show county/coast context
   const pad = getResultViewportPadding();
-  const pinBounds = L.latLngBounds([guessCoords, targetLatLng]);
+  const minContextBounds = guessCoords.toBounds(25000);
+  const pinBounds = L.latLngBounds([guessCoords, targetLatLng]).extend(minContextBounds);
   const endZoom = Math.min(
-    12.5,
+    9.5,
     map.getBoundsZoom(pinBounds, false, pad.topLeft.add(pad.bottomRight))
   );
 
@@ -342,8 +343,8 @@ function submitGuess() {
   map.flyToBounds(pinBounds, {
     paddingTopLeft: pad.topLeft,
     paddingBottomRight: pad.bottomRight,
-    maxZoom: 12.5,
-    duration: 2.2,
+    maxZoom: 9.5,
+    duration: 2.0,
     easeLinearity: 0.35
   });
 
@@ -387,16 +388,20 @@ function submitGuess() {
   signDistance.textContent = "0.0 km";
   detailsEl.innerHTML = `Measuring route to ${town.name}...`;
 
-  // Bailte-themed dual-layer route line: emerald road-sign glow + warm gold dashed path
+  // Use dedicated SVG renderer for the animated route lines so they draw smoothly at 60fps during map flight
+  const lineRenderer = L.svg();
+
   distanceLineGlow = L.polyline([guessCoords, guessCoords], {
+    renderer: lineRenderer,
     color: "#10b981",
     weight: 8,
-    opacity: 0.35,
+    opacity: 0.38,
     lineCap: "round",
     interactive: false
   }).addTo(map);
 
   distanceLine = L.polyline([guessCoords, guessCoords], {
+    renderer: lineRenderer,
     color: "#fbbf24",
     weight: 3.2,
     opacity: 0.95,

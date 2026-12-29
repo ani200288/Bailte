@@ -8,6 +8,7 @@ let userGroups = [];
 let selectedGroupId = localStorage.getItem(`${STORAGE_PREFIX}selected_group`) || "";
 let isEditingCounty = false;
 let isEditingName = false;
+let pendingCountyChoice = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
 
 const COUNTY_THEMES = {
   Antrim:    { code: "ANT", p: "#facc15", s: "#ffffff", style: "split" },
@@ -245,8 +246,44 @@ function renderUserPill(container, user) {
 }
 
 // =========================================
-// LEADERBOARD, PROFILE & MODAL UI LOGIC
+// CUSTOM DROPDOWN, PROFILE & MODAL LOGIC
 // =========================================
+
+function toggleCustomDropdown(ddId, event) {
+  if (event) event.stopPropagation();
+  const target = document.getElementById(ddId);
+  if (!target) return;
+  const wasOpen = target.classList.contains("open");
+  document.querySelectorAll(".custom-dd.open").forEach((el) => {
+    el.classList.remove("open");
+    el.querySelector(".custom-dd-menu")?.classList.add("hidden");
+  });
+  if (!wasOpen) {
+    target.classList.add("open");
+    target.querySelector(".custom-dd-menu")?.classList.remove("hidden");
+  }
+}
+
+document.addEventListener("click", () => {
+  document.querySelectorAll(".custom-dd.open").forEach((el) => {
+    el.classList.remove("open");
+    el.querySelector(".custom-dd-menu")?.classList.add("hidden");
+  });
+});
+
+function selectPendingCounty(county) {
+  pendingCountyChoice = county;
+  const labelEl = document.getElementById("county-dd-label");
+  if (labelEl) labelEl.textContent = `Co. ${county}`;
+  document.querySelectorAll("#county-custom-dd .custom-dd-item").forEach((btn) => {
+    const isSel = btn.dataset.val === county;
+    btn.classList.toggle("selected", isSel);
+    const check = btn.querySelector(".custom-dd-check");
+    if (check) check.textContent = isSel ? "✓" : "";
+  });
+  document.getElementById("county-custom-dd")?.classList.remove("open");
+  document.querySelector("#county-custom-dd .custom-dd-menu")?.classList.add("hidden");
+}
 
 function setLeaderboardScope(scope) {
   currentLbScope = scope;
@@ -387,17 +424,16 @@ function toggleEditCounty(showSelect) {
 }
 
 async function handleSaveCounty() {
-  const select = document.getElementById("lb-county-select");
   const statusEl = document.getElementById("lb-context-status");
-  if (!select || typeof updateUserCounty !== "function") return;
+  if (typeof updateUserCounty !== "function") return;
 
-  if (!select.value) {
-    if (statusEl) statusEl.textContent = "Please select one of the 32 counties first.";
+  if (!pendingCountyChoice) {
+    if (statusEl) statusEl.textContent = "Please choose one of the 32 counties first.";
     return;
   }
 
   if (statusEl) statusEl.textContent = "Saving county team...";
-  const { error } = await updateUserCounty(select.value);
+  const { error } = await updateUserCounty(pendingCountyChoice);
   if (error) {
     if (statusEl) statusEl.textContent = error;
     return;
@@ -480,14 +516,24 @@ async function renderLeaderboardContextBox() {
     box.innerHTML = `
       ${nameBarHtml}
       <div class="lb-context-row" style="padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
-        <select class="lb-select" aria-label="Select Private League" onchange="onPrivateGroupSelectChange(this.value)">
-          ${userGroups
-            .map(
-              (g) =>
-                `<option value="${escapeHtml(g.id)}" ${g.id === selectedGroupId ? "selected" : ""}>${escapeHtml(g.name)}</option>`
-            )
-            .join("")}
-        </select>
+        <div id="group-custom-dd" class="custom-dd">
+          <button type="button" class="custom-dd-trigger" onclick="toggleCustomDropdown('group-custom-dd', event)">
+            <span>${escapeHtml(activeGroup.name)}</span>
+            <span class="custom-dd-chevron">▼</span>
+          </button>
+          <div class="custom-dd-menu hidden">
+            ${userGroups
+              .map(
+                (g) => `
+                  <button type="button" class="custom-dd-item ${g.id === selectedGroupId ? "selected" : ""}" onclick="onPrivateGroupSelectChange('${escapeHtml(g.id)}')">
+                    <span>${escapeHtml(g.name)}</span>
+                    <span class="custom-dd-check">${g.id === selectedGroupId ? "✓" : ""}</span>
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
         <button class="play-btn lb-small-btn" onclick="openLeagueModal('create')">+ New / Join</button>
       </div>
       <div class="lb-invite-strip">
@@ -512,7 +558,7 @@ async function renderLeaderboardContextBox() {
       box.innerHTML = `
         <div class="lb-context-row" style="justify-content: space-between;">
           <span style="font-size: 0.88rem; font-weight: 700; color: #34d399;">
-            Representing Co. ${escapeHtml(myCounty)}
+            🛡️ Representing Co. ${escapeHtml(myCounty)}
           </span>
           <button class="secondary-btn lb-small-btn" onclick="toggleEditCounty(true)">Change County</button>
         </div>
@@ -521,18 +567,28 @@ async function renderLeaderboardContextBox() {
         </div>
       `;
     } else {
+      pendingCountyChoice = myCounty || "";
       box.innerHTML = `
         <div class="lb-context-row">
-          <span style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0;">Join County Team:</span>
-          <select id="lb-county-select" class="lb-select" aria-label="Choose Your Home County">
-            <option value="">-- Choose 1 of 32 counties --</option>
-            ${countiesList
-              .map(
-                (c) =>
-                  `<option value="${escapeHtml(c)}" ${c === myCounty ? "selected" : ""}>Co. ${escapeHtml(c)}</option>`
-              )
-              .join("")}
-          </select>
+          <span style="font-size: 0.84rem; font-weight: 700; color: #e2e8f0; white-space: nowrap;">County Team:</span>
+          <div id="county-custom-dd" class="custom-dd">
+            <button type="button" class="custom-dd-trigger" onclick="toggleCustomDropdown('county-custom-dd', event)">
+              <span id="county-dd-label">${pendingCountyChoice ? `Co. ${escapeHtml(pendingCountyChoice)}` : "Choose 1 of 32 counties"}</span>
+              <span class="custom-dd-chevron">▼</span>
+            </button>
+            <div class="custom-dd-menu hidden">
+              ${countiesList
+                .map(
+                  (c) => `
+                    <button type="button" class="custom-dd-item ${c === pendingCountyChoice ? "selected" : ""}" data-val="${escapeHtml(c)}" onclick="selectPendingCounty('${escapeHtml(c)}')">
+                      <span>Co. ${escapeHtml(c)}</span>
+                      <span class="custom-dd-check">${c === pendingCountyChoice ? "✓" : ""}</span>
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
           <button class="play-btn lb-small-btn" onclick="handleSaveCounty()">Save Team</button>
         </div>
         <div id="lb-context-status" class="lb-status-msg">

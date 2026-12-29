@@ -111,13 +111,19 @@
             <span style="display:block; font-size:0.65rem; font-weight:800; letter-spacing:1.5px; color:#94a3b8;">NEXT DAILY CHALLENGE IN</span>
             <span id="midnight-countdown" style="font-size:1.25rem; font-weight:800; color:#34d399; font-variant-numeric:tabular-nums;">--:--:--</span>
           </div>
-          <button id="share-btn" class="primary-btn" onclick="shareResults()">
-            Copy Score for WhatsApp
+          <button id="share-image-btn" class="primary-btn" onclick="shareEndGameScoreImage(this)">
+            Share Score Image
           </button>
-          <a href="index.html" class="secondary-btn" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
-            Back to Home
-          </a>
+          <div style="display: flex; gap: 10px; width: 100%;">
+            <button id="share-btn" class="secondary-btn" onclick="shareResults()">
+              Copy Text
+            </button>
+            <a href="index.html" class="secondary-btn" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+              Back to Home
+            </a>
+          </div>
         </div>
+
       </div>
     </div>
   </div>

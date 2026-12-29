@@ -12,7 +12,203 @@
       "Straddles the mouth of the River Liffey where it meets the Irish Sea, located in Co. Dublin."
     ]
   },
-    {
+  {
+    "city": "Coalisland",
+    "irish": "Oileán an Ghuail",
+    "lat": 54.5419,
+    "lng": -6.6972,
+    "admin_name": "Tyrone",
+    "population": 6352,
+    "facts": [
+      "Grew as an 18th-century coal-mining and brick-making hub connected to Lough Neagh by a historic canal.",
+      "Home to Na Fianna GAA club in the eastern lowlands west of Lough Neagh, located in Ulster.",
+      "Lies just north-east of Dungannon near the Armagh border, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Castlederg",
+    "irish": "Caisleán na Deirge",
+    "lat": 54.7069,
+    "lng": -7.5944,
+    "admin_name": "Tyrone",
+    "population": 3022,
+    "facts": [
+      "Dominated by the ruins of a 17th-century plantation castle overlooking the River Derg and famous for its Apple Fair.",
+      "Home to St. Eugene's GAA club near the Donegal border, located in Ulster.",
+      "Lies in the far west of its county south-west of Strabane, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Fintona",
+    "irish": "Fionntamhnach",
+    "lat": 54.4969,
+    "lng": -7.3114,
+    "admin_name": "Tyrone",
+    "population": 1353,
+    "facts": [
+      "Famous for its unusual horse-drawn railway tram ('The Fintona Horse Tram') that operated right up until 1957.",
+      "Home to Fintona Pearses GAA club along the Quiggery Water river, located in Ulster.",
+      "Lies 14 km south of Omagh near the Fermanagh border, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Aughnacloy",
+    "irish": "Achadh na Cloiche",
+    "lat": 54.4219,
+    "lng": -6.9689,
+    "admin_name": "Tyrone",
+    "population": 1081,
+    "facts": [
+      "Sits on the northern bank of the River Blackwater right on the border crossing with Monaghan.",
+      "Home to Aghaloo O'Neills GAA club along the A5 route, located in Ulster.",
+      "Lies in the south-east of its county between Dungannon and Monaghan town, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Newtownstewart",
+    "irish": "An Baile Nua",
+    "lat": 54.7189,
+    "lng": -7.3764,
+    "admin_name": "Tyrone",
+    "population": 1574,
+    "facts": [
+      "Guarded by the ruins of Harry Avery's Castle and sits where the Strule, Owenkillew, and Glenelly rivers meet.",
+      "Nestled at the western foot of the Sperrin Mountains along the A5 route, located in Ulster.",
+      "Lies halfway between Omagh and Strabane, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Carrickmore",
+    "irish": "An Charraig Mhór",
+    "lat": 54.5889,
+    "lng": -7.0444,
+    "admin_name": "Tyrone",
+    "population": 718,
+    "facts": [
+      "World-famous in Gaelic games for Carmen (St. Colmcille's) GAA club and its hilltop Patrician Cross.",
+      "Sits in the rugged central uplands at the southern edge of the Sperrins, located in Ulster.",
+      "Lies halfway between Omagh and Cookstown in the heart of its county, located in Co. Tyrone."
+    ]
+  },
+  {
+    "city": "Ardmore",
+    "irish": "Aird Mhór",
+    "lat": 51.9489,
+    "lng": -7.7236,
+    "admin_name": "Waterford",
+    "population": 456,
+    "facts": [
+      "Known as the oldest Christian settlement in Ireland (founded by Saint Declan before Saint Patrick), featuring a 12th-century round tower.",
+      "A picturesque cliff-walk resort overlooking a sweeping bay on the south coast, located in Munster.",
+      "Lies just east of Youghal in the south-western corner of its county, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Cappoquin",
+    "irish": "Ceapach Choinn",
+    "lat": 52.1489,
+    "lng": -7.8514,
+    "admin_name": "Waterford",
+    "population": 815,
+    "facts": [
+      "Sits at a sharp bend in the River Blackwater right below Mount Melleray Cistercian Abbey in the Knockmealdown Mountains.",
+      "Home to Cappoquin-Affane GAA club in the scenic Blackwater Valley, located in Munster.",
+      "Lies just east of Lismore and north-west of Dungarvan, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Passage East",
+    "irish": "An Pasáiste Thoir",
+    "lat": 52.2389,
+    "lng": -6.9714,
+    "admin_name": "Waterford",
+    "population": 672,
+    "facts": [
+      "Historic ferry port where King Henry II landed in 1171 and where a car ferry still crosses to Ballyhack in Wexford.",
+      "Sits on the western shore of a deep tidal estuary where the Three Sisters rivers meet the sea, located in Munster.",
+      "Lies 11 km east of the county city near Dunmore East, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Tallow",
+    "irish": "Tulach an Iarainn",
+    "lat": 52.0947,
+    "lng": -8.0069,
+    "admin_name": "Waterford",
+    "population": 1022,
+    "facts": [
+      "Its Irish name means 'Hill of Iron', recalling the 17th-century ironworks established here by Sir Walter Raleigh and Richard Boyle.",
+      "Sits along the River Bride in the fertile western valley near the Cork border, located in Munster.",
+      "Lies south-west of Lismore in the far west of its county, located in Co. Waterford."
+    ]
+  },
+  {
+    "city": "Castlepollard",
+    "irish": "Baile na gCros",
+    "lat": 53.6769,
+    "lng": -7.2964,
+    "admin_name": "Westmeath",
+    "population": 1244,
+    "facts": [
+      "Built around a triangular village green near Tullynally Castle and the historic monastic valley of Fore.",
+      "Sits near Lough Derravaragh, legendary setting of the Children of Lir, located in Leinster.",
+      "Lies in the north of its county near the Meath and Cavan borders, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Rochfortbridge",
+    "irish": "Droichead Chaisleán Loiste",
+    "lat": 53.4139,
+    "lng": -7.2944,
+    "admin_name": "Westmeath",
+    "population": 1495,
+    "facts": [
+      "Named after the 18th-century Rochfort family of Belvedere House and home to St. Mary's GAA club.",
+      "Sits along the R446 route south-west of Kinnegad near the Offaly border, located in Leinster.",
+      "Lies in the south-east of its county south of Mullingar, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Tyrrellspass",
+    "irish": "Bealach an Tirialaigh",
+    "lat": 53.3947,
+    "lng": -7.3764,
+    "admin_name": "Westmeath",
+    "population": 564,
+    "facts": [
+      "Famous for its crescent-shaped Georgian village green, 15th-century Tyrrell Castle, and a 1597 Nine Years' War ambush.",
+      "Sits along the M6 motorway in the southern midlands, located in Leinster.",
+      "Lies south-west of Mullingar between Rochfortbridge and Kilbeggan, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Delvin",
+    "irish": "Dealbhna",
+    "lat": 53.6119,
+    "lng": -7.0944,
+    "admin_name": "Westmeath",
+    "population": 785,
+    "facts": [
+      "Guarded by the ruins of a 12th-century Nugent Norman castle and home to Delvin hurling club.",
+      "Sits along the N52 route near the Meath border in the north-east midlands, located in Leinster.",
+      "Lies north-east of Mullingar between Clonmellon and Athboy, located in Co. Westmeath."
+    ]
+  },
+  {
+    "city": "Glasson",
+    "irish": "Glasán",
+    "lat": 53.4719,
+    "lng": -7.8869,
+    "admin_name": "Westmeath",
+    "population": 258,
+    "facts": [
+      "Known as the 'Village of the Roses', famous for its gastropubs, golf resort, and proximity to Killinure Lough.",
+      "Sits near the eastern shore of Lough Ree along the N55 route, located in Leinster.",
+      "Lies 9 km north-east of Athlone in the west of its county, located in Co. Westmeath."
+    ]
+  }
+
+  {
     "city": "Boyle",
     "irish": "Mainistir na Búille",
     "lat": 53.9728,

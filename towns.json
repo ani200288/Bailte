@@ -13,6 +13,319 @@
     ]
   },
   {
+    "city": "Carrickfergus",
+    "irish": "Carraig Fhearghais",
+    "lat": 54.7158,
+    "lng": -5.8058,
+    "admin_name": "Antrim",
+    "population": 28141,
+    "facts": [
+      "Dominated by a remarkably intact 12th-century Norman sea castle built by John de Courcy and immortalized in a famous folk ballad.",
+      "Older than Belfast and sits on the northern shore of Belfast Lough, located in Ulster.",
+      "A historic walled port town between Newtownabbey and Whitehead, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Antrim",
+    "irish": "Aontroim",
+    "lat": 54.7195,
+    "lng": -6.2072,
+    "admin_name": "Antrim",
+    "population": 25606,
+    "facts": [
+      "Home to one of Ireland's finest intact 10th-century monastic round towers and Antrim Castle Gardens.",
+      "Sits on the Six Mile Water river near the north-eastern shore of Lough Neagh, located in Ulster.",
+      "Shares its name with the surrounding north-eastern county, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballymoney",
+    "irish": "Baile Monaidh",
+    "lat": 55.0706,
+    "lng": -6.5083,
+    "admin_name": "Antrim",
+    "population": 11048,
+    "facts": [
+      "Famous as the hometown of motorcycle road-racing legends Joey and Robert Dunlop.",
+      "A historic market town in the north-east along the A26 route toward Coleraine, located in Ulster.",
+      "Lies between Ballymena and Portrush in the north of its county, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballyclare",
+    "irish": "Bealach Cláir",
+    "lat": 54.7539,
+    "lng": -5.9942,
+    "admin_name": "Antrim",
+    "population": 10848,
+    "facts": [
+      "Famous for hosting the historic May Fair, dating back to a 1756 royal charter granted by King George II.",
+      "Sits in the valley of the Six Mile Water river north of Belfast, located in Ulster.",
+      "Lies inland west of Carrickfergus and Larne, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Portstewart",
+    "irish": "Port Stíobhaird",
+    "lat": 55.1825,
+    "lng": -6.7167,
+    "admin_name": "Antrim",
+    "population": 8003,
+    "facts": [
+      "Known for its crescent promenade, Dominican convent perched on a sea cliff, and National Trust Strand beach.",
+      "A classic seaside resort on the Causeway Coast just west of Portrush, located in Ulster.",
+      "Sits on the far north coast near the mouth of the River Bann, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Crumlin",
+    "irish": "Cromghlinn",
+    "lat": 54.6214,
+    "lng": -6.2131,
+    "admin_name": "Antrim",
+    "population": 5279,
+    "facts": [
+      "Sits along the Crumlin River just south of Belfast International Airport at Aldergrove.",
+      "Its Irish name translates as 'Crooked Glen', near the eastern shore of Lough Neagh, located in Ulster.",
+      "Lies between Antrim town and Lisburn, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Randalstown",
+    "irish": "Baile Raghnaill",
+    "lat": 54.7517,
+    "lng": -6.3164,
+    "admin_name": "Antrim",
+    "population": 5235,
+    "facts": [
+      "Famous for its soaring 19th-century stone railway viaduct spanning the River Maine beside Shane's Castle.",
+      "Sits just north of Lough Neagh along the M22 motorway, located in Ulster.",
+      "Lies 8 km north-west of Antrim town, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Greenisland",
+    "irish": "An tOileán Glas",
+    "lat": 54.7003,
+    "lng": -5.8531,
+    "admin_name": "Antrim",
+    "population": 5192,
+    "facts": [
+      "Overlooked by Knockagh Monument, a towering war memorial obelisk perched on a basalt cliff.",
+      "A coastal commuter village along the northern shore of Belfast Lough, located in Ulster.",
+      "Lies between Jordanstown and Carrickfergus, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Whitehead",
+    "irish": "An Cionn Bán",
+    "lat": 54.7536,
+    "lng": -5.7089,
+    "admin_name": "Antrim",
+    "population": 3802,
+    "facts": [
+      "Famous for its brightly painted Victorian seafront terrace houses, Blackhead Lighthouse cliff path, and steam railway museum.",
+      "Sits at the northern entrance to Belfast Lough near Islandmagee, located in Ulster.",
+      "Lies along the coast road between Carrickfergus and Larne, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ahoghill",
+    "irish": "Achadh Eochaille",
+    "lat": 54.8631,
+    "lng": -6.3458,
+    "admin_name": "Antrim",
+    "population": 3516,
+    "facts": [
+      "Built around a distinctive Diamond village square and known for its historic linen-weaving and Moravian heritage.",
+      "Sits just west of the River Maine near Gracehill, located in Ulster.",
+      "Lies 5 km west of Ballymena, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Cullybackey",
+    "irish": "Coill na Baice",
+    "lat": 54.9061,
+    "lng": -6.3414,
+    "admin_name": "Antrim",
+    "population": 2652,
+    "facts": [
+      "Home to the ancestral homestead of Chester A. Arthur, the 21st President of the United States.",
+      "Straddles the River Maine along the Belfast-to-Derry railway line, located in Ulster.",
+      "Lies north-west of Ballymena, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Broughshane",
+    "irish": "Bruach Sheáin",
+    "lat": 54.8928,
+    "lng": -6.2089,
+    "admin_name": "Antrim",
+    "population": 2650,
+    "facts": [
+      "Known as the 'Garden Village of Ulster' and overlooks Slemish Mountain, where Saint Patrick tended sheep as a boy.",
+      "Sits along the River Braid at the western gateway to the Glens, located in Ulster.",
+      "Lies 6 km north-east of Ballymena, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Templepatrick",
+    "irish": "Teampall Phádraig",
+    "lat": 54.7042,
+    "lng": -6.0914,
+    "admin_name": "Antrim",
+    "population": 1612,
+    "facts": [
+      "Home to Castle Upton, a fortified 17th-century plantation manor renovated by architect Robert Adam.",
+      "Sits in the Six Mile Water valley along the M2 motorway, located in Ulster.",
+      "Lies halfway between Newtownabbey and Antrim town, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Toome",
+    "irish": "Tuaim",
+    "lat": 54.7586,
+    "lng": -6.4589,
+    "admin_name": "Antrim",
+    "population": 1579,
+    "facts": [
+      "World-famous for its Lough Neagh eel fishery and sits where the Lower Bann exits Ireland's largest lake.",
+      "A historic river crossing on the Derry border, located in Ulster.",
+      "Lies west of Randalstown along the A6 route, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Glenavy",
+    "irish": "Lann Abhaigh",
+    "lat": 54.5881,
+    "lng": -6.2156,
+    "admin_name": "Antrim",
+    "population": 1570,
+    "facts": [
+      "Home to St. Joseph's GAA club and takes its Irish name from 'Church of the Dwarf', founded by a disciple of Saint Patrick.",
+      "Sits along the Glenavy River just east of Lough Neagh, located in Ulster.",
+      "Lies south of Crumlin and north-west of Lisburn, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Bushmills",
+    "irish": "Muileann na Buaise",
+    "lat": 55.2044,
+    "lng": -6.5236,
+    "admin_name": "Antrim",
+    "population": 1296,
+    "facts": [
+      "World-famous for the Old Bushmills Distillery—granted a royal licence to distill in 1608—and sits beside the Giant's Causeway.",
+      "Straddles the River Bush near the rugged north coast, located in Ulster.",
+      "Lies between Portrush and Ballintoy, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Carnlough",
+    "irish": "Carnlach",
+    "lat": 54.9917,
+    "lng": -5.9917,
+    "admin_name": "Antrim",
+    "population": 1445,
+    "facts": [
+      "Features a picturesque limestone harbour built by Lady Londonderry and a stone railway bridge spanning the main street.",
+      "Sits at the foot of Glencloy along the scenic Antrim Coast Road, located in Ulster.",
+      "Lies north of Larne and just south of Glenarm, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Cushendall",
+    "irish": "Bun Abhann Dalla",
+    "lat": 55.0778,
+    "lng": -6.0631,
+    "admin_name": "Antrim",
+    "population": 1280,
+    "facts": [
+      "Known as the 'Capital of the Glens', famous for its red-sandstone Curfew Tower and Ruairí Óg hurling club.",
+      "Sits where the River Dall meets Red Bay along the north-east coast, located in Ulster.",
+      "Lies between Cushendun and Waterfoot in the Glens, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Glenarm",
+    "irish": "Gleann Arma",
+    "lat": 54.9667,
+    "lng": -5.9556,
+    "admin_name": "Antrim",
+    "population": 565,
+    "facts": [
+      "Home to the historic seat of the Earls of Antrim and hosts the annual Dalriada Festival on the east coast.",
+      "Marks the southernmost of the nine famous Glens, located in Ulster.",
+      "Lies along the coast road between Larne and Carnlough, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Cushendun",
+    "irish": "Bun Abhann Duinne",
+    "lat": 55.1258,
+    "lng": -6.0439,
+    "admin_name": "Antrim",
+    "population": 138,
+    "facts": [
+      "Famous for its Cornish-style whitewashed cottages designed by Clough Williams-Ellis and dramatic sea caves featured in 'Game of Thrones'.",
+      "Sits at the mouth of the River Dun, just 16 miles across the sea from Scotland's Mull of Kintyre, located in Ulster.",
+      "Lies north of Cushendall along the coast road, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballycastle",
+    "irish": "Baile an Chaistil",
+    "lat": 55.205,
+    "lng": -6.2414,
+    "admin_name": "Antrim",
+    "population": 5628,
+    "facts": [
+      "Famous for hosting the Ould Lammas Fair—Ireland's oldest traditional fair—and serves as the ferry port to Rathlin Island.",
+      "Anchors the northernmost tip of the Glens of Antrim, located in Ulster.",
+      "Looks out toward Scotland across the Sea of Moyle, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Ballintoy",
+    "irish": "Baile an Tuaigh",
+    "lat": 55.2397,
+    "lng": -6.3694,
+    "admin_name": "Antrim",
+    "population": 165,
+    "facts": [
+      "World-famous for its tiny raised-beach harbour (used as Pyke in 'Game of Thrones') and nearby Carrick-a-Rede Rope Bridge.",
+      "Perched along the dramatic basalt cliffs of the Causeway Coast, located in Ulster.",
+      "Lies between Ballycastle and Bushmills on the north coast, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Gracehill",
+    "irish": "Baile na Grásta",
+    "lat": 54.8558,
+    "lng": -6.3275,
+    "admin_name": "Antrim",
+    "population": 620,
+    "facts": [
+      "Ireland's only complete Moravian settlement, founded in 1759 and inscribed as a UNESCO World Heritage Site.",
+      "Built around a symmetrical Georgian village square near the River Maine, located in Ulster.",
+      "Lies 3 km west of Ballymena, located in Co. Antrim."
+    ]
+  },
+  {
+    "city": "Dunloy",
+    "irish": "Dún Lathaí",
+    "lat": 55.0044,
+    "lng": -6.4167,
+    "admin_name": "Antrim",
+    "population": 1094,
+    "facts": [
+      "Famous for its powerhouse Cúchullains hurling club, winners of numerous provincial club titles.",
+      "A rural village nestled between Ballymoney and Ballymena, located in Ulster.",
+      "Sits in the north-central plains of its county, located in Co. Antrim."
+    ]
+  },
+
+  {
     "city": "Howth",
     "irish": "Binn Éadair",
     "lat": 53.3879,

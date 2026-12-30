@@ -44,10 +44,9 @@
         <section class="hero-card">
           <span class="hero-kicker">DAILY IRISH GEOGRAPHY &amp; TRIVIA</span>
 
-          <div class="mascot-stage" onclick="this.classList.remove('waving'); void this.offsetWidth; this.classList.add('waving');" title="Tap to wave!">
-            <img src="mascot.png" alt="ÉirePin Mascot waving a gold map pin" class="hero-mascot" />
-            <span class="wave-sparkle s1" aria-hidden="true">✦</span>
-            <span class="wave-sparkle s2" aria-hidden="true">✦</span>
+          <div class="mascot-stage" onclick="onMascotClick(this)" title="Click me if you dare">
+            <div id="mascot-bubble" class="mascot-bubble hidden" role="status" aria-live="polite"></div>
+            <img src="mascot.png" alt="ÉirePin Mascot" class="hero-mascot" />
           </div>
 
           <div class="road-sign hero-sign">
@@ -288,7 +287,7 @@
   </div>
 
   <!-- Supabase JS SDK + Sync + Home Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
   <script src="js/supabase-sync.js"></script>
   <script src="js/home.js"></script>
 </body>

@@ -1348,21 +1348,46 @@ function refreshDashboardUI() {
     switchTab(initialHash);
   }
 })();
-const MASCOT_QUIPS = [
-  "Stop poking me and drop a pin, ya eejit.",
-  "Sure you wouldn't find Dublin with a SatNav.",
-  "I'm a cartoon shamrock, not Google Maps.",
-  "Bold of you to click me after yesterday's score.",
-  "Do I look like I'm giving out free hints?",
-  "Ah go on, guess Leitrim again. See what happens.",
-  "Less clicking me, more knowing your townlands.",
-  "If you end up in the Atlantic again, I'm logging off.",
-  "Careful now, I'm fragile. Unlike your geography.",
-  "You've been staring at this screen all day, haven't ya?"
-];
+let pininDialogues = {
+  idle_pokes: [
+    "Stop poking me and drop a pin, ya eejit.",
+    "I'm Pinín, not AA Roadwatch. Go on and guess.",
+    "Sure you wouldn't find Coppers on a Saturday night with a SatNav.",
+    "Quit poking me—I'm not a Supermac's self-service screen.",
+    "Even the fella bonging the Angelus bell on RTÉ knows where that is."
+  ],
+  high_score_roasts: [],
+  low_score_roasts: [],
+  not_played_today: []
+};
 
-let mascotQuipIndex = Math.floor(Math.random() * MASCOT_QUIPS.length);
+fetch("js/pinin-dialogues.json")
+  .then((res) => res.json())
+  .then((data) => {
+    if (data && Array.isArray(data.idle_pokes)) {
+      pininDialogues = data;
+    }
+  })
+  .catch(() => {});
+
+const usedHomeQuips = new Set();
 let mascotBubbleTimer = null;
+
+function getContextualPininPool() {
+  const pool = [...(pininDialogues.idle_pokes || [])];
+  try {
+    const todayStr = getDublinDateString();
+    const savedToday = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}state_${todayStr}`) || "null");
+    if (!savedToday || !savedToday.completed) {
+      pool.push(...(pininDialogues.not_played_today || []));
+    } else if ((savedToday.totalScore || 0) >= 7000) {
+      pool.push(...(pininDialogues.high_score_roasts || []));
+    } else {
+      pool.push(...(pininDialogues.low_score_roasts || []));
+    }
+  } catch (e) {}
+  return pool.length > 0 ? pool : ["G'wan, drop a pin!"];
+}
 
 function onMascotClick(stageEl) {
   // Replay jump animation cleanly on every click
@@ -1373,12 +1398,18 @@ function onMascotClick(stageEl) {
   const bubble = document.getElementById("mascot-bubble");
   if (!bubble) return;
 
-  const line = MASCOT_QUIPS[mascotQuipIndex % MASCOT_QUIPS.length];
-  mascotQuipIndex++;
+  const pool = getContextualPininPool();
+  let available = pool.filter((q) => !usedHomeQuips.has(q));
+  if (available.length === 0) {
+    pool.forEach((q) => usedHomeQuips.delete(q));
+    available = pool;
+  }
+
+  const line = available[Math.floor(Math.random() * available.length)];
+  usedHomeQuips.add(line);
 
   bubble.textContent = line;
   bubble.classList.remove("hidden");
-  // Retrigger pop-in animation
   bubble.style.animation = "none";
   void bubble.offsetWidth;
   bubble.style.animation = "";
@@ -1386,5 +1417,5 @@ function onMascotClick(stageEl) {
   clearTimeout(mascotBubbleTimer);
   mascotBubbleTimer = setTimeout(() => {
     bubble.classList.add("hidden");
-  }, 3400);
+  }, 3600);
 }

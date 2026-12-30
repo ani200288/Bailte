@@ -45,54 +45,185 @@ const COUNTY_THEMES = {
   Wicklow:   { code: "WIC", p: "#1d4ed8", s: "#facc15", style: "split" }
 };
 
+const COUNTY_HATS = {
+  Antrim: "crown",      // Giant's Causeway basalt crown
+  Armagh: "apple",      // Orchard County apple
+  Carlow: "dolmen",     // Brownshill Dolmen capstone
+  Cavan: "flatcap",     // Drumlin shepherd flat cap
+  Clare: "boater",      // Trad music straw boater
+  Cork: "flatcap",      // Rebel flat cap
+  Derry: "turret",      // Maiden City walls turret
+  Donegal: "flatcap",   // Donegal tweed flat cap
+  Down: "beanie",       // Mourne hiker beanie
+  Dublin: "spire",      // Spire topper
+  Fermanagh: "sailor",  // Lakelands captain cap
+  Galway: "sailor",     // Galway Hooker sailor cap
+  Kerry: "crown",       // Kingdom gold crown
+  Kildare: "jockey",    // Curragh jockey racing cap
+  Kilkenny: "helmet",   // Cats hurling helmet
+  Laois: "turret",      // Rock of Dunamase turret
+  Leitrim: "sailor",    // Shannon barge captain cap
+  Limerick: "helmet",   // Treaty hurling helmet
+  Longford: "sailor",   // Shannon boat cap
+  Louth: "beanie",      // Wee County fisherman beanie
+  Mayo: "beanie",       // Green & red woolly bobble hat
+  Meath: "crown",       // Royal Tara crown
+  Monaghan: "shako",    // Drumlin / drum-majorette hat
+  Offaly: "flatcap",    // Turf-cutter flat cap
+  Roscommon: "flatcap", // Woolly flat cap
+  Sligo: "mountain",    // Benbulben flat-top mountain hat
+  Tipperary: "helmet",  // Premier hurling helmet
+  Tyrone: "jockey",     // Red Hand peak cap
+  Waterford: "viking",  // Viking / Crystal horned helm
+  Westmeath: "sailor",  // Lake captain cap
+  Wexford: "berry",     // Wexford strawberry hat
+  Wicklow: "tower"      // Glendalough round tower hat
+};
+
+function renderCountyHatSvg(hatType, pColor, sColor) {
+  switch (hatType) {
+    case "crown":
+      return `<path d="M12 11 L13.5 5 L17 8.5 L20 4 L23 8.5 L26.5 5 L28 11 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round" />`;
+    case "apple":
+      return `
+        <ellipse cx="20" cy="7.5" rx="5.2" ry="4.2" fill="#dc2626" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M20 3.5 Q22 1 24 2.5" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" />
+      `;
+    case "helmet":
+      return `
+        <path d="M12.5 11.5 C12.5 5.5 27.5 5.5 27.5 11.5 Z" fill="${pColor}" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M12 11.5 H28" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" />
+      `;
+    case "jockey":
+      return `
+        <path d="M13 10.5 C13 5.5 27 5.5 27 10.5 Z" fill="${pColor}" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M20 10.5 H31" stroke="${sColor}" stroke-width="2" stroke-linecap="round" />
+      `;
+    case "sailor":
+      return `
+        <ellipse cx="20" cy="7.5" rx="8" ry="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.1" />
+        <rect x="13.5" y="9" width="13" height="2.4" rx="1" fill="#0f172a" />
+      `;
+    case "beanie":
+      return `
+        <path d="M13 11 C13 5.5 27 5.5 27 11 Z" fill="${pColor}" stroke="#0f172a" stroke-width="1.1" />
+        <circle cx="20" cy="4.2" r="2.2" fill="${sColor}" stroke="#0f172a" stroke-width="1" />
+      `;
+    case "turret":
+      return `<path d="M13 11 V6 H15.5 V8 H18.5 V6 H21.5 V8 H24.5 V6 H27 V11 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round" />`;
+    case "viking":
+      return `
+        <path d="M13 11 C13 6 27 6 27 11 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M13 9 Q9 6 10.5 3.5 M27 9 Q31 6 29.5 3.5" fill="none" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round" />
+      `;
+    case "berry":
+      return `
+        <path d="M15 6.5 Q20 12.5 25 6.5 Q20 4.5 15 6.5 Z" fill="#ef4444" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M16 6.5 L20 4.5 L24 6.5" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" />
+      `;
+    case "mountain":
+      return `<path d="M11 11 L15.5 5.5 H24.5 L29 11 Z" fill="#15803d" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round" />`;
+    case "tower":
+      return `
+        <rect x="16.5" y="5" width="7" height="6" fill="#94a3b8" stroke="#0f172a" stroke-width="1" />
+        <polygon points="15.5,5 20,1.5 24.5,5" fill="#475569" stroke="#0f172a" stroke-width="1" />
+      `;
+    case "dolmen":
+      return `<polygon points="11,8.5 28,6 29,9.5 12,11" fill="#94a3b8" stroke="#0f172a" stroke-width="1.1" />`;
+    case "spire":
+      return `
+        <polygon points="18.8,11 20,1 21.2,11" fill="#e2e8f0" stroke="#0f172a" stroke-width="1" />
+        <rect x="13" y="9.5" width="14" height="2" rx="1" fill="#1e3a8a" />
+      `;
+    case "boater":
+      return `
+        <ellipse cx="20" cy="10.2" rx="9" ry="1.8" fill="#fde047" stroke="#0f172a" stroke-width="1" />
+        <rect x="15" y="6.8" width="10" height="3.4" rx="1" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+      `;
+    case "shako":
+      return `
+        <rect x="15" y="4.5" width="10" height="6.5" rx="1.2" fill="${pColor}" stroke="#0f172a" stroke-width="1.1" />
+        <circle cx="20" cy="3.2" r="1.8" fill="#fbbf24" />
+      `;
+    case "flatcap":
+    default:
+      return `
+        <path d="M13 10.5 Q20 5.5 28 9.5 Q22 11.5 13 10.5 Z" fill="${pColor}" stroke="#0f172a" stroke-width="1.1" />
+        <path d="M21 10.2 H29.5" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" />
+      `;
+  }
+}
+
 function renderCountyCrestSvg(county) {
-  const theme = COUNTY_THEMES[county] || { code: (county || "IE").slice(0, 3).toUpperCase(), p: "#065f46", s: "#10b981", style: "split" };
-  const clipId = `shield-${theme.code}`;
+  const theme = COUNTY_THEMES[county] || {
+    code: (county || "IE").slice(0, 3).toUpperCase(),
+    p: "#10b981",
+    s: "#f8fafc",
+    style: "split"
+  };
+  const clipId = `pinin-body-${theme.code}`;
   let patternSvg = "";
 
   if (theme.style === "tri") {
     patternSvg = `
-      <rect x="0" y="0" width="12" height="40" fill="${theme.p}" />
-      <rect x="12" y="0" width="12" height="40" fill="${theme.s}" />
-      <rect x="24" y="0" width="12" height="40" fill="${theme.t}" />
+      <rect x="0" y="0" width="13.3" height="44" fill="${theme.p}" />
+      <rect x="13.3" y="0" width="13.4" height="44" fill="${theme.s}" />
+      <rect x="26.7" y="0" width="13.3" height="44" fill="${theme.t}" />
     `;
   } else if (theme.style === "band") {
     patternSvg = `
-      <rect x="0" y="0" width="36" height="40" fill="${theme.p}" />
-      <rect x="0" y="13" width="36" height="14" fill="${theme.s}" />
+      <rect x="0" y="0" width="40" height="44" fill="${theme.p}" />
+      <rect x="0" y="15" width="40" height="12" fill="${theme.s}" />
     `;
   } else if (theme.style === "stripes") {
     patternSvg = `
-      <rect x="0" y="0" width="36" height="40" fill="${theme.p}" />
-      <rect x="7" y="0" width="6" height="40" fill="${theme.s}" />
-      <rect x="23" y="0" width="6" height="40" fill="${theme.s}" />
+      <rect x="0" y="0" width="40" height="44" fill="${theme.p}" />
+      <rect x="10" y="0" width="5" height="44" fill="${theme.s}" />
+      <rect x="25" y="0" width="5" height="44" fill="${theme.s}" />
     `;
   } else if (theme.style === "solid") {
-    patternSvg = `<rect x="0" y="0" width="36" height="40" fill="${theme.p}" />`;
+    patternSvg = `<rect x="0" y="0" width="40" height="44" fill="${theme.p}" />`;
   } else {
     patternSvg = `
-      <rect x="0" y="0" width="18" height="40" fill="${theme.p}" />
-      <rect x="18" y="0" width="18" height="40" fill="${theme.s}" />
+      <rect x="0" y="0" width="20" height="44" fill="${theme.p}" />
+      <rect x="20" y="0" width="20" height="44" fill="${theme.s}" />
     `;
   }
 
+  const pinPath = "M20 10 C11.5 10 6 15.6 6 22.6 C6 30.2 20 41.5 20 41.5 C20 41.5 34 30.2 34 22.6 C34 15.6 28.5 10 20 10 Z";
+  const hatSvg = renderCountyHatSvg(COUNTY_HATS[county] || "flatcap", theme.p, theme.s);
+
   return `
-    <svg class="county-crest" width="34" height="38" viewBox="0 0 36 40" aria-hidden="true">
+    <svg class="county-crest" width="38" height="42" viewBox="0 0 40 44" aria-hidden="true" style="flex-shrink:0; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));">
       <defs>
         <clipPath id="${clipId}">
-          <path d="M4 3 H32 V19 C32 29 18 37 18 37 C18 37 4 29 4 19 Z" />
+          <path d="${pinPath}" />
         </clipPath>
       </defs>
+
+      <!-- County-Colored Pinín Teardrop Body -->
       <g clip-path="url(#${clipId})">
         ${patternSvg}
-        <polygon points="0,0 36,0 0,24" fill="rgba(255, 255, 255, 0.14)" />
-        <rect x="0" y="0" width="36" height="40" fill="rgba(9, 15, 23, 0.14)" />
+        <ellipse cx="20" cy="13" rx="11" ry="4" fill="rgba(255, 255, 255, 0.22)" />
       </g>
-      <path d="M4 3 H32 V19 C32 29 18 37 18 37 C18 37 4 29 4 19 Z"
-            fill="none" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
+
+      <!-- Crisp Gold Outline -->
+      <path d="${pinPath}" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linejoin="round" />
+
+      <!-- Unique County Hat on Top -->
+      ${hatSvg}
+
+      <!-- Pinín's Cute Face Badge -->
+      <circle cx="20" cy="22" r="7.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.2" />
+      <circle cx="17.6" cy="20.8" r="1.25" fill="#0f172a" />
+      <circle cx="22.4" cy="20.8" r="1.25" fill="#0f172a" />
+      <circle cx="15.7" cy="22.5" r="1.1" fill="#fb7185" opacity="0.7" />
+      <circle cx="24.3" cy="22.5" r="1.1" fill="#fb7185" opacity="0.7" />
+      <path d="M17.8 23.8 Q20 26 22.2 23.8" fill="none" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round" />
     </svg>
   `;
 }
+
 
 function getDublinDateString() {
   return new Intl.DateTimeFormat("en-CA", {

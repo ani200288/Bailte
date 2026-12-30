@@ -1146,18 +1146,20 @@ function refreshDashboardUI() {
                 <span class="history-chevron">Details ▾</span>
               </div>
             </summary>
-              <div class="history-details">
+            <div class="history-details">
               ${roundsHtml}
-              <div style="display: flex; gap: 8px; margin-top: 6px;">
-                <button class="play-btn history-copy-btn" style="margin-top: 0;" onclick="generateAndShareScoreImage('${escapeHtml(g.date)}', this)">
-                  Share Score Image
+              <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
+                <button class="play-btn history-copy-btn" style="margin-top: 0; flex: 1;" onclick="openHistoryMapModal('${escapeHtml(g.date)}')">
+                  View on Map
                 </button>
-                <button class="secondary-btn history-copy-btn" style="margin-top: 0;" onclick="copyHistoryShare(${g.dailyNum}, ${g.totalScore}, '${emojis}', this)">
+                <button class="secondary-btn history-copy-btn" style="margin-top: 0; flex: 1;" onclick="generateAndShareScoreImage('${escapeHtml(g.date)}', this)">
+                  Share Image
+                </button>
+                <button class="secondary-btn history-copy-btn" style="margin-top: 0; flex: 1;" onclick="copyHistoryShare(${g.dailyNum}, ${g.totalScore}, '${emojis}', this)">
                   Copy Text
                 </button>
               </div>
             </div>
-
           </details>
         `;
       })
@@ -1185,6 +1187,7 @@ function refreshDashboardUI() {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let geoPolygons = [];
+
 
   function extractPolygons(geojson) {
     const polys = [];

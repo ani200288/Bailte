@@ -476,7 +476,7 @@ body.result-complete .skip-hint {
 .tile-score-num {
   font-size: 1.9rem;
   font-weight: 800;
-  color: #f87171;
+  color: #fb7185;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
   transition: color 0.15s ease;

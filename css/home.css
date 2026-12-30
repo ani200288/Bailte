@@ -1348,120 +1348,103 @@ body {
     white-space: nowrap;
   }
 }
-/* ÉirePin Transparent Floating & Waving Mascot */
-.nav-mascot-icon {
-  width: 32px;
-  height: 32px;
-  max-width: 32px;
-  max-height: 32px;
-  object-fit: contain;
-  background: transparent;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.nav-mascot-icon:hover {
-  transform: rotate(-12deg) scale(1.1);
-}
-
+/* ÉirePin Interactive Hover-Jump Mascot & Sarcastic Speech Bubble */
 .mascot-stage {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 136px;
-  height: 136px;
+  width: 132px;
+  height: 132px;
+  margin-top: 14px;
   margin-bottom: 6px;
   cursor: pointer;
   user-select: none;
 }
 
 .hero-mascot {
-  width: 126px;
-  height: 126px;
-  max-width: 126px;
-  max-height: 126px;
+  width: 124px;
+  height: 124px;
+  max-width: 124px;
+  max-height: 124px;
   object-fit: contain;
   background: transparent;
   border: none;
   padding: 0;
-  transform-origin: 45% 72%;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(16, 185, 129, 0.28));
-  animation: mascotArmWave 3.2s ease-in-out infinite;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(16, 185, 129, 0.25));
+  transition: filter 0.2s ease;
 }
 
+/* Jump animation triggers ONLY on hover (or when clicked) */
 .mascot-stage:hover .hero-mascot,
-.mascot-stage.waving .hero-mascot {
-  animation: mascotFastWave 0.75s ease-in-out 2;
+.mascot-stage.jumping .hero-mascot {
+  animation: mascotHappyJump 0.55s cubic-bezier(0.28, 0.84, 0.42, 1);
 }
 
-.wave-sparkle {
-  position: absolute;
-  color: #fbbf24;
-  font-size: 0.95rem;
-  font-weight: 900;
-  pointer-events: none;
-  opacity: 0;
-  text-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
-}
-
-.wave-sparkle.s1 {
-  top: 16px;
-  right: 12px;
-  animation: sparkleWave 3.2s ease-in-out infinite;
-}
-
-.wave-sparkle.s2 {
-  top: 34px;
-  right: 4px;
-  font-size: 0.72rem;
-  animation: sparkleWave 3.2s ease-in-out 0.25s infinite;
-}
-
-@keyframes mascotArmWave {
-  0%, 100% {
-    transform: rotate(0deg) translateY(0);
+@keyframes mascotHappyJump {
+  0% {
+    transform: translateY(0) scale(1, 1);
   }
-  12% {
-    transform: rotate(-10deg) translateY(-3px);
-  }
-  24% {
-    transform: rotate(12deg) translateY(-4px);
-  }
-  36% {
-    transform: rotate(-10deg) translateY(-3px);
-  }
-  48% {
-    transform: rotate(8deg) translateY(-2px);
-  }
-  60% {
-    transform: rotate(0deg) translateY(0);
-  }
-}
-
-@keyframes mascotFastWave {
-  0%, 100% {
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    transform: rotate(-14deg) translateY(-5px) scale(1.05);
+  18% {
+    transform: translateY(3px) scale(1.07, 0.92); /* Slight pre-jump squash */
   }
   50% {
-    transform: rotate(15deg) translateY(-6px) scale(1.05);
+    transform: translateY(-20px) scale(0.95, 1.06); /* Peak of the jump */
   }
-  75% {
-    transform: rotate(-10deg) translateY(-3px) scale(1.03);
+  78% {
+    transform: translateY(2px) scale(1.04, 0.96); /* Soft landing */
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
   }
 }
 
-@keyframes sparkleWave {
-  0%, 10%, 62%, 100% {
+/* Sarcastic Dialogue Speech Bubble */
+.mascot-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: max-content;
+  max-width: 260px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #fbbf24;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+  pointer-events: none;
+  animation: bubblePopIn 0.22s ease-out;
+}
+
+.mascot-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #fbbf24 transparent transparent transparent;
+}
+
+.mascot-bubble.hidden {
+  display: none;
+}
+
+@keyframes bubblePopIn {
+  from {
     opacity: 0;
-    transform: scale(0.4) rotate(0deg);
+    transform: translateX(-50%) translateY(6px) scale(0.92);
   }
-  25%, 45% {
+  to {
     opacity: 1;
-    transform: scale(1.15) rotate(25deg);
+    transform: translateX(-50%) translateY(0) scale(1);
   }
 }

@@ -78,7 +78,7 @@ let gamePininDialogues = null;
 const distanceQuipDecks = {};
 const lastDistanceQuip = {};
 
-fetch("js/pinin-dialogues.json")
+fetch("json/pinin-dialogues.json")
   .then((res) => res.json())
   .then((data) => {
     if (data && data.distance_reactions) {

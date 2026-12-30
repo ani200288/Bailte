@@ -1483,7 +1483,7 @@ function focusHistoryRound(idx) {
   if (typeof r.guessLat === "number") {
     const guessLL = L.latLng(r.guessLat, r.guessLng);
     const bounds = L.latLngBounds([guessLL, targetLL]).extend(targetLL.toBounds(22000));
-    historyMapInstance.fitBounds(bounds, { padding:, maxZoom: 9.5, animate: true });
+    historyMapInstance.fitBounds(bounds, { padding: new L.Point(45, 45), maxZoom: 9.5, animate: true });
   } else {
     historyMapInstance.setView(targetLL, 9, { animate: true });
   }
@@ -1493,7 +1493,7 @@ function replayHistoryMapAnimation() {
   if (!historyMapInstance || !historyOverlayGroup) return;
   clearHistoryAnimTimers();
   historyOverlayGroup.clearLayers();
-  historyMapInstance.setView([53.4, -7.9], 6.6, { animate: true });
+  historyMapInstance.setView(new L.LatLng(53.4, -7.9), 6.6, { animate: true });
 
   currentHistoryRounds.forEach((r, idx) => {
     if (typeof r.targetLat !== "number" || isNaN(r.targetLat)) return;
@@ -1505,8 +1505,8 @@ function replayHistoryMapAnimation() {
       const targetIcon = L.divIcon({
         className: "",
         html: `<div class="hist-target-pin">${idx + 1}</div>`,
-        iconSize:,
-        iconAnchor: [12, 12]
+        iconSize: new L.Point(24, 24),
+        iconAnchor: new L.Point(12, 12)
       });
 
       L.marker(targetLL, { icon: targetIcon })
@@ -1518,8 +1518,8 @@ function replayHistoryMapAnimation() {
         const userIcon = L.divIcon({
           className: "",
           html: `<div class="hist-user-pin"></div>`,
-          iconSize:,
-          iconAnchor: [8, 8]
+          iconSize: new L.Point(16, 16),
+          iconAnchor: new L.Point(8, 8)
         });
 
         L.marker(guessLL, { icon: userIcon })
@@ -1540,7 +1540,7 @@ function replayHistoryMapAnimation() {
           const t = Math.min(step / steps, 1);
           const curLat = guessLL.lat + (targetLL.lat - guessLL.lat) * t;
           const curLng = guessLL.lng + (targetLL.lng - guessLL.lng) * t;
-          poly.setLatLngs([guessLL, [curLat, curLng]]);
+          poly.setLatLngs([guessLL, new L.LatLng(curLat, curLng)]);
 
           if (t >= 1) {
             clearInterval(stepInterval);
@@ -1548,13 +1548,13 @@ function replayHistoryMapAnimation() {
             const midLng = (guessLL.lng + targetLL.lng) / 2;
             const distLabel = r.distance < 1 ? `${(r.distance * 1000).toFixed(0)} m` : `${Number(r.distance).toFixed(1)} km`;
 
-            L.marker([midLat, midLng], {
+            L.marker(new L.LatLng(midLat, midLng), {
               interactive: false,
               icon: L.divIcon({
                 className: "",
                 html: `<div class="hist-dist-pill">${distLabel}</div>`,
-                iconSize:,
-                iconAnchor: [32, 10]
+                iconSize: new L.Point(64, 20),
+                iconAnchor: new L.Point(32, 10)
               })
             }).addTo(historyOverlayGroup);
           }

@@ -1361,7 +1361,7 @@ let pininDialogues = {
   not_played_today: []
 };
 
-fetch("js/pinin-dialogues.json")
+fetch("json/pinin-dialogues.json")
   .then((res) => res.json())
   .then((data) => {
     if (data && Array.isArray(data.idle_pokes)) {
@@ -1387,7 +1387,7 @@ let homeQuipDeck = [];
 let homeLastShown = "";
 let mascotBubbleTimer = null;
 
-fetch("js/pinin-dialogues.json")
+fetch("json/pinin-dialogues.json")
   .then((res) => res.json())
   .then((data) => {
     if (data && Array.isArray(data.idle_pokes)) {

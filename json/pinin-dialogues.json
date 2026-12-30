@@ -9,14 +9,15 @@
     "Ah go on, guess Leitrim again. See what happens.",
     "Less clicking me, more knowing your townlands.",
     "If you land in the Atlantic Ocean again, I'm logging off.",
-    "Careful now, I'm fragile. Unlike your neck clicking me again.",
+    "Quit poking me—I'm not a Supermac's self-service screen.",
+    "Easy now, you're hitting me harder than a Connemara hailstorm.",
     "Not a bother on ya, just procrastinating instead of playing.",
     "My shamrock wilts a little every time you use a County Clue.",
-    "Even the fella reading the Angelus on RTÉ knows where that is.",
+    "Even the fella bonging the Angelus bell on RTÉ knows where that is.",
     "Are we playing today or just admiring my tricolor?",
     "I'd give you a clue, but you'd still end up stuck behind a tractor in Roscommon.",
-    "G'wan, hit Play. You've stalled longer than the MetroLink.",
-    "Don't blame me when the family WhatsApp group sees your score.",
+    "G'wan, hit Play. You've stalled longer than the Dublin MetroLink.",
+    "Don't blame me when the family WhatsApp group tears you to shreds.",
     "You've got the navigational instincts of a concussed seagull in Eyre Square.",
     "I'm not saying you're lost, but even Ryanair wouldn't call that 'near Dublin'.",
     "Keep clicking me and I'm docking 500 points off your next round.",
@@ -25,10 +26,14 @@
     "Are you waiting for a sign? There's literally a green road sign right below me.",
     "I've seen better map reading on the back of a Tayto packet.",
     "Some people have a photographic memory. You've got an Etch A Sketch.",
-    "You're the reason the M50 comes to a standstill when it drizzles.",
-    "I'm a tiny cartoon pin and even I know my way around Cork better than you.",
-    "One more poke and I'm demoting you to Craggy Island.",
-    "Sure it's only a tiny island, how hard can it possibly be?"
+    "You're the reason the M50 comes to a standstill the second it drizzles.",
+    "Don't worry, Cork lads will still tell you it's in the 'Real Capital' either way.",
+    "One more poke and I'm demoting you permanently to Craggy Island.",
+    "Sure it's only a tiny island, how hard can it possibly be?",
+    "You're reading this map like an American tourist looking for the Blarney Stone in Belfast.",
+    "If the Brits couldn't draw the borders properly, what chance do you have?",
+    "Wait till summer hits—all 45 minutes of it—and you still won't know where this is.",
+    "Ah yeah, 'a grand stretch in the evenings'—almost as long as your distance error."
   ],
   "high_score_roasts": [
     "7,000+ points? Fair play, did you swallow an Ordnance Survey map?",
@@ -38,21 +43,23 @@
     "Who are you, Michael D. Higgins on a state visit? Pure showing off.",
     "Suspiciously good today. Did you bribe Teresa Mannion?",
     "Grand job, don't let it go to your head—tomorrow will humble ya.",
-    "Fair play, you actually know places exist outside the M50.",
-    "Steady on, you'll be driving the team bus to Croke Park next.",
-    "Alright, we get it, you've stopped at every Supermac's in the country."
+    "Fair play, you actually know places exist outside the Red Cow roundabout.",
+    "Steady on, you'll be driving the county bus to Croke Park next.",
+    "Alright, we get it, you've stopped at every Applegreen and Supermac's in the country.",
+    "Careful now, keep scoring like that and Cork will try to claim you as one of their own."
   ],
   "low_score_roasts": [
     "Have you ever actually left your own parish?",
     "State of that score. Were you aiming for Rockall?",
     "I've seen lost American tourists on O'Connell Street with better bearings.",
-    "Sure look, at least you took part. Like Mayo in a final.",
+    "Sure look, at least you took part. Like Mayo in an All-Ireland final.",
     "Did you drop your phone on the map or was that an actual guess?",
     "Bless your heart, you couldn't find your way out of a Centra.",
-    "At this rate we're revoking your Irish passport and your tea privileges.",
+    "At this rate we're revoking your Irish passport and your Barry's Tea privileges.",
     "Were you playing with your elbows today?",
     "That wasn't a guess, that was a cry for help.",
-    "I'd hide that score card if I were you. Delete the browser history too."
+    "I'd hide that score card if I were you. Delete the browser history too.",
+    "Even a Yank claiming to be '1/64th Irish from Boston' knows the island better than that."
   ],
   "not_played_today": [
     "Today's 5 pins are waiting. Don't bottle it now.",
@@ -68,7 +75,7 @@
       "Pure sniper stuff. You practically rang the parish priest's doorbell.",
       "Fair play, you'd find a lost sliotar in a Connemara bog.",
       "Did you look up the Eircode on another tab? Be honest now.",
-      "Spot on! Even An Post wouldn't get it there that accurately.",
+      "Spot on! Even An Post wouldn't deliver a letter with no Eircode that accurately.",
       "Landed straight on the 45-yard line of the local GAA pitch. Unreal.",
       "Okay calm down, Marty Morrissey. Leave some points for the rest of us.",
       "Bullseye! Your granny would be lighting a candle in Knock for that.",
@@ -116,7 +123,8 @@
       "Are you navigating off a map from the Flight of the Earls?",
       "That's a long walk home in sideways rain, friend.",
       "You've successfully located a lovely field nowhere near the target.",
-      "Keep going that direction and you'll be paying in Sterling."
+      "Keep going that direction and you'll be paying in Sterling.",
+      "Even a lad from South Dublin thinking everything outside the M50 is 'the bog' gets closer."
     ],
     "disaster_over_130km": [
       "Wrong end of the island altogether! Did you even read the road sign?",
@@ -130,7 +138,9 @@
       "You missed by so much the locals haven't even heard of where you guessed.",
       "Somewhere, a geography teacher just dropped their mug of Barry's Tea.",
       "Were you aiming for Craggy Island? Because you nearly landed on it.",
-      "Not even close—you're practically waving at the Aran Islands from there."
+      "Not even close—you're practically waving at the Aran Islands from there.",
+      "Did you mistake Ireland for the UK again? Careful now.",
+      "That guess belongs in the British Museum because it has nothing to do with Ireland."
     ]
   }
 }

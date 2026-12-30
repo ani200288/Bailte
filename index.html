@@ -267,6 +267,24 @@
           <div id="league-modal-status" class="lb-status-msg" style="margin-top: 10px;"></div>
         </div>
       </div>
+      <!-- History Map Replay Modal -->
+      <div id="history-map-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-map-title">
+        <div class="modal-card" style="max-width: 540px; width: 94%; padding: 18px;">
+          <div class="modal-header">
+            <div>
+              <h3 id="history-map-title" style="margin: 0;">Daily #1 Map Review</h3>
+              <span id="history-map-sub" style="font-size: 0.78rem; color: #94a3b8;">Blue = Your Pin • Red = Actual Place</span>
+            </div>
+            <button class="modal-close-btn" onclick="closeHistoryMapModal()" aria-label="Close">&times;</button>
+          </div>
+
+          <div style="position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #0c192c; margin-top: 10px;">
+            <canvas id="history-map-canvas" style="display: block; width: 100%; height: 420px;"></canvas>
+          </div>
+
+          <div id="history-map-legend" style="margin-top: 10px; display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto;"></div>
+        </div>
+      </div>
 
       <!-- Mobile / Tablet Bottom AdSense Banner -->
       <aside class="ad-banner-bottom" aria-label="Advertisement">

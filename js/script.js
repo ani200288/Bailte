@@ -649,7 +649,7 @@ function submitGuess() {
     } else if (currentPts >= 600) {
       scoreNum.style.color = "#fbbf24";
     } else {
-      scoreNum.style.color = "#f87171";
+      scoreNum.style.color = "#fb7185";
     }
   }
 

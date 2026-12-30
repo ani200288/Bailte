@@ -1436,9 +1436,11 @@ function onMascotClick(stageEl) {
 let historyMapInstance = null;
 let historyOverlayGroup = null;
 let cachedRawGeoJson = null;
+let cachedWaterGeoJson = null;
 let cachedHistoryTowns = null;
 let currentHistoryRounds = [];
 let historyAnimTimers = [];
+let historyRoundLayers = [];
 
 async function ensureHistoryLeafletAssets() {
   if (!cachedRawGeoJson) {
@@ -1446,6 +1448,13 @@ async function ensureHistoryLeafletAssets() {
       cachedRawGeoJson = await (await fetch("ireland.geojson")).json();
     } catch (e) {
       cachedRawGeoJson = null;
+    }
+  }
+  if (!cachedWaterGeoJson) {
+    try {
+      cachedWaterGeoJson = await (await fetch("waterways.geojson")).json();
+    } catch (e) {
+      cachedWaterGeoJson = null;
     }
   }
   if (!cachedHistoryTowns) {
@@ -1474,16 +1483,35 @@ function closeHistoryMapModal() {
   document.getElementById("history-map-modal")?.classList.add("hidden");
 }
 
+function setActiveHistoryLegendRow(activeIdx) {
+  document.querySelectorAll("#history-map-legend .hist-legend-row").forEach((el, i) => {
+    el.classList.toggle("active-round", i === activeIdx);
+  });
+
+  historyRoundLayers.forEach((group, i) => {
+    if (!group) return;
+    const isFocused = activeIdx === null || i === activeIdx;
+    if (group.poly) {
+      group.poly.setStyle({
+        opacity: isFocused ? 0.98 : 0.22,
+        weight: activeIdx === i ? 3.5 : 2.6
+      });
+    }
+  });
+}
+
 function focusHistoryRound(idx) {
   if (!historyMapInstance || !currentHistoryRounds[idx]) return;
   const r = currentHistoryRounds[idx];
   if (typeof r.targetLat !== "number") return;
 
-  const targetLL = L.latLng(r.targetLat, r.targetLng);
+  setActiveHistoryLegendRow(idx);
+
+  const targetLL = new L.LatLng(r.targetLat, r.targetLng);
   if (typeof r.guessLat === "number") {
-    const guessLL = L.latLng(r.guessLat, r.guessLng);
+    const guessLL = new L.LatLng(r.guessLat, r.guessLng);
     const bounds = L.latLngBounds([guessLL, targetLL]).extend(targetLL.toBounds(22000));
-    historyMapInstance.fitBounds(bounds, { padding: new L.Point(45, 45), maxZoom: 9.5, animate: true });
+    historyMapInstance.fitBounds(bounds, { padding: new L.Point(48, 48), maxZoom: 9.5, animate: true });
   } else {
     historyMapInstance.setView(targetLL, 9, { animate: true });
   }
@@ -1493,14 +1521,17 @@ function replayHistoryMapAnimation() {
   if (!historyMapInstance || !historyOverlayGroup) return;
   clearHistoryAnimTimers();
   historyOverlayGroup.clearLayers();
+  historyRoundLayers = [];
+  setActiveHistoryLegendRow(null);
   historyMapInstance.setView(new L.LatLng(53.4, -7.9), 6.6, { animate: true });
 
   currentHistoryRounds.forEach((r, idx) => {
     if (typeof r.targetLat !== "number" || isNaN(r.targetLat)) return;
 
     const timerId = setTimeout(() => {
-      const targetLL = L.latLng(r.targetLat, r.targetLng);
+      const targetLL = new L.LatLng(r.targetLat, r.targetLng);
       const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
+      historyRoundLayers[idx] = {};
 
       const targetIcon = L.divIcon({
         className: "",
@@ -1514,7 +1545,7 @@ function replayHistoryMapAnimation() {
         .addTo(historyOverlayGroup);
 
       if (hasGuess) {
-        const guessLL = L.latLng(r.guessLat, r.guessLng);
+        const guessLL = new L.LatLng(r.guessLat, r.guessLng);
         const userIcon = L.divIcon({
           className: "",
           html: `<div class="hist-user-pin"></div>`,
@@ -1528,10 +1559,12 @@ function replayHistoryMapAnimation() {
 
         const poly = L.polyline([guessLL, guessLL], {
           color: "#fbbf24",
-          weight: 2.8,
+          weight: 2.6,
           opacity: 0.95,
           dashArray: "6, 6"
         }).addTo(historyOverlayGroup);
+
+        historyRoundLayers[idx].poly = poly;
 
         const steps = 18;
         let step = 0;
@@ -1560,7 +1593,7 @@ function replayHistoryMapAnimation() {
           }
         }, 18);
       }
-    }, idx * 340);
+    }, idx * 320);
 
     historyAnimTimers.push(timerId);
   });
@@ -1592,8 +1625,8 @@ async function openHistoryMapModal(dateStr) {
 
   const hasUserPins = currentHistoryRounds.some((r) => typeof r.guessLat === "number" && !isNaN(r.guessLat));
   subEl.textContent = hasUserPins
-    ? "Blue = Your Pin • Emerald/Gold = Actual Place • Tap a row to zoom in"
-    : "Emerald/Gold = Actual Places • Tap a row to zoom in";
+    ? "Blue = Your Pin • Emerald/Gold = Actual Place • Tap a row to focus"
+    : "Emerald/Gold = Actual Places • Tap a row to focus";
 
   legendEl.innerHTML = currentHistoryRounds
     .map((r, i) => `
@@ -1606,11 +1639,12 @@ async function openHistoryMapModal(dateStr) {
 
   if (!historyMapInstance && typeof L !== "undefined") {
     historyMapInstance = L.map("history-leaflet-map", {
-      center: [53.4, -7.9],
+      center: new L.LatLng(53.4, -7.9),
       zoom: 6.6,
       minZoom: 6,
       zoomSnap: 0.25,
-      preferCanvas: true
+      preferCanvas: true,
+      attributionControl: false
     });
 
     if (cachedRawGeoJson) {
@@ -1620,6 +1654,19 @@ async function openHistoryMapModal(dateStr) {
           fillOpacity: 0.92,
           color: "#052e16",
           weight: 1.1
+        },
+        interactive: false
+      }).addTo(historyMapInstance);
+    }
+
+    if (cachedWaterGeoJson) {
+      L.geoJSON(cachedWaterGeoJson, {
+        style: {
+          fillColor: "#0f2942",
+          fillOpacity: 0.9,
+          color: "#1e4976",
+          weight: 1.0,
+          opacity: 0.75
         },
         interactive: false
       }).addTo(historyMapInstance);

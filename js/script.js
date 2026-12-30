@@ -73,24 +73,35 @@ let irelandLayer = null;
 let countdownInterval = null;
 let isGeneratingEndCard = false;
 
-// Pinín Distance Reactions Loader
+// Pinín Distance Reactions Loader (Fisher-Yates Shuffled Decks)
 let gamePininDialogues = null;
-const usedDistanceQuips = new Set();
+const distanceQuipDecks = {};
+const lastDistanceQuip = {};
 
 fetch("js/pinin-dialogues.json")
   .then((res) => res.json())
   .then((data) => {
     if (data && data.distance_reactions) {
       gamePininDialogues = data.distance_reactions;
+      Object.keys(distanceQuipDecks).forEach((k) => delete distanceQuipDecks[k]);
     }
   })
   .catch(() => {});
+
+function shuffleQuipList(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 function getPininDistanceReaction(distanceKm) {
   const fallback = {
     spot_on_under_2km: ["Dead on! You practically parked on the double yellows outside the local."],
     close_2_to_15km: ["Right parish, wrong pub. Still a mighty effort."],
-    decent_15_to_50km: ["Classic 'sure it's over that way somewhere' Irish directions."],
+    decent_15_to_50km: ["Pure 'ah sure it's over that way somewhere' energy."],
     way_off_50_to_130km: ["Even Bus Éireann wouldn't take that detour to get there."],
     disaster_over_130km: ["That guess was so far off even Ryanair wouldn't call it 'Dublin South'."]
   };
@@ -102,15 +113,23 @@ function getPininDistanceReaction(distanceKm) {
   else if (distanceKm < 50) tier = "decent_15_to_50km";
   else if (distanceKm < 130) tier = "way_off_50_to_130km";
 
-  const list = bank[tier] || fallback[tier];
-  let available = list.filter((line) => !usedDistanceQuips.has(line));
-  if (available.length === 0) {
-    list.forEach((line) => usedDistanceQuips.delete(line));
-    available = list;
+  if (!distanceQuipDecks[tier] || distanceQuipDecks[tier].length === 0) {
+    const sourceList = bank[tier] || fallback[tier];
+    distanceQuipDecks[tier] = shuffleQuipList(sourceList);
+    if (
+      distanceQuipDecks[tier].length > 1 &&
+      distanceQuipDecks[tier][distanceQuipDecks[tier].length - 1] === lastDistanceQuip[tier]
+    ) {
+      const lastIdx = distanceQuipDecks[tier].length - 1;
+      [distanceQuipDecks[tier][0], distanceQuipDecks[tier][lastIdx]] = [
+        distanceQuipDecks[tier][lastIdx],
+        distanceQuipDecks[tier][0]
+      ];
+    }
   }
 
-  const pick = available[Math.floor(Math.random() * available.length)];
-  usedDistanceQuips.add(pick);
+  const pick = distanceQuipDecks[tier].pop();
+  lastDistanceQuip[tier] = pick;
   return pick;
 }
 

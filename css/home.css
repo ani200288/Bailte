@@ -1348,7 +1348,23 @@ body {
     white-space: nowrap;
   }
 }
-/* ÉirePin Waving Mascot Stage */
+/* ÉirePin Transparent Floating & Waving Mascot */
+.nav-mascot-icon {
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.nav-mascot-icon:hover {
+  transform: rotate(-12deg) scale(1.1);
+}
+
 .mascot-stage {
   position: relative;
   display: inline-flex;
@@ -1364,23 +1380,22 @@ body {
 .hero-mascot {
   width: 126px;
   height: 126px;
+  max-width: 126px;
+  max-height: 126px;
   object-fit: contain;
   background: transparent;
   border: none;
   padding: 0;
-  /* Pivot near his torso/arm joint so his raised pin hand sweeps in a natural wave */
   transform-origin: 45% 72%;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(16, 185, 129, 0.28));
   animation: mascotArmWave 3.2s ease-in-out infinite;
 }
 
-/* Faster enthusiastic wave on hover or tap */
 .mascot-stage:hover .hero-mascot,
 .mascot-stage.waving .hero-mascot {
   animation: mascotFastWave 0.75s ease-in-out 2;
 }
 
-/* Twinkling gold sparkles next to his waving pin hand */
 .wave-sparkle {
   position: absolute;
   color: #fbbf24;

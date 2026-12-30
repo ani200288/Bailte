@@ -28,7 +28,6 @@
           <span class="nav-sub" id="daily-badge-label">Daily #1</span>
         </div>
 
-
         <nav class="nav-tabs" aria-label="Main Navigation">
           <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
           <button class="tab-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
@@ -44,6 +43,8 @@
       <div id="tab-home" class="tab-panel active">
         <section class="hero-card">
           <span class="hero-kicker">DAILY IRISH GEOGRAPHY &amp; TRIVIA</span>
+
+          <img src="mascot.png" alt="ÉirePin Mascot holding a gold map pin" class="hero-mascot" />
 
           <div class="road-sign hero-sign">
             <span class="sign-irish">Cá bhfuil sé?</span>
@@ -234,6 +235,7 @@
           <div id="history-list" class="history-list"></div>
         </section>
       </div>
+
       <!-- Private League Create / Join Modal -->
       <div id="league-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="league-modal-title">
         <div class="modal-card">
@@ -282,7 +284,7 @@
   </div>
 
   <!-- Supabase JS SDK + Sync + Home Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
   <script src="js/supabase-sync.js"></script>
   <script src="js/home.js"></script>
 </body>

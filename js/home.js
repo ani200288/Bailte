@@ -1433,3 +1433,181 @@ function onMascotClick(stageEl) {
     bubble.classList.add("hidden");
   }, 3600);
 }
+let cachedHistoryGeo = null;
+let cachedHistoryTowns = null;
+
+async function ensureHistoryMapAssets() {
+  if (!cachedHistoryGeo) {
+    try {
+      const geoData = await (await fetch("ireland.geojson")).json();
+      const polys = [];
+      const features = geoData.features || [geoData];
+      features.forEach((f) => {
+        const geom = f.geometry || f;
+        if (!geom) return;
+        if (geom.type === "Polygon") polys.push(geom.coordinates);
+        else if (geom.type === "MultiPolygon") geom.coordinates.forEach((p) => polys.push(p));
+      });
+      cachedHistoryGeo = polys;
+    } catch (e) {
+      cachedHistoryGeo = [];
+    }
+  }
+  if (!cachedHistoryTowns) {
+    try {
+      const townsData = await (await fetch("towns.json")).json();
+      cachedHistoryTowns = {};
+      townsData.forEach((t) => {
+        const name = (t.city || t.name || "").toLowerCase().trim();
+        if (name) {
+          cachedHistoryTowns[name] = { lat: parseFloat(t.lat), lng: parseFloat(t.lng || t.lon) };
+        }
+      });
+    } catch (e) {
+      cachedHistoryTowns = {};
+    }
+  }
+}
+
+function closeHistoryMapModal() {
+  document.getElementById("history-map-modal")?.classList.add("hidden");
+}
+
+async function openHistoryMapModal(dateStr) {
+  const game = getAllCompletedGames().find((g) => g.date === dateStr);
+  if (!game) return;
+
+  const modal = document.getElementById("history-map-modal");
+  const titleEl = document.getElementById("history-map-title");
+  const subEl = document.getElementById("history-map-sub");
+  const legendEl = document.getElementById("history-map-legend");
+  const canvas = document.getElementById("history-map-canvas");
+  if (!modal || !canvas) return;
+
+  titleEl.textContent = `Daily #${game.dailyNum} (${game.date}) — ${Number(game.totalScore).toLocaleString()} pts`;
+  modal.classList.remove("hidden");
+
+  await ensureHistoryMapAssets();
+
+  const rounds = (Array.isArray(game.roundHistory) ? game.roundHistory : []).map((r) => {
+    const lookup = cachedHistoryTowns[(r.name || "").toLowerCase().trim()] || {};
+    return {
+      ...r,
+      targetLat: r.targetLat ?? lookup.lat,
+      targetLng: r.targetLng ?? lookup.lng
+    };
+  });
+
+  const hasUserPins = rounds.some((r) => typeof r.guessLat === "number" && typeof r.guessLng === "number");
+  subEl.textContent = hasUserPins
+    ? "Blue = Your Pin • Red = Actual Place • Dashed Line = Distance Off"
+    : "Red = Actual Places (User pin coordinates are saved on all new games)";
+
+  legendEl.innerHTML = rounds
+    .map((r, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; padding:5px 9px; border-radius:8px; background:rgba(30,41,59,0.7); color:#e2e8f0;">
+        <span><strong style="color:#fbbf24;">#${i + 1}</strong> ${escapeHtml(r.name)} <span style="color:#94a3b8;">(${escapeHtml(r.county)})</span></span>
+        <span style="font-weight:700; color:#34d399;">${Number(r.distance).toFixed(1)} km off • ${Number(r.score).toLocaleString()} pts</span>
+      </div>
+    `)
+    .join("");
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth || 480;
+  const h = 420;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const minLng = -10.75, maxLng = -5.25, minLat = 51.3, maxLat = 55.5;
+  const cosLat = Math.cos((53.4 * Math.PI) / 180);
+  const mapW = (maxLng - minLng) * cosLat;
+  const mapH = maxLat - minLat;
+  const scale = Math.min((w * 0.9) / mapW, (h * 0.92) / mapH);
+  const offsetX = (w - mapW * scale) / 2;
+  const offsetY = (h - mapH * scale) / 2;
+
+  const project = (lng, lat) => [
+    offsetX + (lng - minLng) * cosLat * scale,
+    offsetY + (maxLat - lat) * scale
+  ];
+
+  // Draw Ireland Counties
+  ctx.lineJoin = "round";
+  (cachedHistoryGeo || []).forEach((poly) => {
+    ctx.beginPath();
+    poly.forEach((ring) => {
+      ring.forEach(([lng, lat], idx) => {
+        const [x, y] = project(lng, lat);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+    });
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.strokeStyle = "#052e16";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Draw Dashed Lines + Distance Pills + Pins
+  rounds.forEach((r, idx) => {
+    const hasTarget = typeof r.targetLat === "number" && !isNaN(r.targetLat);
+    const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
+    if (!hasTarget) return;
+
+    const [tx, ty] = project(r.targetLng, r.targetLat);
+
+    if (hasGuess) {
+      const [gx, gy] = project(r.guessLng, r.guessLat);
+
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.restore();
+
+      // Distance Label at Midpoint
+      const mx = (gx + tx) / 2;
+      const my = (gy + ty) / 2;
+      const distLabel = `${Number(r.distance).toFixed(0)}km`;
+      ctx.font = "800 10px -apple-system, sans-serif";
+      const tw = ctx.measureText(distLabel).width + 8;
+      ctx.fillStyle = "rgba(9, 15, 23, 0.88)";
+      ctx.fillRect(mx - tw / 2, my - 7, tw, 14);
+      ctx.fillStyle = "#fbbf24";
+      ctx.textAlign = "center";
+      ctx.fillText(distLabel, mx, my + 3);
+
+      // User Guess Pin (Blue)
+      ctx.beginPath();
+      ctx.arc(gx, gy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Actual Target Pin (Red with Round Number)
+    ctx.beginPath();
+    ctx.arc(tx, ty, 8.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ef4444";
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 10px -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${idx + 1}`, tx, ty + 3.5);
+  });
+}

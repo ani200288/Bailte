@@ -1370,8 +1370,41 @@ fetch("js/pinin-dialogues.json")
   })
   .catch(() => {});
 
-const usedHomeQuips = new Set();
+let pininDialogues = {
+  idle_pokes: [
+    "Stop poking me and drop a pin, ya eejit.",
+    "I'm Pinín, not AA Roadwatch. Go on and guess.",
+    "Sure you wouldn't find Coppers on a Saturday night with a SatNav.",
+    "Quit poking me—I'm not a Supermac's self-service screen.",
+    "Easy now, you're hitting me harder than a Connemara hailstorm."
+  ],
+  high_score_roasts: [],
+  low_score_roasts: [],
+  not_played_today: []
+};
+
+let homeQuipDeck = [];
+let homeLastShown = "";
 let mascotBubbleTimer = null;
+
+fetch("js/pinin-dialogues.json")
+  .then((res) => res.json())
+  .then((data) => {
+    if (data && Array.isArray(data.idle_pokes)) {
+      pininDialogues = data;
+      homeQuipDeck = [];
+    }
+  })
+  .catch(() => {});
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 function getContextualPininPool() {
   const pool = [...(pininDialogues.idle_pokes || [])];
@@ -1398,15 +1431,16 @@ function onMascotClick(stageEl) {
   const bubble = document.getElementById("mascot-bubble");
   if (!bubble) return;
 
-  const pool = getContextualPininPool();
-  let available = pool.filter((q) => !usedHomeQuips.has(q));
-  if (available.length === 0) {
-    pool.forEach((q) => usedHomeQuips.delete(q));
-    available = pool;
+  if (homeQuipDeck.length === 0) {
+    homeQuipDeck = shuffleArray(getContextualPininPool());
+    if (homeQuipDeck.length > 1 && homeQuipDeck[homeQuipDeck.length - 1] === homeLastShown) {
+      const lastIdx = homeQuipDeck.length - 1;
+      [homeQuipDeck[0], homeQuipDeck[lastIdx]] = [homeQuipDeck[lastIdx], homeQuipDeck[0]];
+    }
   }
 
-  const line = available[Math.floor(Math.random() * available.length)];
-  usedHomeQuips.add(line);
+  const line = homeQuipDeck.pop();
+  homeLastShown = line;
 
   bubble.textContent = line;
   bubble.classList.remove("hidden");
@@ -1419,3 +1453,4 @@ function onMascotClick(stageEl) {
     bubble.classList.add("hidden");
   }, 3600);
 }
+

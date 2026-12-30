@@ -404,7 +404,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
-    const fileName = `eirepin-daily-${game.dailyNum}.png`;
+    const fileName = `pinin-daily-${game.dailyNum}.png`;
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile && navigator.canShare) {
@@ -413,8 +413,8 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
         try {
           await navigator.share({
             files: [file],
-            title: `ÉirePin Daily #${game.dailyNum}`,
-            text: `ÉirePin #${game.dailyNum} — ${Number(game.totalScore).toLocaleString()}/10,000`
+            title: `Pinín Daily #${game.dailyNum}`,
+            text: `Pinín #${game.dailyNum} — ${Number(game.totalScore).toLocaleString()}/10,000`
           });
         } catch (err) {}
         return; // Always stop here on mobile so it never downloads duplicates

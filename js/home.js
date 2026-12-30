@@ -190,7 +190,7 @@ function getAllCompletedGames() {
 
 function copyHistoryShare(dailyNum, score, emojis, btnEl) {
   const homeUrl = window.location.href.split("#")[0];
-  const text = `ÉirePin #${dailyNum} — ${score.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+  const text = `Pinín #${dailyNum} — ${score.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
   navigator.clipboard.writeText(text).then(() => {
     const prev = btnEl.textContent;
     btnEl.textContent = "Copied!";
@@ -258,7 +258,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-        // 3. Authentic Irish Road-Sign Badge with Centered Gold Pin + ÉIREPIN Logo
+        // 3. Authentic Irish Road-Sign Badge with Centered Gold Pin + Pinín Logo
     drawRoundedRect(ctx, 200, 60, 320, 68, 15);
     const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
     signGrad.addColorStop(0, "#059669");
@@ -270,7 +270,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.stroke();
 
     ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
-    const logoText = "ÉIREPIN";
+    const logoText = "Pinín";
     const textW = ctx.measureText(logoText).width;
     const pinW = 22;
     const gap = 12;
@@ -297,7 +297,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.fill();
     ctx.restore();
 
-    // Centered ÉIREPIN Text
+    // Centered Text
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "left";
     ctx.fillText(logoText, groupStartX + pinW + gap, 105);
@@ -398,7 +398,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
 
     ctx.fillStyle = "#34d399";
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("Play today's challenge at ÉirePin", W / 2, 826);
+    ctx.fillText("Play today's challenge at Pinín", W / 2, 826);
 
         // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -695,7 +695,7 @@ async function handleLeaveGroup(groupId) {
 
 function copyGroupInvite(groupName, inviteCode, btnEl) {
   const homeUrl = `${window.location.href.split("#")[0]}#leaderboard`;
-  const text = `Join my ÉirePin private league "${groupName}"!\nInvite Code: ${inviteCode}\nPlay here: ${homeUrl}`;
+  const text = `Join my Pinín private league "${groupName}"!\nInvite Code: ${inviteCode}\nPlay here: ${homeUrl}`;
   navigator.clipboard.writeText(text).then(() => {
     const prev = btnEl.textContent;
     btnEl.textContent = "Copied!";

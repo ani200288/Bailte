@@ -6,14 +6,13 @@
   font-display: swap;
 }
 
-/* Apply Gaelic Uncial script to Irish-language place names on the game road sign */
-.irish-name,
-.sign-irish,
-#place-irish {
-  font-family: "Uncial Antiqua", Georgia, serif;
-  font-style: normal;
+#town-irish,
+.town-irish {
+  font-family: "Uncial Antiqua", Georgia, serif !important;
+  font-style: normal !important;
   letter-spacing: 0.6px;
 }
+
 
 
 :root {

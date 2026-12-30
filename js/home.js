@@ -1525,6 +1525,9 @@ function replayHistoryMapAnimation() {
   setActiveHistoryLegendRow(null);
   historyMapInstance.setView(new L.LatLng(53.4, -7.9), 6.6, { animate: true });
 
+  const ROUND_STAGGER_MS = 950; // Wait nearly 1 second between each round
+  const LINE_DRAW_MS = 850;     // Smooth 0.85s glide per dashed line
+
   currentHistoryRounds.forEach((r, idx) => {
     if (typeof r.targetLat !== "number" || isNaN(r.targetLat)) return;
 
@@ -1532,6 +1535,9 @@ function replayHistoryMapAnimation() {
       const targetLL = new L.LatLng(r.targetLat, r.targetLng);
       const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
       historyRoundLayers[idx] = {};
+
+      // Highlight the currently animating round in the legend below
+      setActiveHistoryLegendRow(idx);
 
       const targetIcon = L.divIcon({
         className: "",
@@ -1559,27 +1565,30 @@ function replayHistoryMapAnimation() {
 
         const poly = L.polyline([guessLL, guessLL], {
           color: "#fbbf24",
-          weight: 2.6,
-          opacity: 0.95,
+          weight: 2.8,
+          opacity: 0.98,
           dashArray: "6, 6"
         }).addTo(historyOverlayGroup);
 
         historyRoundLayers[idx].poly = poly;
 
-        const steps = 18;
-        let step = 0;
-        const stepInterval = setInterval(() => {
-          step++;
-          const t = Math.min(step / steps, 1);
-          const curLat = guessLL.lat + (targetLL.lat - guessLL.lat) * t;
-          const curLng = guessLL.lng + (targetLL.lng - guessLL.lng) * t;
+        const startTime = performance.now();
+        function stepLine(now) {
+          const rawT = Math.min((now - startTime) / LINE_DRAW_MS, 1);
+          const easedT = 1 - Math.pow(1 - rawT, 3); // Smooth cubic ease-out
+
+          const curLat = guessLL.lat + (targetLL.lat - guessLL.lat) * easedT;
+          const curLng = guessLL.lng + (targetLL.lng - guessLL.lng) * easedT;
           poly.setLatLngs([guessLL, new L.LatLng(curLat, curLng)]);
 
-          if (t >= 1) {
-            clearInterval(stepInterval);
+          if (rawT < 1) {
+            requestAnimationFrame(stepLine);
+          } else {
             const midLat = (guessLL.lat + targetLL.lat) / 2;
             const midLng = (guessLL.lng + targetLL.lng) / 2;
-            const distLabel = r.distance < 1 ? `${(r.distance * 1000).toFixed(0)} m` : `${Number(r.distance).toFixed(1)} km`;
+            const distLabel = r.distance < 1
+              ? `${(r.distance * 1000).toFixed(0)} m`
+              : `${Number(r.distance).toFixed(1)} km`;
 
             L.marker(new L.LatLng(midLat, midLng), {
               interactive: false,
@@ -1590,14 +1599,22 @@ function replayHistoryMapAnimation() {
                 iconAnchor: new L.Point(32, 10)
               })
             }).addTo(historyOverlayGroup);
+
+            // Clear row highlight shortly after Round 5 finishes
+            if (idx === currentHistoryRounds.length - 1) {
+              const resetTimer = setTimeout(() => setActiveHistoryLegendRow(null), 700);
+              historyAnimTimers.push(resetTimer);
+            }
           }
-        }, 18);
+        }
+        requestAnimationFrame(stepLine);
       }
-    }, idx * 320);
+    }, idx * ROUND_STAGGER_MS);
 
     historyAnimTimers.push(timerId);
   });
 }
+
 
 async function openHistoryMapModal(dateStr) {
   const game = getAllCompletedGames().find((g) => g.date === dateStr);

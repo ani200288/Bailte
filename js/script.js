@@ -862,7 +862,7 @@ function shareResults() {
     .join("");
 
   const homeUrl = window.location.href.replace(/play\.html.*$/i, "index.html");
-  const shareText = `ÉirePin #${dailyNum} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+  const shareText = `Pinín #${dailyNum} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
     document.getElementById("share-btn").textContent = "Copied to Clipboard!";
@@ -950,7 +950,7 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.stroke();
 
     ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
-    const logoText = "ÉIREPIN";
+    const logoText = "PINÍN";
     const textW = ctx.measureText(logoText).width;
     const pinW = 22;
     const gap = 12;
@@ -1073,13 +1073,13 @@ async function shareEndGameScoreImage(btnEl) {
 
     ctx.fillStyle = "#34d399";
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("Play today's challenge at ÉirePin", W / 2, 826);
+    ctx.fillText("Play today's challenge at Pinín", W / 2, 826);
 
     // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
-    const fileName = `eirepin-daily-${dailyNum}.png`;
+    const fileName = `pinin-daily-${dailyNum}.png`;
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile && navigator.canShare) {
@@ -1088,8 +1088,8 @@ async function shareEndGameScoreImage(btnEl) {
         try {
           await navigator.share({
             files: [file],
-            title: `ÉirePin Daily #${dailyNum}`,
-            text: `ÉirePin #${dailyNum} — ${Number(finalScore).toLocaleString()}/10,000`
+            title: `Pinín Daily #${dailyNum}`,
+            text: `Pinín #${dailyNum} — ${Number(finalScore).toLocaleString()}/10,000`
           });
         } catch (err) {}
         return;

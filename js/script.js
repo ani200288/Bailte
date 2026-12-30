@@ -1141,7 +1141,9 @@ async function shareEndGameScoreImage(btnEl) {
 
     ctx.fillStyle = "#34d399";
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("Play today's challenge at Pinín", W / 2, 864);
+    ctx.fillText("Play today's challenge at pinin.ie", W / 2, 864);
+
+    
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;

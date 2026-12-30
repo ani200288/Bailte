@@ -5,8 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Privacy Policy — Pinín</title>
   <link rel="stylesheet" href="css/home.css" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" type="image/png" href="mascot.png" />
+  <link rel="apple-touch-icon" href="mascot.png" />
+  <script>
+    (function enlargeFavicon() {
+      const img = new Image();
+      img.onload = function () {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const tmp = document.createElement("canvas");
+        tmp.width = w;
+        tmp.height = h;
+        const tctx = tmp.getContext("2d");
+        tctx.drawImage(img, 0, 0);
+
+        const data = tctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (data[(y * w + x) * 4 + 3] > 15) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        if (maxX <= minX || maxY <= minY) return;
+        const cropW = maxX - minX + 1;
+        const cropH = maxY - minY + 1;
+        const scale = Math.min(64 / cropW, 64 / cropH);
+        const drawW = Math.round(cropW * scale);
+        const drawH = Math.round(cropH * scale);
+
+        const out = document.createElement("canvas");
+        out.width = 64;
+        out.height = 64;
+        const octx = out.getContext("2d");
+        octx.drawImage(
+          tmp,
+          minX, minY, cropW, cropH,
+          Math.floor((64 - drawW) / 2),
+          Math.floor((64 - drawH) / 2),
+          drawW, drawH
+        );
+
+        document.querySelectorAll('link[rel*="icon"]').forEach((link) => {
+          link.href = out.toDataURL("image/png");
+        });
+      };
+      img.src = "mascot.png";
+    })();
+  </script>
 
   <style>
     .policy-card {
@@ -34,7 +85,8 @@
     <main class="home-shell">
       <header class="home-nav">
         <div class="nav-brand">
-          <a href="index.html" class="badge" style="text-decoration: none;">Pinín</a>
+          <img src="mascot.png" alt="Pinín Mascot" width="30" height="30" style="object-fit: contain; cursor: pointer;" onclick="window.location.href='index.html'" />
+          <a href="index.html" class="badge" style="text-decoration: none;">PINÍN</a>
           <span class="nav-sub">Privacy Policy</span>
         </div>
         <a href="index.html" class="tab-btn" style="text-decoration: none;">← Back to Game</a>
@@ -42,21 +94,21 @@
 
       <article class="policy-card">
         <h1>Privacy Policy</h1>
-        <p class="policy-meta">Last updated: December 29, 2026</p>
+        <p class="policy-meta">Last updated: December 30, 2026</p>
 
         <p>
-          Pinín ("we", "our", or "us") operates this Irish geography web game. This page explains what data is collected when you play and how it is used.
+          Pinín (<strong>pinin.ie</strong>, "we", "our", or "us") operates this Irish geography web game. This page explains what data is collected when you play and how it is used.
         </p>
 
         <h2>1. Data We Collect</h2>
         <ul>
           <li><strong>Guest Play (Browser Storage):</strong> If you play without signing in, your daily scores, round guesses, and streak statistics are stored locally on your device using browser <code>localStorage</code>.</li>
-          <li><strong>Google Sign-In (Optional):</strong> If you choose to sign in with Google, we receive your basic Google profile information (name, email address, and profile avatar) via Supabase Authentication solely to identify your account and sync your daily scores and streaks across devices.</li>
+          <li><strong>Google Sign-In (Optional):</strong> If you choose to sign in with Google, we receive your basic Google profile information (name, email address, and profile avatar) via Supabase Authentication solely to identify your account and sync your daily scores, streaks, and private leagues across devices.</li>
         </ul>
 
         <h2>2. Advertising &amp; Cookies</h2>
         <p>
-          We use Google AdSense to display advertisements. Google and its partners may use cookies or local storage to serve ads based on your prior visits to this or other websites. You can manage or opt out of personalized advertising through <a href="https://google.com" target="_blank" rel="noopener">Google Ads Settings</a>.
+          We use third-party advertising partners (such as Google AdSense) to display advertisements. These partners may use cookies or local storage to serve ads based on your prior visits to this or other websites. You can manage or opt out of personalized advertising through <a href="https://google.com" target="_blank" rel="noopener">Google Ads Settings</a>.
         </p>
 
         <h2>3. Data Storage &amp; Security</h2>
@@ -66,12 +118,12 @@
 
         <h2>4. Your Rights &amp; Data Deletion</h2>
         <p>
-          Under GDPR and applicable data protection laws, you may request access to or deletion of your account and cloud score history at any time by emailing <a href="mailto:[Your Contact Email]">anisharma200288@gmail.com</a>. You can clear local guest data anytime via your browser settings.
+          Under GDPR and applicable Irish and EU data protection laws, you may request access to or deletion of your account and cloud score history at any time by emailing <a href="mailto:support@pinin.ie">support@pinin.ie</a>. You can clear local guest data anytime via your browser settings.
         </p>
 
         <h2>5. Contact</h2>
         <p>
-          If you have any questions about this Privacy Policy, contact us at <a href="mailto:[Your Contact Email]">anisharma200288@gmail.com</a>.
+          If you have any questions about this Privacy Policy, contact us at <a href="mailto:support@pinin.ie">support@pinin.ie</a>.
         </p>
       </article>
     </main>

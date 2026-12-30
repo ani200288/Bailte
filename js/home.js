@@ -1671,7 +1671,7 @@ async function openHistoryMapModal(dateStr) {
   if (!historyMapInstance && typeof L !== "undefined") {
     historyMapInstance = L.map("history-leaflet-map", {
       center: new L.LatLng(53.4, -7.9),
-      zoom: 6.6,
+      zoom: 6.25,
       minZoom: 6,
       zoomSnap: 0.25,
       preferCanvas: true,

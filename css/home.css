@@ -339,11 +339,14 @@ body {
 }
 
 .sign-irish {
-  font-size: 1rem;
-  font-style: italic;
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-size: 1.08rem;
+  font-style: normal;
+  letter-spacing: 0.6px;
   color: #d1fae5;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
+
 
 .sign-title {
   font-size: clamp(1.55rem, 5vw, 2.2rem);

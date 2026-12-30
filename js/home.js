@@ -1491,11 +1491,22 @@ function setActiveHistoryLegendRow(activeIdx) {
   historyRoundLayers.forEach((group, i) => {
     if (!group) return;
     const isFocused = activeIdx === null || i === activeIdx;
+
     if (group.poly) {
       group.poly.setStyle({
-        opacity: isFocused ? 0.98 : 0.22,
-        weight: activeIdx === i ? 3.5 : 2.6
+        opacity: isFocused ? 0.98 : 0.2,
+        weight: activeIdx === i ? 3.5 : 2.5
       });
+    }
+
+    if (group.distMarker) {
+      if (activeIdx === i) {
+        if (!historyOverlayGroup.hasLayer(group.distMarker)) {
+          group.distMarker.addTo(historyOverlayGroup);
+        }
+      } else if (historyOverlayGroup.hasLayer(group.distMarker)) {
+        historyOverlayGroup.removeLayer(group.distMarker);
+      }
     }
   });
 }
@@ -1523,10 +1534,10 @@ function replayHistoryMapAnimation() {
   historyOverlayGroup.clearLayers();
   historyRoundLayers = [];
   setActiveHistoryLegendRow(null);
-  historyMapInstance.setView(new L.LatLng(53.4, -7.9), 6.6, { animate: true });
+  historyMapInstance.setView(new L.LatLng(53.4, -7.9), 6.25, { animate: true });
 
-  const ROUND_STAGGER_MS = 950; // Wait nearly 1 second between each round
-  const LINE_DRAW_MS = 850;     // Smooth 0.85s glide per dashed line
+  const ROUND_STAGGER_MS = 950;
+  const LINE_DRAW_MS = 850;
 
   currentHistoryRounds.forEach((r, idx) => {
     if (typeof r.targetLat !== "number" || isNaN(r.targetLat)) return;
@@ -1536,7 +1547,6 @@ function replayHistoryMapAnimation() {
       const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
       historyRoundLayers[idx] = {};
 
-      // Highlight the currently animating round in the legend below
       setActiveHistoryLegendRow(idx);
 
       const targetIcon = L.divIcon({
@@ -1546,9 +1556,12 @@ function replayHistoryMapAnimation() {
         iconAnchor: new L.Point(12, 12)
       });
 
-      L.marker(targetLL, { icon: targetIcon })
+      const targetMarker = L.marker(targetLL, { icon: targetIcon })
         .bindPopup(`<strong>#${idx + 1} ${escapeHtml(r.name)}</strong><br>Co. ${escapeHtml(r.county)}`)
+        .on("click", () => focusHistoryRound(idx))
         .addTo(historyOverlayGroup);
+
+      historyRoundLayers[idx].targetMarker = targetMarker;
 
       if (hasGuess) {
         const guessLL = new L.LatLng(r.guessLat, r.guessLng);
@@ -1561,21 +1574,41 @@ function replayHistoryMapAnimation() {
 
         L.marker(guessLL, { icon: userIcon })
           .bindPopup(`Your Guess for <strong>${escapeHtml(r.name)}</strong><br>${Number(r.distance).toFixed(1)} km off`)
+          .on("click", () => focusHistoryRound(idx))
           .addTo(historyOverlayGroup);
 
         const poly = L.polyline([guessLL, guessLL], {
           color: "#fbbf24",
-          weight: 2.8,
-          opacity: 0.98,
+          weight: 2.6,
+          opacity: 0.95,
           dashArray: "6, 6"
-        }).addTo(historyOverlayGroup);
+        })
+          .on("click", () => focusHistoryRound(idx))
+          .addTo(historyOverlayGroup);
 
         historyRoundLayers[idx].poly = poly;
+
+        // Pre-build the distance pill marker (kept hidden until this round is clicked)
+        const midLat = (guessLL.lat + targetLL.lat) / 2;
+        const midLng = (guessLL.lng + targetLL.lng) / 2;
+        const distLabel = r.distance < 1
+          ? `${(r.distance * 1000).toFixed(0)} m`
+          : `${Number(r.distance).toFixed(1)} km`;
+
+        historyRoundLayers[idx].distMarker = L.marker(new L.LatLng(midLat, midLng), {
+          interactive: false,
+          icon: L.divIcon({
+            className: "",
+            html: `<div class="hist-dist-pill">${distLabel}</div>`,
+            iconSize: new L.Point(64, 20),
+            iconAnchor: new L.Point(32, 10)
+          })
+        });
 
         const startTime = performance.now();
         function stepLine(now) {
           const rawT = Math.min((now - startTime) / LINE_DRAW_MS, 1);
-          const easedT = 1 - Math.pow(1 - rawT, 3); // Smooth cubic ease-out
+          const easedT = 1 - Math.pow(1 - rawT, 3);
 
           const curLat = guessLL.lat + (targetLL.lat - guessLL.lat) * easedT;
           const curLng = guessLL.lng + (targetLL.lng - guessLL.lng) * easedT;
@@ -1583,28 +1616,9 @@ function replayHistoryMapAnimation() {
 
           if (rawT < 1) {
             requestAnimationFrame(stepLine);
-          } else {
-            const midLat = (guessLL.lat + targetLL.lat) / 2;
-            const midLng = (guessLL.lng + targetLL.lng) / 2;
-            const distLabel = r.distance < 1
-              ? `${(r.distance * 1000).toFixed(0)} m`
-              : `${Number(r.distance).toFixed(1)} km`;
-
-            L.marker(new L.LatLng(midLat, midLng), {
-              interactive: false,
-              icon: L.divIcon({
-                className: "",
-                html: `<div class="hist-dist-pill">${distLabel}</div>`,
-                iconSize: new L.Point(64, 20),
-                iconAnchor: new L.Point(32, 10)
-              })
-            }).addTo(historyOverlayGroup);
-
-            // Clear row highlight shortly after Round 5 finishes
-            if (idx === currentHistoryRounds.length - 1) {
-              const resetTimer = setTimeout(() => setActiveHistoryLegendRow(null), 700);
-              historyAnimTimers.push(resetTimer);
-            }
+          } else if (idx === currentHistoryRounds.length - 1) {
+            const resetTimer = setTimeout(() => setActiveHistoryLegendRow(null), 650);
+            historyAnimTimers.push(resetTimer);
           }
         }
         requestAnimationFrame(stepLine);

@@ -215,6 +215,15 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 
 let isGeneratingCard = false;
 
+function loadCardMascotImage() {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = "mascot.png";
+  });
+}
+
 async function generateAndShareScoreImage(dateStr, btnEl) {
   if (isGeneratingCard) return;
   const completedGames = getAllCompletedGames();
@@ -226,8 +235,9 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
   if (btnEl) btnEl.textContent = "Generating Card...";
 
   try {
+    const mascotImg = await loadCardMascotImage();
     const W = 720;
-    const H = 880;
+    const H = 900;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
@@ -240,7 +250,6 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle Emerald Grid Lines
     ctx.strokeStyle = "rgba(52, 211, 153, 0.05)";
     ctx.lineWidth = 1;
     for (let gx = 0; gx < W; gx += 45) {
@@ -252,76 +261,81 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
 
     // 2. Outer Glass Card Frame
     drawRoundedRect(ctx, 32, 32, W - 64, H - 64, 28);
-    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
     ctx.fill();
     ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-        // 3. Authentic Irish Road-Sign Badge with Centered Gold Pin + Pinín Logo
-    drawRoundedRect(ctx, 200, 60, 320, 68, 15);
-    const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
+    // 3. Header: Pinín Mascot + Irish Road-Sign Badge Side-by-Side
+    const signX = mascotImg ? 250 : 200;
+    const signW = 290;
+    drawRoundedRect(ctx, signX, 64, signW, 66, 15);
+    const signGrad = ctx.createLinearGradient(0, 64, 0, 130);
     signGrad.addColorStop(0, "#059669");
     signGrad.addColorStop(1, "#064e3b");
     ctx.fillStyle = signGrad;
     ctx.fill();
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
 
-    ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
-    const logoText = "Pinín";
-    const textW = ctx.measureText(logoText).width;
-    const pinW = 22;
-    const gap = 12;
-    const totalGroupW = pinW + gap + textW;
-    const groupStartX = (W - totalGroupW) / 2;
+    if (mascotImg) {
+      ctx.save();
+      ctx.shadowColor = "rgba(16, 185, 129, 0.45)";
+      ctx.shadowBlur = 16;
+      ctx.drawImage(mascotImg, 146, 48, 94, 94);
+      ctx.restore();
+    }
 
-    // Centered Gold Map-Pin Emblem
+    ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
+    const logoText = "PINÍN";
+    const textW = ctx.measureText(logoText).width;
+    const pinW = 20;
+    const gap = 11;
+    const groupStartX = signX + (signW - (pinW + gap + textW)) / 2;
+
     const pinX = groupStartX + pinW / 2;
-    const pinY = 89;
+    const pinY = 92;
     ctx.save();
     ctx.fillStyle = "#fbbf24";
     ctx.strokeStyle = "#090f17";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(pinX, pinY, 11, Math.PI * 0.85, Math.PI * 0.15, false);
-    ctx.lineTo(pinX, pinY + 21);
+    ctx.arc(pinX, pinY, 10, Math.PI * 0.85, Math.PI * 0.15, false);
+    ctx.lineTo(pinX, pinY + 19);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = "#064e3b";
     ctx.beginPath();
-    ctx.arc(pinX, pinY, 4.2, 0, Math.PI * 2);
+    ctx.arc(pinX, pinY, 3.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Centered Text
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "left";
-    ctx.fillText(logoText, groupStartX + pinW + gap, 105);
-
+    ctx.fillText(logoText, groupStartX + pinW + gap, 108);
 
     // Daily Number & Date Subtitle
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(`Daily #${game.dailyNum}  •  ${game.date}`, W / 2, 162);
+    ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(`Daily #${game.dailyNum}  •  ${game.date}`, W / 2, 168);
 
     // 4. Total Score & Rank Hero
     ctx.fillStyle = "#34d399";
     ctx.font = "900 74px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(Number(game.totalScore).toLocaleString(), W / 2, 246);
+    ctx.fillText(Number(game.totalScore).toLocaleString(), W / 2, 250);
 
     ctx.fillStyle = "#64748b";
-    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("OUT OF 10,000 POINTS", W / 2, 276);
+    ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText("OUT OF 10,000 POINTS", W / 2, 280);
 
-    // Rank Title Pill
     const rankTitle = getRankForScore(game.totalScore);
-    drawRoundedRect(ctx, 180, 296, 360, 42, 21);
-    ctx.fillStyle = "rgba(251, 191, 36, 0.15)";
+    drawRoundedRect(ctx, 180, 300, 360, 42, 21);
+    ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
     ctx.fill();
     ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
     ctx.lineWidth = 1.5;
@@ -329,42 +343,56 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
 
     ctx.fillStyle = "#fbbf24";
     ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(rankTitle, W / 2, 324);
+    ctx.fillText(rankTitle, W / 2, 328);
 
-    // 5. Round-by-Round Places, Distance Off & Points
+    // 5. Modern Glassmorphic Round Rows & Refined Theme-Matched Tier Tiles
     const rounds = Array.isArray(game.roundHistory) ? game.roundHistory : [];
     let totalKm = 0;
 
     rounds.forEach((r, idx) => {
-      const rowY = 366 + idx * 80;
+      const rowY = 370 + idx * 80;
       const score = Number(r.score) || 0;
       const dist = Number(r.distance) || 0;
       totalKm += dist;
 
-      let badgeColor = "#ef4444";
-      if (score >= 1750) badgeColor = "#10b981";
-      else if (score >= 1200) badgeColor = "#eab308";
-      else if (score >= 600) badgeColor = "#f97316";
+      // Cohesive Emerald / Gold / Copper / Rose Glass Palette
+      let accent = "#fb7185";
+      let tileBg = "rgba(225, 29, 72, 0.18)";
+      let tileBorder = "rgba(251, 113, 133, 0.55)";
+      if (score >= 1750) {
+        accent = "#34d399";
+        tileBg = "rgba(16, 185, 129, 0.2)";
+        tileBorder = "rgba(52, 211, 153, 0.6)";
+      } else if (score >= 1200) {
+        accent = "#fbbf24";
+        tileBg = "rgba(251, 191, 36, 0.18)";
+        tileBorder = "rgba(251, 191, 36, 0.55)";
+      } else if (score >= 600) {
+        accent = "#f59e0b";
+        tileBg = "rgba(217, 119, 6, 0.18)";
+        tileBorder = "rgba(245, 158, 11, 0.55)";
+      }
 
-      // Row Card
-      drawRoundedRect(ctx, 60, rowY, W - 120, 68, 14);
-      ctx.fillStyle = "rgba(30, 41, 59, 0.76)";
+      drawRoundedRect(ctx, 60, rowY, W - 120, 68, 15);
+      ctx.fillStyle = "rgba(30, 41, 59, 0.72)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+      ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // Color Indicator Square with Round Number
-      drawRoundedRect(ctx, 76, rowY + 16, 36, 36, 9);
-      ctx.fillStyle = badgeColor;
+      // Sleek Tinted Glass Number Tile
+      drawRoundedRect(ctx, 76, rowY + 15, 38, 38, 11);
+      ctx.fillStyle = tileBg;
       ctx.fill();
+      ctx.strokeStyle = tileBorder;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
 
       ctx.textAlign = "center";
-      ctx.fillStyle = "#090f17";
+      ctx.fillStyle = accent;
       ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`${idx + 1}`, 94, rowY + 40);
+      ctx.fillText(`${idx + 1}`, 95, rowY + 40);
 
-      // Location Name & County (Left-aligned, auto-trimmed if extra long)
       const rawPlace = String(r.name || `Round ${idx + 1}`);
       const placeName = rawPlace.length > 26 ? `${rawPlace.slice(0, 24)}…` : rawPlace;
       const countyLabel = r.county ? `Co. ${r.county}` : "";
@@ -372,15 +400,14 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
       ctx.textAlign = "left";
       ctx.fillStyle = "#f8fafc";
       ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(placeName, 126, rowY + 32);
+      ctx.fillText(placeName, 128, rowY + 32);
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 15px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(countyLabel, 126, rowY + 53);
+      ctx.fillText(countyLabel, 128, rowY + 53);
 
-      // Points & Distance Off (Right-aligned stacked)
       ctx.textAlign = "right";
-      ctx.fillStyle = "#34d399";
+      ctx.fillStyle = accent;
       ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.fillText(`${score.toLocaleString()} pts`, W - 78, rowY + 32);
 
@@ -389,18 +416,17 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
       ctx.fillText(`${dist.toFixed(1)} km off`, W - 78, rowY + 53);
     });
 
-    // 6. Footer Summary & Brand Callout
+    // 6. Footer Summary
     const avgKm = rounds.length > 0 ? (totalKm / rounds.length).toFixed(1) : "0.0";
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(`Total Error: ${totalKm.toFixed(1)} km  •  Avg: ${avgKm} km / round`, W / 2, 796);
+    ctx.fillText(`Total Error: ${totalKm.toFixed(1)} km  •  Avg: ${avgKm} km / round`, W / 2, 808);
 
     ctx.fillStyle = "#34d399";
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("Play today's challenge at Pinín", W / 2, 826);
+    ctx.fillText("Play today's challenge at Pinín", W / 2, 838);
 
-        // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
@@ -417,11 +443,10 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
             text: `Pinín #${game.dailyNum} — ${Number(game.totalScore).toLocaleString()}/10,000`
           });
         } catch (err) {}
-        return; // Always stop here on mobile so it never downloads duplicates
+        return;
       }
     }
 
-    // Desktop: Copy PNG directly to clipboard so user can just Cmd+V / Ctrl+V
     if (navigator.clipboard && window.ClipboardItem) {
       try {
         await navigator.clipboard.write([
@@ -433,13 +458,10 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
             btnEl.textContent = prevLabel;
           }, 2400);
         }
-        return; // Stop here — no duplicate file downloads
-      } catch (clipErr) {
-        console.warn("Clipboard image write fallback:", clipErr);
-      }
+        return;
+      } catch (clipErr) {}
     }
 
-    // Only download PNG if browser blocks clipboard image writing
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -464,6 +486,7 @@ async function generateAndShareScoreImage(dateStr, btnEl) {
     }, 600);
   }
 }
+
 
 
 

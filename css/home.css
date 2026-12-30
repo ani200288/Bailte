@@ -1422,7 +1422,7 @@ body {
   }
 }
 
-/* Sarcastic Dialogue Speech Bubble (Positioned Beside Mascot — Never Covers Kicker) */
+/* Sarcastic Dialogue Speech Bubble (Clean Sans-Serif) */
 .mascot-bubble {
   position: absolute;
   top: 50%;
@@ -1431,21 +1431,20 @@ body {
   width: max-content;
   max-width: 230px;
   background: rgba(15, 23, 42, 0.96);
-  color: #fef3c7;
-  font-family: "Uncial Antiqua", Georgia, serif;
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.3px;
-  line-height: 1.4;
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
   text-align: left;
-  padding: 9px 14px;
-  border-radius: 13px;
+  padding: 8px 13px;
+  border-radius: 12px;
   border: 1.5px solid #fbbf24;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
   z-index: 20;
   pointer-events: none;
   animation: bubblePopSide 0.22s ease-out;
 }
+
 
 .mascot-bubble::after {
   content: "";

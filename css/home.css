@@ -1348,77 +1348,105 @@ body {
     white-space: nowrap;
   }
 }
-/* ÉirePin Transparent Floating & Waving Mascot */
-.nav-mascot-icon {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  background: transparent;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.nav-mascot-icon:hover {
-  transform: rotate(-12deg) scale(1.1);
+/* ÉirePin Waving Mascot Stage */
+.mascot-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 136px;
+  height: 136px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  user-select: none;
 }
 
 .hero-mascot {
-  width: 128px;
-  height: 128px;
+  width: 126px;
+  height: 126px;
   object-fit: contain;
   background: transparent;
   border: none;
   padding: 0;
-  margin-bottom: 8px;
-  cursor: pointer;
-  transform-origin: 50% 92%;
+  /* Pivot near his torso/arm joint so his raised pin hand sweeps in a natural wave */
+  transform-origin: 45% 72%;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(16, 185, 129, 0.28));
-  animation: mascotWaveIdle 3.8s ease-in-out infinite;
+  animation: mascotArmWave 3.2s ease-in-out infinite;
 }
 
-.hero-mascot:hover,
-.hero-mascot:active {
-  animation: mascotCheerWave 0.65s ease-in-out;
+/* Faster enthusiastic wave on hover or tap */
+.mascot-stage:hover .hero-mascot,
+.mascot-stage.waving .hero-mascot {
+  animation: mascotFastWave 0.75s ease-in-out 2;
 }
 
-/* Gentle idle float + friendly pin wave */
-@keyframes mascotWaveIdle {
+/* Twinkling gold sparkles next to his waving pin hand */
+.wave-sparkle {
+  position: absolute;
+  color: #fbbf24;
+  font-size: 0.95rem;
+  font-weight: 900;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.wave-sparkle.s1 {
+  top: 16px;
+  right: 12px;
+  animation: sparkleWave 3.2s ease-in-out infinite;
+}
+
+.wave-sparkle.s2 {
+  top: 34px;
+  right: 4px;
+  font-size: 0.72rem;
+  animation: sparkleWave 3.2s ease-in-out 0.25s infinite;
+}
+
+@keyframes mascotArmWave {
   0%, 100% {
-    transform: translateY(0) rotate(0deg);
+    transform: rotate(0deg) translateY(0);
   }
-  20% {
-    transform: translateY(-5px) rotate(-5deg);
+  12% {
+    transform: rotate(-10deg) translateY(-3px);
   }
-  35% {
-    transform: translateY(-6px) rotate(6deg);
+  24% {
+    transform: rotate(12deg) translateY(-4px);
   }
-  50% {
-    transform: translateY(-5px) rotate(-4deg);
+  36% {
+    transform: rotate(-10deg) translateY(-3px);
   }
-  65% {
-    transform: translateY(-2px) rotate(3deg);
+  48% {
+    transform: rotate(8deg) translateY(-2px);
   }
-  80% {
-    transform: translateY(0) rotate(0deg);
+  60% {
+    transform: rotate(0deg) translateY(0);
   }
 }
 
-/* Energetic hop & wave when hovered or tapped */
-@keyframes mascotCheerWave {
-  0% {
-    transform: translateY(0) rotate(0deg) scale(1);
+@keyframes mascotFastWave {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
   }
   25% {
-    transform: translateY(-10px) rotate(-9deg) scale(1.06);
+    transform: rotate(-14deg) translateY(-5px) scale(1.05);
   }
   50% {
-    transform: translateY(-12px) rotate(9deg) scale(1.06);
+    transform: rotate(15deg) translateY(-6px) scale(1.05);
   }
   75% {
-    transform: translateY(-6px) rotate(-5deg) scale(1.03);
+    transform: rotate(-10deg) translateY(-3px) scale(1.03);
   }
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
+}
+
+@keyframes sparkleWave {
+  0%, 10%, 62%, 100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  25%, 45% {
+    opacity: 1;
+    transform: scale(1.15) rotate(25deg);
   }
 }

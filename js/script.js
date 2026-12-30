@@ -71,6 +71,48 @@ let roundSubmitted = false;
 let ignoreMapClicksUntil = 0;
 let irelandLayer = null;
 let countdownInterval = null;
+let isGeneratingEndCard = false;
+
+// Pinín Distance Reactions Loader
+let gamePininDialogues = null;
+const usedDistanceQuips = new Set();
+
+fetch("js/pinin-dialogues.json")
+  .then((res) => res.json())
+  .then((data) => {
+    if (data && data.distance_reactions) {
+      gamePininDialogues = data.distance_reactions;
+    }
+  })
+  .catch(() => {});
+
+function getPininDistanceReaction(distanceKm) {
+  const fallback = {
+    spot_on_under_2km: ["Dead on! You practically parked on the double yellows outside the local."],
+    close_2_to_15km: ["Right parish, wrong pub. Still a mighty effort."],
+    decent_15_to_50km: ["Classic 'sure it's over that way somewhere' Irish directions."],
+    way_off_50_to_130km: ["Even Bus Éireann wouldn't take that detour to get there."],
+    disaster_over_130km: ["That guess was so far off even Ryanair wouldn't call it 'Dublin South'."]
+  };
+
+  const bank = gamePininDialogues || fallback;
+  let tier = "disaster_over_130km";
+  if (distanceKm < 2) tier = "spot_on_under_2km";
+  else if (distanceKm < 15) tier = "close_2_to_15km";
+  else if (distanceKm < 50) tier = "decent_15_to_50km";
+  else if (distanceKm < 130) tier = "way_off_50_to_130km";
+
+  const list = bank[tier] || fallback[tier];
+  let available = list.filter((line) => !usedDistanceQuips.has(line));
+  if (available.length === 0) {
+    list.forEach((line) => usedDistanceQuips.delete(line));
+    available = list;
+  }
+
+  const pick = available[Math.floor(Math.random() * available.length)];
+  usedDistanceQuips.add(pick);
+  return pick;
+}
 
 // 1. Initialize Custom Vector Map
 const map = L.map("map", {
@@ -657,9 +699,14 @@ function submitGuess() {
       })
     }).addTo(map);
 
+    const quipText = getPininDistanceReaction(distanceKm);
     detailsEl.innerHTML = `
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
       ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
+      <div style="margin-top:8px; padding:7px 10px; border-radius:10px; background:rgba(15,23,42,0.8); border:1px solid rgba(251,191,36,0.38); color:#fef3c7; font-size:0.8rem; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <img src="favicon.png" alt="Pinín" style="width:20px; height:20px; object-fit:contain; flex-shrink:0;" />
+        <span>"${quipText}"</span>
+      </div>
     `;
 
     document.body.classList.add("result-complete");
@@ -838,12 +885,17 @@ function showFinalScorecard(alreadyCompletedToday = false) {
         <span style="display:block; font-size:0.65rem; font-weight:800; letter-spacing:1.5px; color:#94a3b8;">NEXT DAILY CHALLENGE IN</span>
         <span id="midnight-countdown" style="font-size:1.25rem; font-weight:800; color:#34d399; font-variant-numeric:tabular-nums;">--:--:--</span>
       </div>
-      <button id="share-btn" class="primary-btn" onclick="shareResults()">
-        Copy Score for WhatsApp
+      <button id="share-image-btn" class="primary-btn" onclick="shareEndGameScoreImage(this)">
+        Share Score Image
       </button>
-      <a href="index.html" class="secondary-btn" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
-        Back to Home
-      </a>
+      <div style="display:flex; gap:8px; width:100%;">
+        <button id="share-btn" class="secondary-btn" style="flex:1;" onclick="shareResults()">
+          Copy Text
+        </button>
+        <a href="index.html" class="secondary-btn" style="flex:1; text-decoration:none; display:flex; align-items:center; justify-content:center;">
+          Back to Home
+        </a>
+      </div>
     `;
     startMidnightCountdown();
   }
@@ -862,13 +914,12 @@ function shareResults() {
     .join("");
 
   const homeUrl = window.location.href.replace(/play\.html.*$/i, "index.html");
-  const shareText = `Pinín #${dailyNum} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
+  const shareText = `Pinín #${TODAY_NUM} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
-    document.getElementById("share-btn").textContent = "Copied to Clipboard!";
+    document.getElementById("share-btn").textContent = "Copied!";
   });
 }
-let isGeneratingEndCard = false;
 
 function drawCardRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -885,22 +936,7 @@ function drawCardRoundedRect(ctx, x, y, w, h, r) {
 }
 
 async function shareEndGameScoreImage(btnEl) {
-  if (isGeneratingEndCard) return;
-
-  const todayStr = typeof getDublinDateString === "function"
-    ? getDublinDateString()
-    : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Dublin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-
-  let savedGame = null;
-  try {
-    savedGame = JSON.parse(localStorage.getItem(`eire_daily_state_${todayStr}`) || "null");
-  } catch (e) {}
-
-  const rounds = savedGame?.roundHistory || (typeof roundHistory !== "undefined" ? roundHistory : []);
-  const finalScore = savedGame?.totalScore ?? (typeof totalScore !== "undefined" ? totalScore : 0);
-  const dailyNum = savedGame?.dailyNum || (typeof dailyNumber !== "undefined" ? dailyNumber : 1);
-
-  if (!rounds || rounds.length === 0) return;
+  if (isGeneratingEndCard || roundHistory.length === 0) return;
 
   isGeneratingEndCard = true;
   const prevLabel = btnEl ? btnEl.textContent : "";
@@ -914,7 +950,6 @@ async function shareEndGameScoreImage(btnEl) {
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // 1. Deep Ocean Gradient Background
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
     bgGrad.addColorStop(0, "#162436");
     bgGrad.addColorStop(1, "#090f17");
@@ -930,7 +965,6 @@ async function shareEndGameScoreImage(btnEl) {
       ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
     }
 
-    // 2. Outer Glass Card Frame
     drawCardRoundedRect(ctx, 32, 32, W - 64, H - 64, 28);
     ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
     ctx.fill();
@@ -938,7 +972,6 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 3. Centered Irish Road-Sign Badge + Gold Map-Pin Emblem
     drawCardRoundedRect(ctx, 200, 60, 320, 68, 15);
     const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
     signGrad.addColorStop(0, "#059669");
@@ -980,26 +1013,24 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.textAlign = "left";
     ctx.fillText(logoText, groupStartX + pinW + gap, 105);
 
-    // Daily Number & Date Subtitle
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(`Daily #${dailyNum}  •  ${todayStr}`, W / 2, 162);
+    ctx.fillText(`Daily #${TODAY_NUM}  •  ${TODAY_STR}`, W / 2, 162);
 
-    // 4. Total Score & Rank Hero
     ctx.fillStyle = "#34d399";
     ctx.font = "900 74px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(Number(finalScore).toLocaleString(), W / 2, 246);
+    ctx.fillText(Number(totalScore).toLocaleString(), W / 2, 246);
 
     ctx.fillStyle = "#64748b";
     ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillText("OUT OF 10,000 POINTS", W / 2, 276);
 
     let rankTitle = "Lost in the Bog";
-    if (finalScore >= 9200) rankTitle = "Taoiseach of Townlands";
-    else if (finalScore >= 7500) rankTitle = "True Gael Navigator";
-    else if (finalScore >= 5500) rankTitle = "Cross-Country Regular";
-    else if (finalScore >= 3000) rankTitle = "Sunday Driver";
+    if (totalScore >= 9200) rankTitle = "Taoiseach of Townlands";
+    else if (totalScore >= 7500) rankTitle = "True Gael Navigator";
+    else if (totalScore >= 5500) rankTitle = "Cross-Country Regular";
+    else if (totalScore >= 3000) rankTitle = "Sunday Driver";
 
     drawCardRoundedRect(ctx, 180, 296, 360, 42, 21);
     ctx.fillStyle = "rgba(251, 191, 36, 0.15)";
@@ -1012,9 +1043,8 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillText(rankTitle, W / 2, 324);
 
-    // 5. Round-by-Round Places, Distance Off & Points
     let totalKm = 0;
-    rounds.forEach((r, idx) => {
+    roundHistory.forEach((r, idx) => {
       const rowY = 366 + idx * 80;
       const score = Number(r.score) || 0;
       const dist = Number(r.distance) || 0;
@@ -1064,8 +1094,7 @@ async function shareEndGameScoreImage(btnEl) {
       ctx.fillText(`${dist.toFixed(1)} km off`, W - 78, rowY + 53);
     });
 
-    // 6. Footer Summary
-    const avgKm = rounds.length > 0 ? (totalKm / rounds.length).toFixed(1) : "0.0";
+    const avgKm = roundHistory.length > 0 ? (totalKm / roundHistory.length).toFixed(1) : "0.0";
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -1075,11 +1104,10 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillText("Play today's challenge at Pinín", W / 2, 826);
 
-    // 7. Mobile Native Share vs. Desktop Auto-Copy Image to Clipboard
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
-    const fileName = `pinin-daily-${dailyNum}.png`;
+    const fileName = `pinin-daily-${TODAY_NUM}.png`;
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile && navigator.canShare) {
@@ -1088,8 +1116,8 @@ async function shareEndGameScoreImage(btnEl) {
         try {
           await navigator.share({
             files: [file],
-            title: `Pinín Daily #${dailyNum}`,
-            text: `Pinín #${dailyNum} — ${Number(finalScore).toLocaleString()}/10,000`
+            title: `Pinín Daily #${TODAY_NUM}`,
+            text: `Pinín #${TODAY_NUM} — ${Number(totalScore).toLocaleString()}/10,000`
           });
         } catch (err) {}
         return;

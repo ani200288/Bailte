@@ -1348,3 +1348,43 @@ function refreshDashboardUI() {
     switchTab(initialHash);
   }
 })();
+const MASCOT_QUIPS = [
+  "Stop poking me and drop a pin, ya eejit.",
+  "Sure you wouldn't find Dublin with a SatNav.",
+  "I'm a cartoon shamrock, not Google Maps.",
+  "Bold of you to click me after yesterday's score.",
+  "Do I look like I'm giving out free hints?",
+  "Ah go on, guess Leitrim again. See what happens.",
+  "Less clicking me, more knowing your townlands.",
+  "If you end up in the Atlantic again, I'm logging off.",
+  "Careful now, I'm fragile. Unlike your geography.",
+  "You've been staring at this screen all day, haven't ya?"
+];
+
+let mascotQuipIndex = Math.floor(Math.random() * MASCOT_QUIPS.length);
+let mascotBubbleTimer = null;
+
+function onMascotClick(stageEl) {
+  // Replay jump animation cleanly on every click
+  stageEl.classList.remove("jumping");
+  void stageEl.offsetWidth;
+  stageEl.classList.add("jumping");
+
+  const bubble = document.getElementById("mascot-bubble");
+  if (!bubble) return;
+
+  const line = MASCOT_QUIPS[mascotQuipIndex % MASCOT_QUIPS.length];
+  mascotQuipIndex++;
+
+  bubble.textContent = line;
+  bubble.classList.remove("hidden");
+  // Retrigger pop-in animation
+  bubble.style.animation = "none";
+  void bubble.offsetWidth;
+  bubble.style.animation = "";
+
+  clearTimeout(mascotBubbleTimer);
+  mascotBubbleTimer = setTimeout(() => {
+    bubble.classList.add("hidden");
+  }, 3400);
+}

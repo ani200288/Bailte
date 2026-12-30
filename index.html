@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pinín — Daily Ireland Map Guessing Game</title>
+  <link rel="stylesheet" href="leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/home.css" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
+  <script src="leaflet/leaflet.js"></script>
 </head>
 <body>
   <!-- Full-Screen 32-County Ireland Vector Map Backdrop -->
@@ -23,7 +25,7 @@
       <!-- Top Pill Navigation (All 5 Views Unified + Google Auth) -->
       <header class="home-nav">
         <div class="nav-brand">
-          <img src="favicon.png" alt="ÉirePin Mascot" width="32" height="32" class="nav-mascot-icon" onclick="switchTab('home')" style="cursor: pointer;" />
+          <img src="favicon.png" alt="Pinín Mascot" width="32" height="32" class="nav-mascot-icon" onclick="switchTab('home')" style="cursor: pointer;" />
           <span class="badge" onclick="switchTab('home')" style="cursor: pointer;">PINÍN</span>
           <span class="nav-sub" id="daily-badge-label">Daily #1</span>
         </div>
@@ -46,7 +48,7 @@
 
           <div class="mascot-stage" onclick="onMascotClick(this)" title="Click me if you dare">
             <div id="mascot-bubble" class="mascot-bubble hidden" role="status" aria-live="polite"></div>
-            <img src="mascot.png" alt="ÉirePin Mascot" class="hero-mascot" />
+            <img src="mascot.png" alt="Pinín Mascot" class="hero-mascot" />
           </div>
 
           <div class="road-sign hero-sign">
@@ -267,22 +269,26 @@
           <div id="league-modal-status" class="lb-status-msg" style="margin-top: 10px;"></div>
         </div>
       </div>
-      <!-- History Map Replay Modal -->
+
+      <!-- Interactive Leaflet History Map Replay Modal -->
       <div id="history-map-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-map-title">
-        <div class="modal-card" style="max-width: 540px; width: 94%; padding: 18px;">
+        <div class="modal-card" style="max-width: 560px; width: 94%; padding: 18px;">
           <div class="modal-header">
             <div>
               <h3 id="history-map-title" style="margin: 0;">Daily #1 Map Review</h3>
-              <span id="history-map-sub" style="font-size: 0.78rem; color: #94a3b8;">Blue = Your Pin • Red = Actual Place</span>
+              <span id="history-map-sub" style="font-size: 0.76rem; color: #94a3b8;">Pinch or scroll to zoom • Tap any round below to focus</span>
             </div>
-            <button class="modal-close-btn" onclick="closeHistoryMapModal()" aria-label="Close">&times;</button>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="secondary-btn lb-small-btn" onclick="replayHistoryMapAnimation()">&#8635; Replay</button>
+              <button class="modal-close-btn" onclick="closeHistoryMapModal()" aria-label="Close">&times;</button>
+            </div>
           </div>
 
-          <div style="position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #0c192c; margin-top: 10px;">
-            <canvas id="history-map-canvas" style="display: block; width: 100%; height: 420px;"></canvas>
+          <div style="position: relative; width: 100%; height: 400px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(52, 211, 153, 0.25); background: #0c192c; margin-top: 10px;">
+            <div id="history-leaflet-map" style="width: 100%; height: 100%; background: radial-gradient(circle at center, #162436 0%, #090f17 100%);"></div>
           </div>
 
-          <div id="history-map-legend" style="margin-top: 10px; display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto;"></div>
+          <div id="history-map-legend" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 155px; overflow-y: auto;"></div>
         </div>
       </div>
 
@@ -305,7 +311,7 @@
   </div>
 
   <!-- Supabase JS SDK + Sync + Home Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
   <script src="js/supabase-sync.js"></script>
   <script src="js/home.js"></script>
 </body>

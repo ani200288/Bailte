@@ -1354,28 +1354,6 @@ let pininDialogues = {
     "I'm Pinín, not AA Roadwatch. Go on and guess.",
     "Sure you wouldn't find Coppers on a Saturday night with a SatNav.",
     "Quit poking me—I'm not a Supermac's self-service screen.",
-    "Even the fella bonging the Angelus bell on RTÉ knows where that is."
-  ],
-  high_score_roasts: [],
-  low_score_roasts: [],
-  not_played_today: []
-};
-
-fetch("json/pinin-dialogues.json")
-  .then((res) => res.json())
-  .then((data) => {
-    if (data && Array.isArray(data.idle_pokes)) {
-      pininDialogues = data;
-    }
-  })
-  .catch(() => {});
-
-let pininDialogues = {
-  idle_pokes: [
-    "Stop poking me and drop a pin, ya eejit.",
-    "I'm Pinín, not AA Roadwatch. Go on and guess.",
-    "Sure you wouldn't find Coppers on a Saturday night with a SatNav.",
-    "Quit poking me—I'm not a Supermac's self-service screen.",
     "Easy now, you're hitting me harder than a Connemara hailstorm."
   ],
   high_score_roasts: [],
@@ -1423,7 +1401,6 @@ function getContextualPininPool() {
 }
 
 function onMascotClick(stageEl) {
-  // Replay jump animation cleanly on every click
   stageEl.classList.remove("jumping");
   void stageEl.offsetWidth;
   stageEl.classList.add("jumping");
@@ -1453,4 +1430,3 @@ function onMascotClick(stageEl) {
     bubble.classList.add("hidden");
   }, 3600);
 }
-

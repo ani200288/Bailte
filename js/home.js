@@ -1433,24 +1433,19 @@ function onMascotClick(stageEl) {
     bubble.classList.add("hidden");
   }, 3600);
 }
-let cachedHistoryGeo = null;
+let historyMapInstance = null;
+let historyOverlayGroup = null;
+let cachedRawGeoJson = null;
 let cachedHistoryTowns = null;
+let currentHistoryRounds = [];
+let historyAnimTimers = [];
 
-async function ensureHistoryMapAssets() {
-  if (!cachedHistoryGeo) {
+async function ensureHistoryLeafletAssets() {
+  if (!cachedRawGeoJson) {
     try {
-      const geoData = await (await fetch("ireland.geojson")).json();
-      const polys = [];
-      const features = geoData.features || [geoData];
-      features.forEach((f) => {
-        const geom = f.geometry || f;
-        if (!geom) return;
-        if (geom.type === "Polygon") polys.push(geom.coordinates);
-        else if (geom.type === "MultiPolygon") geom.coordinates.forEach((p) => polys.push(p));
-      });
-      cachedHistoryGeo = polys;
+      cachedRawGeoJson = await (await fetch("ireland.geojson")).json();
     } catch (e) {
-      cachedHistoryGeo = [];
+      cachedRawGeoJson = null;
     }
   }
   if (!cachedHistoryTowns) {
@@ -1469,8 +1464,106 @@ async function ensureHistoryMapAssets() {
   }
 }
 
+function clearHistoryAnimTimers() {
+  historyAnimTimers.forEach((id) => clearTimeout(id));
+  historyAnimTimers = [];
+}
+
 function closeHistoryMapModal() {
+  clearHistoryAnimTimers();
   document.getElementById("history-map-modal")?.classList.add("hidden");
+}
+
+function focusHistoryRound(idx) {
+  if (!historyMapInstance || !currentHistoryRounds[idx]) return;
+  const r = currentHistoryRounds[idx];
+  if (typeof r.targetLat !== "number") return;
+
+  const targetLL = L.latLng(r.targetLat, r.targetLng);
+  if (typeof r.guessLat === "number") {
+    const guessLL = L.latLng(r.guessLat, r.guessLng);
+    const bounds = L.latLngBounds([guessLL, targetLL]).extend(targetLL.toBounds(22000));
+    historyMapInstance.fitBounds(bounds, { padding:, maxZoom: 9.5, animate: true });
+  } else {
+    historyMapInstance.setView(targetLL, 9, { animate: true });
+  }
+}
+
+function replayHistoryMapAnimation() {
+  if (!historyMapInstance || !historyOverlayGroup) return;
+  clearHistoryAnimTimers();
+  historyOverlayGroup.clearLayers();
+  historyMapInstance.setView([53.4, -7.9], 6.6, { animate: true });
+
+  currentHistoryRounds.forEach((r, idx) => {
+    if (typeof r.targetLat !== "number" || isNaN(r.targetLat)) return;
+
+    const timerId = setTimeout(() => {
+      const targetLL = L.latLng(r.targetLat, r.targetLng);
+      const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
+
+      const targetIcon = L.divIcon({
+        className: "",
+        html: `<div class="hist-target-pin">${idx + 1}</div>`,
+        iconSize:,
+        iconAnchor: [12, 12]
+      });
+
+      L.marker(targetLL, { icon: targetIcon })
+        .bindPopup(`<strong>#${idx + 1} ${escapeHtml(r.name)}</strong><br>Co. ${escapeHtml(r.county)}`)
+        .addTo(historyOverlayGroup);
+
+      if (hasGuess) {
+        const guessLL = L.latLng(r.guessLat, r.guessLng);
+        const userIcon = L.divIcon({
+          className: "",
+          html: `<div class="hist-user-pin"></div>`,
+          iconSize:,
+          iconAnchor: [8, 8]
+        });
+
+        L.marker(guessLL, { icon: userIcon })
+          .bindPopup(`Your Guess for <strong>${escapeHtml(r.name)}</strong><br>${Number(r.distance).toFixed(1)} km off`)
+          .addTo(historyOverlayGroup);
+
+        const poly = L.polyline([guessLL, guessLL], {
+          color: "#fbbf24",
+          weight: 2.8,
+          opacity: 0.95,
+          dashArray: "6, 6"
+        }).addTo(historyOverlayGroup);
+
+        const steps = 18;
+        let step = 0;
+        const stepInterval = setInterval(() => {
+          step++;
+          const t = Math.min(step / steps, 1);
+          const curLat = guessLL.lat + (targetLL.lat - guessLL.lat) * t;
+          const curLng = guessLL.lng + (targetLL.lng - guessLL.lng) * t;
+          poly.setLatLngs([guessLL, [curLat, curLng]]);
+
+          if (t >= 1) {
+            clearInterval(stepInterval);
+            const midLat = (guessLL.lat + targetLL.lat) / 2;
+            const midLng = (guessLL.lng + targetLL.lng) / 2;
+            const distLabel = r.distance < 1 ? `${(r.distance * 1000).toFixed(0)} m` : `${Number(r.distance).toFixed(1)} km`;
+
+            L.marker([midLat, midLng], {
+              interactive: false,
+              icon: L.divIcon({
+                className: "",
+                html: `<div class="hist-dist-pill">${distLabel}</div>`,
+                iconSize:,
+                iconAnchor: [32, 10]
+              })
+            }).addTo(historyOverlayGroup);
+          }
+        }, 18);
+      }
+    }, idx * 340);
+
+    historyAnimTimers.push(timerId);
+  });
 }
 
 async function openHistoryMapModal(dateStr) {
@@ -1481,15 +1574,14 @@ async function openHistoryMapModal(dateStr) {
   const titleEl = document.getElementById("history-map-title");
   const subEl = document.getElementById("history-map-sub");
   const legendEl = document.getElementById("history-map-legend");
-  const canvas = document.getElementById("history-map-canvas");
-  if (!modal || !canvas) return;
+  if (!modal) return;
 
   titleEl.textContent = `Daily #${game.dailyNum} (${game.date}) — ${Number(game.totalScore).toLocaleString()} pts`;
   modal.classList.remove("hidden");
 
-  await ensureHistoryMapAssets();
+  await ensureHistoryLeafletAssets();
 
-  const rounds = (Array.isArray(game.roundHistory) ? game.roundHistory : []).map((r) => {
+  currentHistoryRounds = (Array.isArray(game.roundHistory) ? game.roundHistory : []).map((r) => {
     const lookup = cachedHistoryTowns[(r.name || "").toLowerCase().trim()] || {};
     return {
       ...r,
@@ -1498,116 +1590,46 @@ async function openHistoryMapModal(dateStr) {
     };
   });
 
-  const hasUserPins = rounds.some((r) => typeof r.guessLat === "number" && typeof r.guessLng === "number");
+  const hasUserPins = currentHistoryRounds.some((r) => typeof r.guessLat === "number" && !isNaN(r.guessLat));
   subEl.textContent = hasUserPins
-    ? "Blue = Your Pin • Red = Actual Place • Dashed Line = Distance Off"
-    : "Red = Actual Places (User pin coordinates are saved on all new games)";
+    ? "Blue = Your Pin • Emerald/Gold = Actual Place • Tap a row to zoom in"
+    : "Emerald/Gold = Actual Places • Tap a row to zoom in";
 
-  legendEl.innerHTML = rounds
+  legendEl.innerHTML = currentHistoryRounds
     .map((r, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; padding:5px 9px; border-radius:8px; background:rgba(30,41,59,0.7); color:#e2e8f0;">
+      <div class="hist-legend-row" onclick="focusHistoryRound(${i})">
         <span><strong style="color:#fbbf24;">#${i + 1}</strong> ${escapeHtml(r.name)} <span style="color:#94a3b8;">(${escapeHtml(r.county)})</span></span>
-        <span style="font-weight:700; color:#34d399;">${Number(r.distance).toFixed(1)} km off • ${Number(r.score).toLocaleString()} pts</span>
+        <span style="font-weight:700; color:#34d399;">${Number(r.distance).toFixed(1)} km • ${Number(r.score).toLocaleString()} pts</span>
       </div>
     `)
     .join("");
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = canvas.clientWidth || 480;
-  const h = 420;
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-
-  const minLng = -10.75, maxLng = -5.25, minLat = 51.3, maxLat = 55.5;
-  const cosLat = Math.cos((53.4 * Math.PI) / 180);
-  const mapW = (maxLng - minLng) * cosLat;
-  const mapH = maxLat - minLat;
-  const scale = Math.min((w * 0.9) / mapW, (h * 0.92) / mapH);
-  const offsetX = (w - mapW * scale) / 2;
-  const offsetY = (h - mapH * scale) / 2;
-
-  const project = (lng, lat) => [
-    offsetX + (lng - minLng) * cosLat * scale,
-    offsetY + (maxLat - lat) * scale
-  ];
-
-  // Draw Ireland Counties
-  ctx.lineJoin = "round";
-  (cachedHistoryGeo || []).forEach((poly) => {
-    ctx.beginPath();
-    poly.forEach((ring) => {
-      ring.forEach(([lng, lat], idx) => {
-        const [x, y] = project(lng, lat);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
+  if (!historyMapInstance && typeof L !== "undefined") {
+    historyMapInstance = L.map("history-leaflet-map", {
+      center: [53.4, -7.9],
+      zoom: 6.6,
+      minZoom: 6,
+      zoomSnap: 0.25,
+      preferCanvas: true
     });
-    ctx.fillStyle = "#15803d";
-    ctx.fill();
-    ctx.strokeStyle = "#052e16";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  });
 
-  // Draw Dashed Lines + Distance Pills + Pins
-  rounds.forEach((r, idx) => {
-    const hasTarget = typeof r.targetLat === "number" && !isNaN(r.targetLat);
-    const hasGuess = typeof r.guessLat === "number" && !isNaN(r.guessLat);
-    if (!hasTarget) return;
-
-    const [tx, ty] = project(r.targetLng, r.targetLat);
-
-    if (hasGuess) {
-      const [gx, gy] = project(r.guessLng, r.guessLat);
-
-      ctx.save();
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
-      ctx.restore();
-
-      // Distance Label at Midpoint
-      const mx = (gx + tx) / 2;
-      const my = (gy + ty) / 2;
-      const distLabel = `${Number(r.distance).toFixed(0)}km`;
-      ctx.font = "800 10px -apple-system, sans-serif";
-      const tw = ctx.measureText(distLabel).width + 8;
-      ctx.fillStyle = "rgba(9, 15, 23, 0.88)";
-      ctx.fillRect(mx - tw / 2, my - 7, tw, 14);
-      ctx.fillStyle = "#fbbf24";
-      ctx.textAlign = "center";
-      ctx.fillText(distLabel, mx, my + 3);
-
-      // User Guess Pin (Blue)
-      ctx.beginPath();
-      ctx.arc(gx, gy, 7, 0, Math.PI * 2);
-      ctx.fillStyle = "#38bdf8";
-      ctx.fill();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2;
-      ctx.stroke();
+    if (cachedRawGeoJson) {
+      L.geoJSON(cachedRawGeoJson, {
+        style: {
+          fillColor: "#15803d",
+          fillOpacity: 0.92,
+          color: "#052e16",
+          weight: 1.1
+        },
+        interactive: false
+      }).addTo(historyMapInstance);
     }
 
-    // Actual Target Pin (Red with Round Number)
-    ctx.beginPath();
-    ctx.arc(tx, ty, 8.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#ef4444";
-    ctx.fill();
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    historyOverlayGroup = L.layerGroup().addTo(historyMapInstance);
+  }
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 10px -apple-system, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(`${idx + 1}`, tx, ty + 3.5);
-  });
+  setTimeout(() => {
+    historyMapInstance?.invalidateSize();
+    replayHistoryMapAnimation();
+  }, 80);
 }

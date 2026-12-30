@@ -604,7 +604,7 @@ function submitGuess() {
 
   scoreBox.className = "score-tile";
   scoreNum.textContent = "0";
-  scoreNum.style.color = "#f87171";
+  scoreNum.style.color = "#fb7185";
   signDistance.textContent = "0.0 km";
   detailsEl.innerHTML = `Measuring route to ${town.name}...`;
 

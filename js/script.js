@@ -534,7 +534,11 @@ function submitGuess() {
     name: town.name,
     county: town.county,
     distance: distanceKm,
-    score: finalRoundScore
+    score: finalRoundScore,
+    guessLat: guessCoords.lat,
+    guessLng: guessCoords.lng,
+    targetLat: town.lat,
+    targetLng: town.lng
   });
   totalScore += finalRoundScore;
   const isFinalRound = roundHistory.length >= gameTowns.length;

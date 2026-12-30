@@ -901,7 +901,7 @@ function showFinalScorecard(alreadyCompletedToday = false) {
     )
     .join("");
 
-  const actionsEl = document.querySelector(".gameover-actions");
+    const actionsEl = document.querySelector(".gameover-actions");
   if (actionsEl) {
     actionsEl.innerHTML = `
       <div style="text-align:center; padding:8px 12px; border-radius:12px; background:rgba(30,41,59,0.75); border:1px solid rgba(255,255,255,0.1); margin-bottom:4px;">
@@ -958,6 +958,15 @@ function drawCardRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function loadEndCardMascot() {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = "mascot.png";
+  });
+}
+
 async function shareEndGameScoreImage(btnEl) {
   if (isGeneratingEndCard || roundHistory.length === 0) return;
 
@@ -966,13 +975,15 @@ async function shareEndGameScoreImage(btnEl) {
   if (btnEl) btnEl.textContent = "Generating...";
 
   try {
+    const mascotImg = await loadEndCardMascot();
     const W = 720;
-    const H = 880;
+    const H = 900;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
+    // 1. Deep Ocean Gradient Background
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
     bgGrad.addColorStop(0, "#162436");
     bgGrad.addColorStop(1, "#090f17");
@@ -988,66 +999,77 @@ async function shareEndGameScoreImage(btnEl) {
       ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
     }
 
+    // 2. Outer Glass Card Frame
     drawCardRoundedRect(ctx, 32, 32, W - 64, H - 64, 28);
-    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
     ctx.fill();
     ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    drawCardRoundedRect(ctx, 200, 60, 320, 68, 15);
-    const signGrad = ctx.createLinearGradient(0, 60, 0, 128);
+    // 3. Header: Pinín Mascot + Irish Road-Sign Badge Side-by-Side
+    const signX = mascotImg ? 250 : 200;
+    const signW = 290;
+    drawCardRoundedRect(ctx, signX, 64, signW, 66, 15);
+    const signGrad = ctx.createLinearGradient(0, 64, 0, 130);
     signGrad.addColorStop(0, "#059669");
     signGrad.addColorStop(1, "#064e3b");
     ctx.fillStyle = signGrad;
     ctx.fill();
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
+
+    if (mascotImg) {
+      ctx.save();
+      ctx.shadowColor = "rgba(16, 185, 129, 0.45)";
+      ctx.shadowBlur = 16;
+      ctx.drawImage(mascotImg, 146, 48, 94, 94);
+      ctx.restore();
+    }
 
     ctx.font = "900 30px -apple-system, BlinkMacSystemFont, sans-serif";
     const logoText = "PINÍN";
     const textW = ctx.measureText(logoText).width;
-    const pinW = 22;
-    const gap = 12;
-    const totalGroupW = pinW + gap + textW;
-    const groupStartX = (W - totalGroupW) / 2;
+    const pinW = 20;
+    const gap = 11;
+    const groupStartX = signX + (signW - (pinW + gap + textW)) / 2;
 
     const pinX = groupStartX + pinW / 2;
-    const pinY = 89;
+    const pinY = 92;
     ctx.save();
     ctx.fillStyle = "#fbbf24";
     ctx.strokeStyle = "#090f17";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(pinX, pinY, 11, Math.PI * 0.85, Math.PI * 0.15, false);
-    ctx.lineTo(pinX, pinY + 21);
+    ctx.arc(pinX, pinY, 10, Math.PI * 0.85, Math.PI * 0.15, false);
+    ctx.lineTo(pinX, pinY + 19);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = "#064e3b";
     ctx.beginPath();
-    ctx.arc(pinX, pinY, 4.2, 0, Math.PI * 2);
+    ctx.arc(pinX, pinY, 3.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "left";
-    ctx.fillText(logoText, groupStartX + pinW + gap, 105);
+    ctx.fillText(logoText, groupStartX + pinW + gap, 108);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(`Daily #${TODAY_NUM}  •  ${TODAY_STR}`, W / 2, 162);
+    ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(`Daily #${TODAY_NUM}  •  ${TODAY_STR}`, W / 2, 168);
 
     ctx.fillStyle = "#34d399";
     ctx.font = "900 74px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(Number(totalScore).toLocaleString(), W / 2, 246);
+    ctx.fillText(Number(totalScore).toLocaleString(), W / 2, 250);
 
     ctx.fillStyle = "#64748b";
-    ctx.font = "700 19px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("OUT OF 10,000 POINTS", W / 2, 276);
+    ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText("OUT OF 10,000 POINTS", W / 2, 280);
 
     let rankTitle = "Lost in the Bog";
     if (totalScore >= 9200) rankTitle = "Taoiseach of Townlands";
@@ -1055,8 +1077,8 @@ async function shareEndGameScoreImage(btnEl) {
     else if (totalScore >= 5500) rankTitle = "Cross-Country Regular";
     else if (totalScore >= 3000) rankTitle = "Sunday Driver";
 
-    drawCardRoundedRect(ctx, 180, 296, 360, 42, 21);
-    ctx.fillStyle = "rgba(251, 191, 36, 0.15)";
+    drawCardRoundedRect(ctx, 180, 300, 360, 42, 21);
+    ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
     ctx.fill();
     ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
     ctx.lineWidth = 1.5;
@@ -1064,35 +1086,51 @@ async function shareEndGameScoreImage(btnEl) {
 
     ctx.fillStyle = "#fbbf24";
     ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(rankTitle, W / 2, 324);
+    ctx.fillText(rankTitle, W / 2, 328);
 
+    // 5. Modern Glassmorphic Round Rows & Theme-Matched Tier Tiles
     let totalKm = 0;
     roundHistory.forEach((r, idx) => {
-      const rowY = 366 + idx * 80;
+      const rowY = 370 + idx * 80;
       const score = Number(r.score) || 0;
       const dist = Number(r.distance) || 0;
       totalKm += dist;
 
-      let badgeColor = "#ef4444";
-      if (score >= 1750) badgeColor = "#10b981";
-      else if (score >= 1200) badgeColor = "#eab308";
-      else if (score >= 600) badgeColor = "#f97316";
+      let accent = "#fb7185";
+      let tileBg = "rgba(225, 29, 72, 0.18)";
+      let tileBorder = "rgba(251, 113, 133, 0.55)";
+      if (score >= 1750) {
+        accent = "#34d399";
+        tileBg = "rgba(16, 185, 129, 0.2)";
+        tileBorder = "rgba(52, 211, 153, 0.6)";
+      } else if (score >= 1200) {
+        accent = "#fbbf24";
+        tileBg = "rgba(251, 191, 36, 0.18)";
+        tileBorder = "rgba(251, 191, 36, 0.55)";
+      } else if (score >= 600) {
+        accent = "#f59e0b";
+        tileBg = "rgba(217, 119, 6, 0.18)";
+        tileBorder = "rgba(245, 158, 11, 0.55)";
+      }
 
-      drawCardRoundedRect(ctx, 60, rowY, W - 120, 68, 14);
-      ctx.fillStyle = "rgba(30, 41, 59, 0.76)";
+      drawCardRoundedRect(ctx, 60, rowY, W - 120, 68, 15);
+      ctx.fillStyle = "rgba(30, 41, 59, 0.72)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+      ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      drawCardRoundedRect(ctx, 76, rowY + 16, 36, 36, 9);
-      ctx.fillStyle = badgeColor;
+      drawCardRoundedRect(ctx, 76, rowY + 15, 38, 38, 11);
+      ctx.fillStyle = tileBg;
       ctx.fill();
+      ctx.strokeStyle = tileBorder;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
 
       ctx.textAlign = "center";
-      ctx.fillStyle = "#090f17";
+      ctx.fillStyle = accent;
       ctx.font = "900 18px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`${idx + 1}`, 94, rowY + 40);
+      ctx.fillText(`${idx + 1}`, 95, rowY + 40);
 
       const rawPlace = String(r.name || `Round ${idx + 1}`);
       const placeName = rawPlace.length > 26 ? `${rawPlace.slice(0, 24)}…` : rawPlace;
@@ -1101,14 +1139,14 @@ async function shareEndGameScoreImage(btnEl) {
       ctx.textAlign = "left";
       ctx.fillStyle = "#f8fafc";
       ctx.font = "800 20px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(placeName, 126, rowY + 32);
+      ctx.fillText(placeName, 128, rowY + 32);
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 15px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(countyLabel, 126, rowY + 53);
+      ctx.fillText(countyLabel, 128, rowY + 53);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#34d399";
+      ctx.fillStyle = accent;
       ctx.font = "800 21px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.fillText(`${score.toLocaleString()} pts`, W - 78, rowY + 32);
 
@@ -1121,11 +1159,11 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 18px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(`Total Error: ${totalKm.toFixed(1)} km  •  Avg: ${avgKm} km / round`, W / 2, 796);
+    ctx.fillText(`Total Error: ${totalKm.toFixed(1)} km  •  Avg: ${avgKm} km / round`, W / 2, 808);
 
     ctx.fillStyle = "#34d399";
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText("Play today's challenge at Pinín", W / 2, 826);
+    ctx.fillText("Play today's challenge at Pinín", W / 2, 838);
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;

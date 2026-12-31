@@ -1422,40 +1422,40 @@ body {
   }
 }
 
-/* Sarcastic Dialogue Speech Bubble (Clean Sans-Serif) */
 .mascot-bubble {
   position: absolute;
-  top: 50%;
-  left: calc(100% + 14px);
-  transform: translateY(-50%);
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
   width: max-content;
-  max-width: 230px;
-  background: rgba(15, 23, 42, 0.96);
-  color: #f8fafc;
-  font-size: 0.78rem;
+  max-width: min(290px, 82vw);
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(9, 15, 23, 0.96);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.35;
-  text-align: left;
-  padding: 8px 13px;
-  border-radius: 12px;
-  border: 1.5px solid #fbbf24;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  z-index: 20;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  z-index: 30;
   pointer-events: none;
-  animation: bubblePopSide 0.22s ease-out;
+  word-wrap: break-word;
+  white-space: normal;
 }
-
 
 .mascot-bubble::after {
   content: "";
   position: absolute;
-  top: 50%;
-  right: 100%;
-  transform: translateY(-50%);
-  border-width: 7px;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
   border-style: solid;
-  border-color: transparent #fbbf24 transparent transparent;
+  border-color: rgba(251, 191, 36, 0.55) transparent transparent transparent;
 }
+
 
 .mascot-bubble.hidden {
   display: none;

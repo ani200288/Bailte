@@ -1472,17 +1472,20 @@ body {
   }
 }
 
-/* On very narrow phones, keep the bubble compact to the right without overflowing */
+/* Center bubble cleanly above Pinín on narrow phones without shifting him */
 @media (max-width: 480px) {
   .mascot-stage {
-    transform: translateX(-48px);
+    margin-top: 28px;
   }
 
   .mascot-bubble {
-    left: calc(100% + 10px);
-    max-width: 175px;
-    font-size: 0.72rem;
-    padding: 7px 10px;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(270px, 84vw);
+    font-size: 0.76rem;
+    padding: 8px 12px;
   }
 }
 

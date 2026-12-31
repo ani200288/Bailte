@@ -65,21 +65,35 @@
   </script>
 </head>
 <body>
+  <!-- Pinín Branded Loading Screen -->
+  <div id="pinin-loader" style="position:fixed; inset:0; z-index:9999; background:radial-gradient(circle at center, #162436 0%, #090f17 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; transition:opacity 0.35s ease, visibility 0.35s ease;">
+    <div style="position:relative; width:96px; height:96px; display:flex; align-items:center; justify-content:center;">
+      <div style="position:absolute; inset:0; border-radius:50%; border:2.5px solid rgba(52,211,153,0.2); border-top-color:#34d399; border-right-color:#fbbf24; animation:pininSpin 1s linear infinite;"></div>
+      <img src="mascot.png" alt="Pinín" style="width:64px; height:64px; object-fit:contain; animation:pininFloat 1.4s ease-in-out infinite;" />
+    </div>
+    <div style="font-family:'Uncial Antiqua',sans-serif; font-size:1.3rem; font-weight:800; color:#f8fafc; letter-spacing:1.5px;">PINÍN</div>
+    <div style="font-size:0.78rem; font-weight:700; color:#34d399; letter-spacing:1px; text-transform:uppercase;">Mapping Ireland...</div>
+  </div>
+  <style>
+    @keyframes pininSpin { to { transform: rotate(360deg); } }
+    @keyframes pininFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  </style>
+
   <div class="game-container">
     <!-- Top Header -->
     <header class="top-bar">
       <div class="brand">
         <a href="index.html" class="badge" style="text-decoration: none;" title="Back to Home">Pinín</a>
-        <span id="round-indicator">#1 • Round 1 / 5</span>
+        <span id="round-indicator">Round 1 / 5</span>
       </div>
 
       <div class="target-box">
         <span class="label">FIND THIS PLACE:</span>
         <div class="road-sign">
-          <span id="town-irish" class="town-irish">Gaillimh</span>
-          <h1 id="town-name">GALWAY</h1>
+          <span id="town-irish" class="town-irish" style="display:none;"></span>
+          <h1 id="town-name">...</h1>
         </div>
-        <p id="fact-1" class="free-clue">Loading first fact...</p>
+        <p id="fact-1" class="free-clue">Preparing today's challenge...</p>
         <div id="hint-display" class="hint-stack hidden"></div>
       </div>
 
@@ -137,8 +151,8 @@
             <div class="sign-chevrons">‹‹</div>
             <div class="sign-km" id="sign-distance">0.0 km</div>
             <div class="sign-town-group">
-              <span id="sign-irish" class="sign-irish">Gaillimh</span>
-              <span id="sign-english" class="sign-english">GALWAY</span>
+              <span id="sign-irish" class="sign-irish"></span>
+              <span id="sign-english" class="sign-english">...</span>
             </div>
           </div>
           <div class="fingerpost-pole"></div>

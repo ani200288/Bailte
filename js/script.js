@@ -205,6 +205,14 @@ const waterStyle = {
   interactive: false
 };
 
+function hidePininLoader() {
+  const loader = document.getElementById("pinin-loader");
+  if (!loader) return;
+  loader.style.opacity = "0";
+  loader.style.visibility = "hidden";
+  setTimeout(() => loader.remove(), 400);
+}
+
 // 2. Load Custom GeoJSON Map, Waterways & towns.json
 Promise.all([
   fetch("ireland.geojson").then((res) => res.json()),
@@ -260,6 +268,7 @@ Promise.all([
   .catch((err) => {
     console.error("Error loading map or town files:", err);
     document.getElementById("town-name").textContent = "Error loading files";
+    hidePininLoader();
   });
 
 // Initialize Today's Daily Challenge (Syncs Supabase cloud state first, then resumes or locks if completed)
@@ -285,10 +294,12 @@ async function initDailyGame() {
 
       if (saved.completed || currentRound >= gameTowns.length) {
         showFinalScorecard(true);
+        hidePininLoader();
         return;
       }
 
       loadRound();
+      hidePininLoader();
       return;
     } catch (e) {
       console.warn("Could not parse saved daily state:", e);
@@ -302,6 +313,7 @@ async function initDailyGame() {
   document.getElementById("total-score").textContent = "0";
   document.getElementById("gameover-modal").classList.add("hidden");
   loadRound();
+  hidePininLoader();
 }
 
 async function saveDailyProgress(isCompleted) {
@@ -529,7 +541,6 @@ function submitGuess() {
   const finalRoundScore = calculateRoundScore(distanceKm, hintPenalty);
   const earnedTierIdx = getTierIndexForDistance(distanceKm);
 
-  // Record & persist immediately so refreshing mid-game can't replay this round
   roundHistory.push({
     name: town.name,
     county: town.county,
@@ -727,7 +738,7 @@ function submitGuess() {
       <strong>${town.name}</strong> is in <strong>${town.county}</strong> (${distanceKm.toFixed(1)} km away)
       ${hintPenalty > 0 ? `<br><small>Includes -${hintPenalty.toLocaleString()} pt hint penalty</small>` : ""}
       <div style="margin-top:8px; padding:7px 10px; border-radius:10px; background:rgba(15,23,42,0.8); border:1px solid rgba(251,191,36,0.38); color:#fef3c7; font-size:0.8rem; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px;">
-        <img src="favicon.png" alt="Pinín" style="width:20px; height:20px; object-fit:contain; flex-shrink:0;" />
+        <img src="mascot.png" alt="Pinín" style="width:20px; height:20px; object-fit:contain; flex-shrink:0;" />
         <span>"${quipText}"</span>
       </div>
     `;
@@ -901,7 +912,7 @@ function showFinalScorecard(alreadyCompletedToday = false) {
     )
     .join("");
 
-    const actionsEl = document.querySelector(".gameover-actions");
+  const actionsEl = document.querySelector(".gameover-actions");
   if (actionsEl) {
     actionsEl.innerHTML = `
       <div style="text-align:center; padding:8px 12px; border-radius:12px; background:rgba(30,41,59,0.75); border:1px solid rgba(255,255,255,0.1); margin-bottom:4px;">
@@ -936,7 +947,7 @@ function shareResults() {
     })
     .join("");
 
-  const homeUrl = window.location.href.replace(/play\.html.*$/i, "index.html");
+  const homeUrl = window.location.href.replace(/play.html.*$/i, "index.html");
   const shareText = `Pinín #${TODAY_NUM} — ${totalScore.toLocaleString()}/10,000\n${emojis}\nPlay today's challenge: ${homeUrl}`;
 
   navigator.clipboard.writeText(shareText).then(() => {
@@ -1007,7 +1018,7 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 3. Modern Centered Mascot + Clean Typographic Wordmark (No Box or Pin Icon)
+    // 3. Modern Centered Mascot + Clean Typographic Wordmark
     if (mascotImg) {
       ctx.save();
       ctx.shadowColor = "rgba(52, 211, 153, 0.38)";
@@ -1143,8 +1154,6 @@ async function shareEndGameScoreImage(btnEl) {
     ctx.font = "800 17px -apple-system, BlinkMacSystemFont, sans-serif";
     ctx.fillText("Play today's challenge at pinin.ie", W / 2, 864);
 
-    
-
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) return;
 
@@ -1204,3 +1213,4 @@ async function shareEndGameScoreImage(btnEl) {
     }, 600);
   }
 }
+

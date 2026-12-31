@@ -28,6 +28,7 @@ async function signInWithGoogle() {
 
 // Sign out and refresh UI
 async function signOutUser() {
+  localStorage.removeItem("eire_daily_county");
   await sb.auth.signOut();
   window.location.reload();
 }

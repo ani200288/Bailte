@@ -537,35 +537,41 @@ function hasCachedSupabaseSession() {
 }
 
 function renderUserPill(container, user) {
-  const displayName = getEffectivePlayerName(user);
-  const avatarUrl = user.user_metadata?.avatar_url || "";
-  container.innerHTML = "";
+  const customName = localStorage.getItem("eire_daily_display_name");
+  const name = customName || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Player";
+  const avatar = user?.user_metadata?.avatar_url || "";
+  const initial = name.charAt(0).toUpperCase();
 
-  const pill = document.createElement("div");
-  pill.className = "user-pill";
-  pill.title = user.email || "";
+  const avatarHtml = avatar
+    ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(name)}" referrerpolicy="no-referrer" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;" />`
+    : `<span style="width:30px;height:30px;border-radius:50%;background:#10b981;color:#052e16;font-weight:900;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">${escapeHtml(initial)}</span>`;
 
-  if (avatarUrl) {
-    const img = document.createElement("img");
-    img.src = avatarUrl;
-    img.alt = "";
-    img.className = "user-avatar";
-    img.referrerPolicy = "no-referrer";
-    pill.appendChild(img);
-  }
-
-  const nameSpan = document.createElement("span");
-  nameSpan.textContent = displayName;
-  pill.appendChild(nameSpan);
-
-  const signoutBtn = document.createElement("button");
-  signoutBtn.className = "signout-link";
-  signoutBtn.textContent = "Sign out";
-  signoutBtn.onclick = signOutUser;
-  pill.appendChild(signoutBtn);
-
-  container.appendChild(pill);
+  container.innerHTML = `
+    <div class="pinin-account-wrap" style="position:relative; display:inline-flex; align-items:center;">
+      <button type="button" class="pinin-avatar-btn" onclick="togglePininAccountMenu(event)" title="${escapeHtml(name)}" aria-label="Account menu">
+        ${avatarHtml}
+      </button>
+      <div id="pinin-account-menu" class="pinin-account-menu hidden">
+        <div class="pinin-account-name">${escapeHtml(name)}</div>
+        <button type="button" class="pinin-signout-item" onclick="signOutUser()">Sign out</button>
+      </div>
+    </div>
+  `;
 }
+
+function togglePininAccountMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById("pinin-account-menu");
+  if (menu) menu.classList.toggle("hidden");
+}
+
+document.addEventListener("click", () => {
+  const menu = document.getElementById("pinin-account-menu");
+  if (menu && !menu.classList.contains("hidden")) {
+    menu.classList.add("hidden");
+  }
+});
+
 
 // =========================================
 // CUSTOM DROPDOWN, PROFILE & MODAL LOGIC

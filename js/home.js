@@ -1230,7 +1230,6 @@ function refreshDashboardUI() {
   const ctx = canvas.getContext("2d");
   let geoPolygons = [];
 
-
   function extractPolygons(geojson) {
     const polys = [];
     const features = geojson.features || [geojson];
@@ -1342,10 +1341,19 @@ function refreshDashboardUI() {
   window.addEventListener("resize", draw);
 })();
 
+function hidePininLoader() {
+  const loader = document.getElementById("pinin-loader");
+  if (!loader) return;
+  loader.style.opacity = "0";
+  loader.style.visibility = "hidden";
+  setTimeout(() => loader.remove(), 400);
+}
+
 (async function initHomePage() {
+  const safetyTimer = setTimeout(hidePininLoader, 3000);
   refreshDashboardUI();
 
-    const authContainer = document.getElementById("auth-controls");
+  const authContainer = document.getElementById("auth-controls");
   if (authContainer && typeof syncAllDailyScores === "function") {
     if (hasCachedSupabaseSession()) {
       renderAuthLoadingPill(authContainer);
@@ -1371,6 +1379,8 @@ function refreshDashboardUI() {
     }
   }
 
+  clearTimeout(safetyTimer);
+  hidePininLoader();
 
   function updateHomeClock() {
     const el = document.getElementById("home-midnight-clock");
@@ -1393,6 +1403,7 @@ function refreshDashboardUI() {
     switchTab(initialHash);
   }
 })();
+
 let pininDialogues = {
   idle_pokes: [
     "Stop poking me and drop a pin, ya eejit.",

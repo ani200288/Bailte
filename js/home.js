@@ -881,7 +881,7 @@ async function renderLeaderboardContextBox() {
   }
 
   if (currentLbScope === "county") {
-    const myCounty = localStorage.getItem(`${STORAGE_PREFIX}county`) || "";
+    const myCounty = currentUser ? (localStorage.getItem(`${STORAGE_PREFIX}county`) || "") : "";
     const countiesList = typeof IRISH_COUNTIES !== "undefined" ? IRISH_COUNTIES : [];
 
     if (myCounty && !isEditingCounty) {

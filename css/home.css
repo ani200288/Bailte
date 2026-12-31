@@ -1587,3 +1587,68 @@ body {
   border-color: #fbbf24 !important;
   background: rgba(251, 191, 36, 0.14) !important;
 }
+.pinin-avatar-btn {
+  padding: 2px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.pinin-avatar-btn:hover {
+  transform: scale(1.06);
+  border-color: #fbbf24;
+}
+
+.pinin-account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 155px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(9, 15, 23, 0.96);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pinin-account-menu.hidden {
+  display: none !important;
+}
+
+.pinin-account-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pinin-signout-item {
+  background: rgba(225, 29, 72, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fda4af;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pinin-signout-item:hover {
+  background: rgba(225, 29, 72, 0.28);
+  color: #ffffff;
+}
